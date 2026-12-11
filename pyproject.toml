@@ -3,13 +3,13 @@ requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "csd"
-version = "1.0.0-rc2"
-description = "CSD: Clustering Stability-Accuracy Discordance in High-Dimensional Biomedical Data"
+name = "rabc"
+version = "2.0.0"
+description = "RABC: Regime-Adaptive Bipartite Consensus and High-Dimensional Cluster Diagnostics"
 readme = "README.md"
 authors = [
-    {name = "Kalyan Kumar Das"},
     {name = "Akash Kundu"},
+    {name = "Kalyan Kumar Das"},
     {name = "Anirban Mukhopadhyay"}
 ]
 license = "MIT"
@@ -51,11 +51,12 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/AkashKundu114/clustering-stability-discordance"
-Repository = "https://github.com/AkashKundu114/clustering-stability-discordance.git"
-Issues = "https://github.com/AkashKundu114/clustering-stability-discordance/issues"
+Homepage = "https://github.com/AkashKundu114/RABC"
+Repository = "https://github.com/AkashKundu114/RABC.git"
+Issues = "https://github.com/AkashKundu114/RABC/issues"
 
 [project.scripts]
+rabc = "rabc.__main__:main"
 csd = "icc.__main__:main"
 icc = "icc.__main__:main"
 reproduce = "scripts.reproduce:main"

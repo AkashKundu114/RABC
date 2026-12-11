@@ -2,7 +2,7 @@
 
 **Manuscript Title:** *Stability, Accuracy, and Feature-Gated Bipartite Consensus Under Noise*
 **Running Header:** *Feature-Gated Bipartite Consensus Under Noise*
-**Canonical Repository:** [https://github.com/AkashKundu114/clustering-stability-discordance](https://github.com/AkashKundu114/clustering-stability-discordance)
+**Canonical Repository:** [https://github.com/AkashKundu114/RABC](https://github.com/AkashKundu114/RABC)
 
 
 This directory contains the unit, integration, and regression test suites for **Invariant Core Consensus (ICC)**.

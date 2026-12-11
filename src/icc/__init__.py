@@ -18,8 +18,11 @@ from .benchmarks import (
 )
 from .consensus import (
     GAC,
+    ICC_v3,
+    RABC,
     InvariantCoreConsensus,
     InvariantCoreConsensusV2,
+    InvariantCoreConsensusV3,
 )
 from .consensus.aspp import ASPP_FAMILIES, AnchorSpacePerturbationProfiler, ASPPConfig
 from .consensus.autok import AutoKResult, compute_anchor_pac, run_icc_autok
@@ -45,9 +48,10 @@ from .evaluation import (
     v_measure_score,
 )
 
-__version__ = "1.0.0-rc2"
+__version__ = "2.0.0"
 
 ICC = InvariantCoreConsensusV2
+ICCv3 = InvariantCoreConsensusV3
 ICCv2 = InvariantCoreConsensusV2
 ICCv1 = InvariantCoreConsensus
 
@@ -56,9 +60,13 @@ __all__ = [
     "ICC",
     "ICCv1",
     "ICCv2",
+    "ICCv3",
+    "ICC_v3",
+    "RABC",
     "GAC",
     "InvariantCoreConsensus",
     "InvariantCoreConsensusV2",
+    "InvariantCoreConsensusV3",
     "ASPPConfig",
     "AnchorSpacePerturbationProfiler",
     "ASPP_FAMILIES",

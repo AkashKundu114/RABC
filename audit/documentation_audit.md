@@ -2,7 +2,7 @@
 
 **Document:** `audit/documentation_audit.md`
 **Date:** November 2026
-**Canonical Repository:** [`AkashKundu114/clustering-stability-discordance`](https://github.com/AkashKundu114/clustering-stability-discordance)
+**Canonical Repository:** [`AkashKundu114/RABC`](https://github.com/AkashKundu114/RABC)
 **Maintenance Branch:** `docs/hygiene-and-synchronization`
 **Audited Baseline Commit:** `44838fa`
 
@@ -115,7 +115,7 @@ Every cross-reference between `README.md`, `REPRODUCIBILITY.md`, `EXPERIMENTAL_P
 | `REPRODUCIBILITY.md` | MODIFIED | Harmonize into 4 standardized reproduction tiers | **VERIFIED** |
 | `ENVIRONMENT.md` | MODIFIED | Update activate command to `csd`; add 16 GB RAM boundary notes | **VERIFIED** |
 | `docs/limitations.md` | MODIFIED | Substantially expand across 14 empirical, statistical, and operational boundaries | **VERIFIED** |
-| `docs/project_inventory.md` | MODIFIED | Synchronize to canonical repository `clustering-stability-discordance` commit `44838fa` | **VERIFIED** |
+| `docs/project_inventory.md` | MODIFIED | Synchronize to canonical repository `RABC` commit `44838fa` | **VERIFIED** |
 | `tests/test_reproduce_cli.py` | MODIFIED | Add `stdin=subprocess.DEVNULL` to fix Windows invalid handle exception | **VERIFIED** |
 | `EXPERIMENTAL_PROTOCOL.md` | CREATED | Core root specification of seeds, splits, BGSS formulas, and factorial design | **VERIFIED** |
 | `docs/repository_structure.md` | CREATED | Architectural tree and directory responsibility guide | **VERIFIED** |

@@ -168,7 +168,8 @@ def run_sparse_kmeans(
             break
 
     runtime_sec = time.perf_counter() - t0
-    active_feat_count = int(np.sum(w > 1e-5))
+    selected_idx = np.flatnonzero(w > 1e-5)
+    active_feat_count = int(len(selected_idx))
     metadata = ModelMetadata(
         k,
         method="SparseKMeans",
@@ -178,6 +179,8 @@ def run_sparse_kmeans(
         sparsity_param=s,
         s_rule=s_rule,
         active_features=active_feat_count,
+        selected_features=selected_idx,
+        centroids=km.cluster_centers_,
     )
     metadata._data["feature_weights"] = w
     metadata._data["sparsity_param"] = s

@@ -67,6 +67,7 @@ class CoHiRF(BaseEstimator, ClusterMixin):
         # Track representative indices and parent assignments
         representatives: NDArray[np.int64] = np.arange(N, dtype=np.int64)
         parent_map: NDArray[np.int64] = np.arange(N, dtype=np.int64)
+        n_levels = 0
 
         for iteration in range(self.max_iter):
             n_rep = len(representatives)
@@ -95,32 +96,50 @@ class CoHiRF(BaseEstimator, ClusterMixin):
                 adj = (co_assoc >= self.consensus_threshold).astype(np.int32)
                 n_groups, group_labels = connected_components(adj, directed=False)
             else:
-                unique_sigs, group_labels = np.unique(partitions, axis=0, return_inverse=True)
-                n_groups = len(unique_sigs)
+                P_contig = np.ascontiguousarray(partitions)
+                row_view = P_contig.view(np.dtype((np.void, P_contig.dtype.itemsize * P_contig.shape[1]))).ravel()
+                _, uniq_idx, group_labels = np.unique(row_view, return_index=True, return_inverse=True)
+                n_groups = len(uniq_idx)
 
             # Break if no further contraction or if contraction stagnates (< 2% reduction)
             if n_groups >= n_rep or (n_rep - n_groups) < max(1, int(0.02 * n_rep)):
                 break
 
-            # 3. Select new representatives (closest to cluster centroid)
-            new_rep_list = []
-            for g in range(n_groups):
-                members = np.where(group_labels == g)[0]
-                if len(members) == 1:
-                    new_rep_list.append(representatives[members[0]])
-                else:
-                    sub_pts = X_rep[members]
-                    center = np.mean(sub_pts, axis=0, keepdims=True)
-                    # ||x - mu||^2 = ||x||^2 - 2 x.mu + ||mu||^2 (avoids large intermediate matrix allocation)
-                    sq_norms = np.sum(sub_pts**2, axis=1)
-                    dots = (sub_pts @ center.T).ravel()
-                    dists = sq_norms - 2.0 * dots
-                    best_local = members[np.argmin(dists)]
-                    new_rep_list.append(representatives[best_local])
-                    for m_idx in members:
-                        parent_map[representatives[m_idx]] = representatives[best_local]
+            n_levels += 1
 
-            representatives = np.array(new_rep_list, dtype=np.int64)
+            # 3. Vectorized representative selection (medoid closest to group centroid)
+            counts = np.bincount(group_labels, minlength=n_groups).astype(np.float64)
+            counts_safe = np.maximum(counts, 1.0)
+            if D <= 512:
+                centers = np.empty((n_groups, D), dtype=np.float64)
+                for d_idx in range(D):
+                    centers[:, d_idx] = (
+                        np.bincount(group_labels, weights=X_rep[:, d_idx], minlength=n_groups) / counts_safe
+                    )
+            else:
+                order = np.argsort(group_labels, kind="mergesort")
+                sorted_gl = group_labels[order]
+                splits = np.flatnonzero(np.diff(sorted_gl)) + 1
+                starts = np.concatenate(([0], splits))
+                centers = np.add.reduceat(X_rep[order].astype(np.float64), starts, axis=0) / counts_safe[:, None]
+
+            sq_diff = np.empty(n_rep, dtype=np.float64)
+            chunk = 65536
+            for s_idx in range(0, n_rep, chunk):
+                e_idx = min(n_rep, s_idx + chunk)
+                diff_blk = X_rep[s_idx:e_idx].astype(np.float64) - centers[group_labels[s_idx:e_idx]]
+                sq_diff[s_idx:e_idx] = np.einsum("ij,ij->i", diff_blk, diff_blk)
+
+            best_order = np.lexsort((sq_diff, group_labels))
+            sorted_groups = group_labels[best_order]
+            first_occ = np.empty(n_rep, dtype=bool)
+            first_occ[0] = True
+            first_occ[1:] = sorted_groups[1:] != sorted_groups[:-1]
+            best_local_per_group = best_order[first_occ]
+
+            new_reps = representatives[best_local_per_group]
+            parent_map[representatives] = new_reps[group_labels]
+            representatives = new_reps
 
             if len(representatives) <= self.n_clusters:
                 break
@@ -132,24 +151,41 @@ class CoHiRF(BaseEstimator, ClusterMixin):
             final_km = KMeans(n_clusters=k_final, n_init=5, random_state=rng.randint(0, 1000000))
             rep_labels = final_km.fit_predict(X_rep)
         else:
-            rep_labels = np.arange(len(representatives)) % self.n_clusters
+            rep_labels = np.arange(len(representatives), dtype=np.int64) % self.n_clusters
 
-        rep_to_label = {representatives[i]: rep_labels[i] for i in range(len(representatives))}
+        # Vectorized path compression (pointer doubling in O(log(max_iter)) passes)
+        curr = parent_map.copy()
+        for _ in range(self.max_iter + 2):
+            nxt = curr[curr]
+            if np.array_equal(nxt, curr):
+                break
+            curr = nxt
 
-        resolved_parents = np.empty(N, dtype=np.int64)
-        for i in range(N):
-            curr = i
-            while curr not in rep_to_label:
-                nxt = parent_map[curr]
-                if nxt == curr:
-                    break
-                curr = nxt
-            if curr in rep_to_label:
-                resolved_parents[i] = rep_to_label[curr]
-            else:
-                resolved_parents[i] = 0
+        label_lookup = np.zeros(N, dtype=np.int64)
+        label_lookup[representatives] = rep_labels
+        resolved_parents = label_lookup[curr]
+
+        # Compute cluster centroids in input space without materializing full copies
+        centroids = np.zeros((k_final, D), dtype=np.float64)
+        c_counts = np.bincount(resolved_parents, minlength=k_final)
+        for c_idx in range(k_final):
+            if c_counts[c_idx] > 0:
+                if N <= 100000:
+                    centroids[c_idx] = np.mean(X[resolved_parents == c_idx], axis=0, dtype=np.float64)
+                else:
+                    # Chunked sum for multi-million-row arrays
+                    c_sum = np.zeros(D, dtype=np.float64)
+                    for s_idx in range(0, N, 65536):
+                        e_idx = min(N, s_idx + 65536)
+                        mask_blk = resolved_parents[s_idx:e_idx] == c_idx
+                        if np.any(mask_blk):
+                            c_sum += np.sum(X[s_idx:e_idx][mask_blk], axis=0, dtype=np.float64)
+                    centroids[c_idx] = c_sum / float(c_counts[c_idx])
 
         self.labels_ = resolved_parents
+        self.representatives_ = representatives
+        self.n_levels_ = n_levels
+        self.centroids_ = centroids
         return self
 
     def fit_predict(self, X: np.ndarray, y=None) -> np.ndarray:
@@ -183,5 +219,14 @@ def run_cohirf(
     model = CoHiRF(n_clusters=k, repetitions=repetitions, random_state=seed)
     labels = model.fit_predict(X)
     runtime = time.perf_counter() - t0
-    meta = ModelMetadata(X.shape[0])
+    meta = ModelMetadata(
+        X.shape[0],
+        method="cohirf",
+        n_samples=X.shape[0],
+        n_features=X.shape[1],
+        n_clusters=k,
+        centroids=model.centroids_,
+        n_levels=model.n_levels_,
+        n_representatives=len(model.representatives_),
+    )
     return labels, runtime, meta

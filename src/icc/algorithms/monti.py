@@ -7,7 +7,9 @@ from icc.baselines.consensus import (
     ModelMetadata,
     run_icc_v1,
     run_icc_v2,
+    run_icc_v3,
     run_li_et_al_2019,
+    run_rabc,
     run_standard_consensus,
 )
 
@@ -16,5 +18,7 @@ __all__ = [
     "run_li_et_al_2019",
     "run_icc_v1",
     "run_icc_v2",
+    "run_icc_v3",
+    "run_rabc",
     "ModelMetadata",
 ]

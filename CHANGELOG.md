@@ -1,17 +1,21 @@
 # Changelog
 
-All notable changes to the **CSD (Clustering Stability-Accuracy Discordance)** reproducibility package are documented here.
+All notable changes to the **RABC (Regime-Adaptive Bipartite Consensus)** package and reproducibility suite are documented here.
 
-- **Manuscript Title:** *Stability, Accuracy, and Feature-Gated Bipartite Consensus Under Noise*
-- **Running Header:** *Feature-Gated Bipartite Consensus Under Noise*
-- **Authors:** Kalyan Kumar Das, Akash Kundu, Anirban Mukhopadhyay
-- **Journal:** Springer Nature - *Data Mining and Knowledge Discovery* (DMKD)
-- **Status:** Under review
-- **Canonical Repository:** [https://github.com/AkashKundu114/clustering-stability-discordance](https://github.com/AkashKundu114/clustering-stability-discordance)
-- **Benchmark Scope:** 13 benchmark datasets and 12 comparative clustering algorithms.
+- **Manuscript Title:** *Regime-Adaptive Bipartite Consensus and Native-Space Validity Auditing for High-Dimensional Unsupervised Learning*
+- **Canonical Repository:** [https://github.com/AkashKundu114/RABC](https://github.com/AkashKundu114/RABC)
+- **Benchmark Scope:** 45 deduplicated Primary Tier cohorts + 3 Large-Scale Stress Tier cohorts (up to 2.28M samples).
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [2.0.0] - 2026-12-11
+
+### Added
+- **RABC Algorithm & Standalone Package (`src/rabc/`):** Implemented Regime-Adaptive Bipartite Consensus (`RABC`, `run_rabc`, CLI `rabc`) featuring zero-variance screening, directional sparse-ray detection, Marchenko–Pastur denoised SVD, occupancy-adjusted winsorized Sarle bimodality gating, multi-geometry Jaccard-SNN / $O(NL)$ Transfer-Cut bank, rank-1 PC1 confounder & strong-manifold guards, HBGF fusion, exact $O(N)$ determinacy, and inductive 1-NN/centroid prediction.
+- **Algorithm-Matched Internal CVI Suite:** Extended `src/icc/evaluation/metrics.py` with native-space CVIs (Jaccard-SNN Modularity, Normalized Cut, Conductance, Active-Subspace Silhouette, Latent Silhouette, Calinski–Harabasz, Inertia Ratio, BIC/ICL, Partition Entropy).
+- **Non-Parametric Ranking Suite:** Upgraded `src/icc/stats/testing.py` with Friedman/Iman–Davenport, Nemenyi CD, Holm-corrected Wilcoxon signed-rank tests, Win/Tie/Loss, Hodges–Lehmann shifts, and Median/IQR ranks.
+- **Expanded Multi-Domain Benchmark & Reproduction Scripts:** Added 45 deduplicated Primary Tier + 3 Large-Scale Stress Tier evaluation pipelines (`results/final/`, `scripts/make_stats.py`, `scripts/generate_figures.py`).
 
 ## [1.0.0-rc2] - 2026-11-24
 

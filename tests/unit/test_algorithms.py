@@ -18,7 +18,8 @@ except (ImportError, Exception):
 
 def test_list_models_categories():
     all_models = list_models()
-    assert len(all_models) == 14
+    assert len(all_models) == 15
+    assert "RABC" in all_models
 
     single = list_models(category="single")
     assert single == ["K-Means", "Ward", "Spectral", "FCM"]

@@ -2,7 +2,7 @@
 
 **Document:** `audit/audit_report.md`
 **Date:** November 2026
-**Canonical Repository:** [`AkashKundu114/clustering-stability-discordance`](https://github.com/AkashKundu114/clustering-stability-discordance)
+**Canonical Repository:** [`AkashKundu114/RABC`](https://github.com/AkashKundu114/RABC)
 **Maintenance Branch:** `docs/hygiene-and-synchronization`
 **Audited Baseline Commit:** `44838fa`
 **Final Release Commit:** `17ec21c`

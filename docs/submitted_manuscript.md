@@ -1,6 +1,6 @@
 # Submitted Manuscript Reference & Evidence Mapping
 
-**Canonical Repository:** [https://github.com/AkashKundu114/clustering-stability-discordance](https://github.com/AkashKundu114/clustering-stability-discordance)
+**Canonical Repository:** [https://github.com/AkashKundu114/RABC](https://github.com/AkashKundu114/RABC)
 **Document Type:** Formal Historical Submission Reference
 **Submission Date:** November 19, 2026
 **Journal:** Springer Nature - *Data Mining and Knowledge Discovery* (DMKD)

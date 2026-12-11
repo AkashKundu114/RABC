@@ -2,7 +2,7 @@
 
 **Document:** `docs/project_inventory.md`
 **Date:** November 2026
-**Canonical Repository:** [https://github.com/AkashKundu114/clustering-stability-discordance](https://github.com/AkashKundu114/clustering-stability-discordance)
+**Canonical Repository:** [https://github.com/AkashKundu114/RABC](https://github.com/AkashKundu114/RABC)
 **Package Version:** `1.0.0-rc2`
 **Base Commit:** `44838faec32b051d40b31b6e556ecac205008549`
 
@@ -10,7 +10,7 @@
 
 ## 1. Current Git Repository State
 
-- **Canonical Repository:** [https://github.com/AkashKundu114/clustering-stability-discordance](https://github.com/AkashKundu114/clustering-stability-discordance)
+- **Canonical Repository:** [https://github.com/AkashKundu114/RABC](https://github.com/AkashKundu114/RABC)
 - **Manuscript Title:** *Stability, Accuracy, and Feature-Gated Bipartite Consensus Under Noise*
 - **Running Header:** *Feature-Gated Bipartite Consensus Under Noise*
 - **Authors:** Kalyan Kumar Das (Techno India University), Akash Kundu (Techno India University), Anirban Mukhopadhyay (University of Kalyani)

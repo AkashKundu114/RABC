@@ -9,11 +9,17 @@ standardized loading, metadata querying, and unified preprocessing:
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple, Union
 
 import numpy as np
 import yaml
 from sklearn.preprocessing import LabelEncoder, StandardScaler
+
+from .dmsc_cohorts import (
+    get_dmsc_cohort_info,
+    has_dmsc_cohort,
+    load_dmsc_cohort,
+)
 
 _PROJECT_ROOT = Path(__file__).resolve().parents[3]
 _DEFAULT_CACHE = _PROJECT_ROOT / "data" / "cache"
@@ -63,14 +69,17 @@ def _load_registry_yaml() -> Dict[str, Any]:
     return data or {}
 
 
-def get_dataset_info(name: str) -> DatasetInfo:
+def get_dataset_info(name: str, cohorts_dir: Optional[Union[str, Path]] = None) -> DatasetInfo:
     """
-    Retrieve metadata for a dataset from configs/datasets.yaml without loading data arrays.
+    Retrieve metadata for a dataset from configs/datasets.yaml (or DMSC cohorts fallback)
+    without loading full data arrays.
 
     Parameters
     ----------
     name : str
-        Dataset identifier (e.g., 'leukemia', 'sonar', 'newsgroups20').
+        Dataset identifier (e.g., 'leukemia', 'sonar', 'newsgroups20', 'arcene').
+    cohorts_dir : str or Path, optional
+        Optional override for DMSC cohorts directory.
 
     Returns
     -------
@@ -78,11 +87,29 @@ def get_dataset_info(name: str) -> DatasetInfo:
 
     Raises
     -------
-    KeyError if the dataset is not registered in configs/datasets.yaml.
+    KeyError if the dataset is not registered in configs/datasets.yaml or DMSC cohorts.
     """
     data = _load_registry_yaml()
     datasets = data.get("datasets", {})
     if name not in datasets:
+        if has_dmsc_cohort(name, cohorts_dir=cohorts_dir):
+            c_meta = get_dmsc_cohort_info(name, cohorts_dir=cohorts_dir)
+            exp_n = int(c_meta.get("n_samples", 0))
+            exp_d = int(c_meta.get("n_features", 0))
+            exp_k = int(c_meta.get("k_true", 0))
+            d_over_n = round(float(exp_d / exp_n), 2) if exp_n > 0 else 0.0
+            return DatasetInfo(
+                name=name,
+                domain="cohort",
+                expected_N=exp_n,
+                expected_D=exp_d,
+                expected_K=exp_k,
+                d_over_n=d_over_n,
+                description=f"DMSC cohort '{c_meta.get('dataset_id', name)}' (source={c_meta.get('source', 'unknown')})",
+                enabled=True,
+                source=str(c_meta.get("source", "dmsc_cohorts")),
+                preprocessing={"standardize": name.strip().lower() != "newsgroups20", "impute_nan": True},
+            )
         raise KeyError(f"Dataset '{name}' not found in registry. Available: {list(datasets.keys())}")
 
     entry = datasets[name]
@@ -165,34 +192,43 @@ def load_dataset(
     name: str,
     cache_dir: str = "data/cache",
     force_download: bool = False,
+    preprocess: bool = True,
+    standardize: Optional[bool] = None,
+    cohorts_dir: Optional[Union[str, Path]] = None,
 ) -> Tuple[np.ndarray, np.ndarray, Dict[str, Any]]:
     """
-    Unified entry point to load any benchmark dataset in the ICC registry.
+    Unified entry point to load any benchmark dataset in the ICC registry or DMSC cohorts.
 
     Dispatches to appropriate domain loader with automatic cache resolution:
-    - npz cache for small/dense datasets
-    - h5ad cache for scRNA-seq datasets
+    - npz cache for core 13 benchmark datasets
+    - direct Parquet/CSV/JSON cohort adapter for DMSC Primary & Large-Scale tiers
 
     Parameters
     ----------
     name : str
-        Dataset identifier (e.g. 'sonar', 'colon', 'leukemia', 'newsgroups20').
+        Dataset identifier (e.g. 'sonar', 'colon', 'leukemia', 'arcene', 'cifar10').
     cache_dir : str, default='data/cache'
         Target directory for cached preprocessed arrays.
     force_download : bool, default=False
         If True, ignores existing cache and refetches raw data.
+    preprocess : bool, default=True
+        For DMSC cohorts, whether to apply ZeroLeakagePreprocessor on load.
+    standardize : bool, optional
+        Override standardization flag for DMSC cohorts (default False for newsgroups20, True otherwise).
+    cohorts_dir : str or Path, optional
+        Override directory containing DMSC cohorts.
 
     Returns
     -------
     X : np.ndarray of shape (N, D)
-        Preprocessed feature matrix.
+        Feature matrix.
     y : np.ndarray of shape (N,)
         Integer cluster labels.
     metadata : dict
         Dataset descriptor properties.
     """
-
-    info = get_dataset_info(name)
+    data = _load_registry_yaml()
+    datasets = data.get("datasets", {})
 
     if not os.path.isabs(cache_dir):
         c_dir = os.path.abspath(os.path.join(_PROJECT_ROOT, cache_dir))
@@ -200,9 +236,42 @@ def load_dataset(
         c_dir = cache_dir
     os.makedirs(c_dir, exist_ok=True)
 
-    if info.domain in ("acoustic", "synthetic", "genomics"):
-        from .genomics import load_genomics_dataset
+    # Check if dataset is outside configs/datasets.yaml -> load directly from DMSC cohorts
+    if name not in datasets:
+        if has_dmsc_cohort(name, cohorts_dir=cohorts_dir):
+            std_flag = False if name.strip().lower() == "newsgroups20" else (True if standardize is None else standardize)
+            return load_dmsc_cohort(
+                name,
+                cohorts_dir=cohorts_dir,
+                preprocess=preprocess,
+                standardize=std_flag,
+            )
+        raise KeyError(f"Dataset '{name}' not found in registry or DMSC cohorts.")
 
+    info = get_dataset_info(name, cohorts_dir=cohorts_dir)
+
+    if info.domain in ("acoustic", "synthetic", "genomics"):
+        from .genomics import get_cached_path, load_genomics_dataset
+
+        cache_path = get_cached_path(name, cache_dir=c_dir)
+        # If caller explicitly requests raw unpreprocessed cohort and it exists in DMSC cohorts, use it
+        if not preprocess and not force_download and has_dmsc_cohort(name, cohorts_dir=cohorts_dir):
+            std_flag = True if standardize is None else standardize
+            return load_dmsc_cohort(
+                name,
+                cohorts_dir=cohorts_dir,
+                preprocess=False,
+                standardize=std_flag,
+            )
+        # If .npz is not cached yet and not forcing OpenML download, satisfy offline via DMSC cohorts if available
+        if not os.path.exists(cache_path) and not force_download and has_dmsc_cohort(name, cohorts_dir=cohorts_dir):
+            std_flag = True if standardize is None else standardize
+            return load_dmsc_cohort(
+                name,
+                cohorts_dir=cohorts_dir,
+                preprocess=preprocess,
+                standardize=std_flag,
+            )
         return load_genomics_dataset(name, cache_dir=c_dir, force_download=force_download)
 
     if info.domain == "text":

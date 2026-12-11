@@ -8,7 +8,7 @@ We welcome contributions ranging from bug fixes and documentation clarifications
 
 ## Code of Conduct
 
-All contributors and participants are expected to adhere to our [Code of Conduct](CODE_OF_CONDUCT.md). Please report any violations or concerns via the [Issue Tracker](https://github.com/AkashKundu114/clustering-stability-discordance/issues).
+All contributors and participants are expected to adhere to our [Code of Conduct](CODE_OF_CONDUCT.md). Please report any violations or concerns via the [Issue Tracker](https://github.com/AkashKundu114/RABC/issues).
 
 ---
 
@@ -21,8 +21,8 @@ All contributors and participants are expected to adhere to our [Code of Conduct
 ### Step-by-Step Environment Setup
 1. **Fork and clone the repository:**
    ```bash
-   git clone https://github.com/AkashKundu114/clustering-stability-discordance.git
-   cd clustering-stability-discordance
+   git clone https://github.com/AkashKundu114/RABC.git
+   cd RABC
    ```
 
 2. **Create and activate a virtual environment:**
@@ -84,7 +84,7 @@ All contributors and participants are expected to adhere to our [Code of Conduct
 ## Submitting a Pull Request
 
 1. Push your topic branch to your fork on GitHub.
-2. Open a Pull Request against the `main` branch of `AkashKundu114/clustering-stability-discordance`.
+2. Open a Pull Request against the `main` branch of `AkashKundu114/RABC`.
 3. Provide a clear description of:
    * The purpose of the changes.
    * Any issue numbers resolved (e.g., `Fixes #12`).

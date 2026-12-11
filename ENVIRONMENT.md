@@ -1,6 +1,6 @@
 # Computational Environment & Installation Guide
 
-**Canonical Repository:** [https://github.com/AkashKundu114/clustering-stability-discordance](https://github.com/AkashKundu114/clustering-stability-discordance)
+**Canonical Repository:** [https://github.com/AkashKundu114/RABC](https://github.com/AkashKundu114/RABC)
 **Submitted Manuscript Reference:** *Stability, Accuracy, and Feature-Gated Bipartite Consensus Under Noise*
 **Authors:** Kalyan Kumar Das, Akash Kundu, Anirban Mukhopadhyay
 **Journal:** Springer Nature - *Data Mining and Knowledge Discovery* (DMKD)
@@ -17,8 +17,8 @@ To independently verify all reported metrics and run the unit test suite, standa
 
 ```bash
 # Clone the canonical repository
-git clone https://github.com/AkashKundu114/clustering-stability-discordance.git
-cd clustering-stability-discordance
+git clone https://github.com/AkashKundu114/RABC.git
+cd RABC
 
 # Create a clean virtual environment (Python 3.10+)
 python -m venv .venv

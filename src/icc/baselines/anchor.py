@@ -64,6 +64,7 @@ def construct_anchor_bipartite_graph(
     X: np.ndarray,
     anchors: np.ndarray,
     s: int = 5,
+    chunk_size: int = 8192,
 ) -> np.ndarray:
     """
     Construct sample-to-anchor bipartite similarity matrix Z.
@@ -73,6 +74,8 @@ def construct_anchor_bipartite_graph(
         z_{ij} = (d_{i, (s+1)} - d_{ij}) / (s * d_{i, (s+1)} - sum_{l=1}^s d_{il})
     subject to z_i >= 0 and sum_j z_{ij} = 1.
 
+    Uses chunked distance computation when N > 15000 to bound memory overhead.
+
     Parameters
     ----------
     X : np.ndarray of shape (N, D)
@@ -81,44 +84,59 @@ def construct_anchor_bipartite_graph(
         Anchor point coordinates.
     s : int, default=5
         Number of nearest anchors to connect per sample.
+    chunk_size : int, default=8192
+        Row batch size when N > 15000.
 
     Returns
     -------
     Z : np.ndarray of shape (N, m)
         Row-stochastic bipartite affinity matrix with Z 1_m = 1_N.
     """
-    N, D = X.shape
-    m = anchors.shape[0]
-
-    dist = cdist(X, anchors, metric="sqeuclidean")
+    X_arr = np.asarray(X)
+    anchors_arr = np.asarray(anchors)
+    N, _ = X_arr.shape
+    m = anchors_arr.shape[0]
 
     s_actual = max(1, min(s, m - 1)) if m > 1 else 1
-    Z = np.zeros((N, m), dtype=np.float64)
+    out_dtype = np.float32 if (N >= 50000 or X_arr.dtype == np.float32) else np.float64
+    Z = np.zeros((N, m), dtype=out_dtype)
 
-    if m > s_actual + 1:
-        idx = np.argpartition(dist, s_actual, axis=1)[:, : s_actual + 1]
-        sub_dist = np.take_along_axis(dist, idx, axis=1)
-        sub_order = np.argsort(sub_dist, axis=1)
-        sorted_idx = np.take_along_axis(idx, sub_order, axis=1)
-        sorted_dist = np.take_along_axis(sub_dist, sub_order, axis=1)
-
-        d_s1 = sorted_dist[:, s_actual : s_actual + 1]
-        d_top = sorted_dist[:, :s_actual]
-        denom = s_actual * d_s1 - np.sum(d_top, axis=1, keepdims=True)
-
-        w = np.where(
-            denom > 1e-12,
-            (d_s1 - d_top) / np.maximum(denom, 1e-12),
-            1.0 / s_actual,
+    step = N if N <= 15000 else max(1, int(chunk_size))
+    for start in range(0, N, step):
+        end = min(N, start + step)
+        dist = cdist(
+            np.asarray(X_arr[start:end], dtype=np.float64),
+            np.asarray(anchors_arr, dtype=np.float64),
+            metric="sqeuclidean",
         )
-        np.put_along_axis(Z, sorted_idx[:, :s_actual], w, axis=1)
-    else:
-        inv_d = 1.0 / (dist + 1e-6)
-        Z = inv_d / inv_d.sum(axis=1, keepdims=True)
 
-    row_sums = Z.sum(axis=1, keepdims=True)
-    row_sums[row_sums < 1e-12] = 1.0
-    Z /= row_sums
+        if m > s_actual + 1:
+            idx = np.argpartition(dist, s_actual, axis=1)[:, : s_actual + 1]
+            sub_dist = np.take_along_axis(dist, idx, axis=1)
+            sub_order = np.argsort(sub_dist, axis=1)
+            sorted_idx = np.take_along_axis(idx, sub_order, axis=1)
+            sorted_dist = np.take_along_axis(sub_dist, sub_order, axis=1)
+
+            d_s1 = sorted_dist[:, s_actual : s_actual + 1]
+            d_top = sorted_dist[:, :s_actual]
+            denom = s_actual * d_s1 - np.sum(d_top, axis=1, keepdims=True)
+
+            w = np.where(
+                denom > 1e-12,
+                (d_s1 - d_top) / np.maximum(denom, 1e-12),
+                1.0 / s_actual,
+            )
+            Z_blk = np.zeros((end - start, m), dtype=out_dtype)
+            np.put_along_axis(Z_blk, sorted_idx[:, :s_actual], w.astype(out_dtype), axis=1)
+        else:
+            inv_d = 1.0 / (dist + 1e-6)
+            Z_blk = (inv_d / inv_d.sum(axis=1, keepdims=True)).astype(out_dtype)
+
+        row_sums = Z_blk.sum(axis=1, keepdims=True)
+        row_sums[row_sums < 1e-12] = 1.0
+        Z_blk /= row_sums
+        Z[start:end] = Z_blk
+
     return Z
 
 
@@ -169,10 +187,12 @@ def run_fcag(
     IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), 2024.
     """
     t0 = time.perf_counter()
-    X_arr = np.asarray(X, dtype=np.float64)
-    if X_arr.ndim != 2:
-        raise ValueError(f"Input X must be a 2D matrix, got shape {X_arr.shape}")
-    N, D = X_arr.shape
+    X_in = np.asarray(X)
+    if X_in.ndim != 2:
+        raise ValueError(f"Input X must be a 2D matrix, got shape {X_in.shape}")
+    N, D = X_in.shape
+    work_dtype = np.float32 if (N >= 50000 or X_in.dtype == np.float32) else np.float64
+    X_arr = np.asarray(X_in, dtype=work_dtype)
 
     if N < k:
         raise ValueError(f"Number of samples N={N} cannot be smaller than number of clusters k={k}")
@@ -199,10 +219,10 @@ def run_fcag(
 
     Z = construct_anchor_bipartite_graph(X_arr, anchors, s=s)
 
-    d_c = np.sum(Z, axis=0)
+    d_c = np.sum(Z, axis=0, dtype=np.float64)
     d_c_inv_sqrt = 1.0 / np.sqrt(np.fmax(d_c, 1e-12))
 
-    ZT_Z = Z.T @ Z
+    ZT_Z = np.asarray(Z.T @ Z, dtype=np.float64)
     M = (d_c_inv_sqrt[:, None] * ZT_Z) * d_c_inv_sqrt[None, :]
     M = 0.5 * (M + M.T)
 
@@ -212,7 +232,8 @@ def run_fcag(
     evals_top = np.fmax(evals[top_indices], 1e-12)
     U_m = evecs[:, top_indices]
 
-    F = (Z * d_c_inv_sqrt[None, :]) @ (U_m / np.sqrt(evals_top)[None, :])
+    proj = (d_c_inv_sqrt[:, None] * U_m) / np.sqrt(evals_top)[None, :]
+    F = Z @ proj.astype(Z.dtype)
 
     F_norm = F / (np.linalg.norm(F, axis=1, keepdims=True) + 1e-12)
     labels = _kmeans_cluster(F_norm, k=k, random_state=seed, n_init=n_init)
@@ -226,6 +247,9 @@ def run_fcag(
         n_clusters=k,
         n_anchors=m,
         n_core=m,
+        embedding=F_norm,
+        bipartite_B=Z,
+        centroids=anchors,
     )
     return labels, runtime_seconds, metadata
 
@@ -287,10 +311,12 @@ def run_fastmvc(
     Scalability, Superiority, and Simplicity." IEEE TKDE, 2023.
     """
     t0 = time.perf_counter()
-    X_arr = np.asarray(X, dtype=np.float64)
-    if X_arr.ndim != 2:
-        raise ValueError(f"Input X must be a 2D matrix, got shape {X_arr.shape}")
-    N, D = X_arr.shape
+    X_in = np.asarray(X)
+    if X_in.ndim != 2:
+        raise ValueError(f"Input X must be a 2D matrix, got shape {X_in.shape}")
+    N, D = X_in.shape
+    work_dtype = np.float32 if (N >= 50000 or X_in.dtype == np.float32) else np.float64
+    X_arr = np.asarray(X_in, dtype=work_dtype)
 
     if N < k:
         raise ValueError(f"Number of samples N={N} cannot be smaller than number of clusters k={k}")
@@ -322,7 +348,7 @@ def run_fastmvc(
     sub_d = max(2, int(D * subspace_rate))
     sub_d = min(sub_d, D)
 
-    Z_fused = np.zeros((N, m), dtype=np.float64)
+    Z_fused = np.zeros((N, m), dtype=work_dtype)
 
     for _ in range(n_views):
         if sub_d < D:
@@ -333,14 +359,14 @@ def run_fastmvc(
 
         anchors_v = X_v[anchor_indices]
         Z_v = construct_anchor_bipartite_graph(X_v, anchors_v, s=s)
-        Z_fused += Z_v
+        Z_fused += Z_v.astype(work_dtype, copy=False)
 
-    Z_fused /= max(1, n_views)
+    Z_fused /= float(max(1, n_views))
 
-    d_c = np.sum(Z_fused, axis=0)
+    d_c = np.sum(Z_fused, axis=0, dtype=np.float64)
     d_c_inv_sqrt = 1.0 / np.sqrt(np.fmax(d_c, 1e-12))
 
-    ZT_Z = Z_fused.T @ Z_fused
+    ZT_Z = np.asarray(Z_fused.T @ Z_fused, dtype=np.float64)
     M = (d_c_inv_sqrt[:, None] * ZT_Z) * d_c_inv_sqrt[None, :]
     M = 0.5 * (M + M.T)
 
@@ -350,7 +376,8 @@ def run_fastmvc(
     evals_top = np.fmax(evals[top_indices], 1e-12)
     U_m = evecs[:, top_indices]
 
-    F = (Z_fused * d_c_inv_sqrt[None, :]) @ (U_m / np.sqrt(evals_top)[None, :])
+    proj = (d_c_inv_sqrt[:, None] * U_m) / np.sqrt(evals_top)[None, :]
+    F = Z_fused @ proj.astype(Z_fused.dtype)
 
     F_norm = F / (np.linalg.norm(F, axis=1, keepdims=True) + 1e-12)
     labels = _kmeans_cluster(F_norm, k=k, random_state=seed, n_init=n_init)
@@ -366,5 +393,8 @@ def run_fastmvc(
         n_anchors=m,
         n_views=n_views,
         n_core=m,
+        embedding=F_norm,
+        bipartite_B=Z_fused,
+        centroids=X_arr[anchor_indices],
     )
     return labels, runtime_seconds, metadata

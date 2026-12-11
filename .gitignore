@@ -14,7 +14,11 @@
 
 # Submission packages and publication source bundles (tracked in private archive)
 DMKD_Submission_Package/
+Submission_Packages/
 *.zip
+*.egg-info/
+.pytest_cache/
+results/discovery/
 
 # Research data and machine-local caches
 /data/raw/

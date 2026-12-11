@@ -1,168 +1,77 @@
-# CSD: Clustering Stability-Accuracy Discordance in High-Dimensional Biomedical Data
+# RABC: Regime-Adaptive Bipartite Consensus & High-Dimensional Cluster Diagnostics
 
-[![CI](https://github.com/AkashKundu114/clustering-stability-discordance/actions/workflows/ci.yml/badge.svg)](https://github.com/AkashKundu114/clustering-stability-discordance/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Tests: 82 Passing](https://img.shields.io/badge/tests-82%20passed-brightgreen.svg)](tests/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
-[![Code style: Ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
-[![Types: Mypy](https://img.shields.io/badge/types-mypy-blue.svg)](https://mypy-lang.org/)
-[![Reproducibility: 4-Tier Audit](https://img.shields.io/badge/reproducibility-4--tier%20audit-success.svg)](audit/)
 
-> **Note:** Under review.
->
-> Research code and reproducibility audit for *Stability, Accuracy, and Feature-Gated Bipartite Consensus Under Noise* by Kalyan Kumar Das, Akash Kundu, and Anirban Mukhopadhyay.
+> **Paper:** *"Regime-Adaptive Bipartite Consensus and Native-Space Validity Auditing for High-Dimensional Unsupervised Learning"*
 
 ---
 
-## 1. Scientific Overview & Core Thesis
+## 1. Overview & Key Contributions
 
-This repository (**CSD**) hosts the reproducible research software, saved-evidence verification tools, dataset governance manifests, and documentation for the research manuscript *Stability, Accuracy, and Feature-Gated Bipartite Consensus Under Noise*. The investigation evaluates **13 benchmark datasets** (spanning high-dimensional clinical cancer cohorts and multi-domain benchmarks) across **12 comparative clustering algorithms** to investigate whether resampling stability implies external reference-label accuracy under extreme noise ($D \gg N$).
-
-### Core Finding
-**Resampling stability and external reference-label accuracy are fundamentally distinct mathematical quantities.** In high-dimensional regimes dominated by distractor noise ($D/N > 20$), unsupervised clustering algorithms repeatedly converge onto mutually agreeing, data-driven noise partitions. These partitions achieve high subsample stability while exhibiting zero or near-zero agreement with external diagnostic ground-truth labels.
-
----
-
-## 2. Research Questions & Empirical Findings
-
-Across six clinical cancer microarray cohorts ($N = 60\text{--}253$, $D = 2{,}000\text{--}15{,}154$, $D/N = 28\text{--}124$) evaluated over 12 clustering algorithms with 30 subsampling iterations per cell ($62{,}640$ stability comparisons, $2{,}160$ external ARI measurements):
-
-1. **Does subsample stability guarantee external label accuracy in high-dimensional data?**
-   *Finding:* No. Unsupervised clustering algorithms repeatedly achieve subsample stability $\ge 0.50$ (up to $0.996$ for Ward on Prostate) while empirical Adjusted Rand Index (ARI) against clinical annotations collapses to chance (grand mean external ARI: $0.053$). The unconditional mean stability-accuracy discordance gap across all 72 cells is **$+0.457$** (median **$+0.442$**; historical mean gap $+0.464$).
-2. **Do discordant partitions reflect data-driven structure or permutation artifacts?**
-   *Finding:* Data-driven structure. Under column-permuted null controls where coordinate covariance is broken, stability collapses to near zero (grand mean $0.007$, actual $0.006608$). Thus, high empirical stability reflects genuine geometric concentration along data-driven coordinates, but along technical or noise axes unrelated to diagnostic classes.
-3. **Can modular algorithmic interventions bridge the stability-accuracy gap?**
-   *Finding:* Selectively. Using Gated Anchor Consensus (GAC) as an experimental ablation vehicle ($2 \times 2$ factorial), unguided random feature gating ($0.047$) and bipartite anchor graph compression alone ($0.046$) do not improve accuracy over ambient consensus ($0.037$). Unsupervised Bimodality-Gated Subspace Selection (BGSS) selectively recovers signal when informative coordinates possess marginal bimodality (elevating bipartite consensus to $0.217$, net gain $+0.169$ over matched random gating, $p = 0.031$, $n=6$), but yields negligible shifts on diffuse non-bimodal manifolds (Prostate $0.012$, CNS $-0.002$).
-4. **Does GAC dominate omnibus benchmarks?**
-   *Finding:* No. Across the 13-dataset multi-domain benchmark, the non-parametric Friedman omnibus test yields $\chi_F^2 = 11.556, p = 0.3979 \approx 0.40$ ($\text{df}=11$), failing to reject the null hypothesis of equal performance. All 12 algorithms reside in a **single statistical equivalence clique** ($\text{CD}=4.622 > \Delta_{\max}=2.615$). Simple K-Means ranks #1 omnibus ($5.15$), while GAC ranks #4 ($5.62$). GAC dominates only within the high-dimensional clinical subgroup ($n=6$, Rank 2.17).
+1. **Diagnostic Audit of High-Dimensional Cluster Stability ($D \gg N$):**
+   Across six high-dimensional biomedical cohorts (`cns`, `colon`, `leukemia`, `ovarian`, `prostate`, `srbct`; $D/N \in [27.8, 123.5]$; $30 \times 80\%$ stratified subsamples across $M=14$ algorithms), real subsample stability (median `0.481`) separates from column-permuted nulls (median `0.018`) yet correlates weakly with external ARI ($\rho = 0.20, p = 0.058$), while Ambient Euclidean Silhouette correlates *negatively* with ARI ($\rho = -0.32$). Pairing stability with permuted nulls, Rule ($\text{i}'$) degeneracy screening, and **algorithm-matched native-space internal CVIs** resolves these validation blind spots.
+2. **RABC (*Regime-Adaptive Bipartite Consensus*):**
+   A strictly unsupervised (`fit(X)` / `predict(X_query)` using only `X` and `K`), dataset-agnostic, $O(NL)$-memory algorithm combining:
+   - Zero-variance filtering and directional sparse-ray detection ($\zeta_0 \ge 0.70$)
+   - Marchenko–Pastur denoised SVD and occupancy-adjusted winsorized Sarle bimodality gating
+   - Multi-geometry Jaccard-SNN ($N \le 3{,}200$) and $O(NL)$ $K$-scaled Anchor Bipartite Transfer-Cut ($N > 3{,}200$) across Euclidean ($E$), Spherical ($S$), Square-Root Balanced ($B$), and Equalized ($U$) views
+   - View-native internal selection with binary rank-1 PC1 confounder & strong-manifold guards, HBGF fusion, exact $O(N)$ determinacy, and inductive 1-NN/centroid out-of-sample assignment.
+3. **Omnibus Benchmark & Million-Scale Results:**
+   - **45 Deduplicated Primary Tier Cohorts ($M=14$, 3 seeds):** Friedman $\chi^2 = 72.71$ ($p = 2.53 \times 10^{-10}$, $\text{CD}_{0.05} = 2.958$); **RABC ranks #1** (mean rank **`4.46`**, median `3.0`, Top-1 on `16/45`), beating all 13 baselines under Holm-corrected Wilcoxon tests ($p_{\text{holm}} \le 0.013$). Excluding `FastMVC*` ($M=13$), RABC remains #1 (mean rank **`4.19`**).
+   - **Large-Scale Stress Tier:** Completes `cifar10` ($N=60\text{k}$) in `4.60 s` ($\text{ARI}=0.839$), `covertype` ($N=581\text{k}$) in `23.4 s`, and `unsw_nb15` ($N=2.28\text{M}$) in `60.8 s`.
 
 ---
 
-## 3. Repository Architecture
+## 2. Installation & Quickstart
 
-```text
-csd/
-├── .github/workflows/ci.yml       # Automated CI (lint, typing, tests, smoke verification)
-├── audit/
-│   └── submission_reproducibility/# Independent reproducibility audit and link records
-├── configs/                       # Algorithm and dataset execution configurations
-├── data/
-│   ├── dataset_registry.csv       # 13-dataset governance registry with licenses and routes
-│   ├── registry.yaml              # Structural registry schemas
-│   └── manifests/
-│       ├── public_artifacts.csv   # 4,323 verified public telemetry/summary records
-│       ├── restricted_artifacts.csv# Restricted partitions and clinical caches
-│       └── source_fetch_only.csv  # Direct upstream download sources
-├── docs/                          # Comprehensive documentation suite (30+ topics)
-│   ├── submitted_manuscript.md    # Mapping for 48-page submitted PDF
-│   ├── experiment_catalog.md      # Detailed catalog of EXP-01 through EXP-07
-│   ├── result_dictionary.md       # Exact metric definitions and values
-│   ├── reproducibility_architecture.md # 4-tier reproduction framework
-│   ├── data_rights.md             # Category A, B, and C redistribution classifications
-│   ├── experimental_provenance.md # Provenance levels (Authenticated vs Corroborated)
-│   └── limitations.md             # Scientific, hardware, and operational boundaries
-├── environment/                   # Container and environment lockfiles
-├── reproduction/
-│   ├── scripts/
-│   │   ├── recompute_saved_stability.py  # Tier 2 six-cohort stability recalculation (<60s)
-│   │   └── recompute_benchmark_scores.py # Tier 1 13-dataset Friedman rank test (<30s)
-│   └── reviewer_guide/            # Step-by-step reviewer instructions
-├── scripts/                       # CLI runners (reproduce.py, fetch_data.py, evaluate.py)
-├── src/
-│   ├── csd/                       # Canonical package namespace
-│   ├── icc/                       # Core algorithms, consensus engine, and metrics
-│   └── cicc/                      # Conformal inductive consensus modules
-├── tests/                         # Test suite (150 collected; 82 unit tests passing)
-├── CITATION.cff                   # Citation metadata
-├── DATA_AVAILABILITY.md           # Tiered data governance statement
-├── ENVIRONMENT.md                 # System requirements and dependency lockfiles
-├── EXPERIMENTAL_PROTOCOL.md       # Random seeds, subsample splits, and formulas
-├── LICENSE                        # MIT License
-├── README.md                      # This document
-├── REPRODUCIBILITY.md             # 4-tier reproduction framework
-└── THIRD_PARTY_NOTICES.md         # Upstream data licensing and provenance notices
+```bash
+git clone https://github.com/AkashKundu114/RABC.git
+cd RABC
+pip install -e .
+```
+
+```python
+import numpy as np
+from rabc import RABC, run_rabc
+
+X = np.random.randn(500, 2000)
+model = RABC(n_clusters=3, random_state=42).fit(X)
+labels = model.labels_
+test_labels = model.predict(np.random.randn(50, 2000))
 ```
 
 ---
 
-## 4. Quickstart: Verification & Reproduction
+## 3. Dataset Sources (Data Availability)
 
-### 4.1 Environment Setup
-```powershell
-# Clone the canonical repository
-git clone https://github.com/AkashKundu114/clustering-stability-discordance.git
-cd clustering-stability-discordance
-
-# Create and activate a clean Python 3.10+ virtual environment
-python -m venv .venv
-# On Windows (PowerShell):
-.\.venv\Scripts\Activate.ps1
-# On Linux/macOS:
-source .venv/bin/activate
-
-# Install core and test dependencies
-pip install -e ".[dev]"
-```
-
-### 4.2 Run Test Suite (Tier 0)
-```powershell
-python -m pytest tests/unit tests/test_reproduce_cli.py
-```
-*Expected Result:* **82 unit tests and 4 CLI tests pass in ~85s.**
-
-### 4.3 Tier 1: Aggregate Score Re-Aggregation & Friedman Test
-```powershell
-python reproduction/scripts/recompute_benchmark_scores.py \
-    --scores data/historical_benchmarks/benchmark_matrix_passF.csv data/historical_benchmarks/exp3_cohirf_benchmark.csv \
-    --output-dir results/tier1_recomputed
-```
-*Expected Result:* Re-aggregates 3,000 score rows and verifies $\chi_F^2 = 11.556, p = 0.3979 \approx 0.40$, K-Means Rank 1 ($5.15$), and GAC Rank 4 ($5.62$) in $< 30\text{ seconds}$.
-
-### 4.4 Tier 2: Saved-Partition Subsample Stability Recalculation
-```powershell
-python reproduction/scripts/recompute_saved_stability.py \
-    --data-root /path/to/evidence_bundle \
-    --output-dir results/tier2_recomputed
-```
-*Expected Result:* Recalculates all 62,640 pairwise subsample stability ARIs and 2,160 external ARIs in $< 60\text{ seconds}$ without refitting base models, reproducing grand mean stability ($0.510$), accuracy ($0.053$), gap ($+0.457$), null ($0.007$), Rule (i') 18-cell subset ($+0.715$), and Rule (iii) core ($+0.687$).
+All 45 Primary Tier and 3 Large-Scale Stress Tier cohorts are publicly accessible from their upstream repositories:
+- **OpenML** (clinical microarrays & tabular benchmarks): <https://www.openml.org>
+- **UCI Machine Learning Repository** (`arcene`, `arrhythmia`, `dermatology`, `dry_bean`, `ecoli`, `har`, `ionosphere`, `isolet`, `madelon`, `mice_protein`, `newsgroups20`, `parkinsons`, `qsar_biodeg`, `sonar`, `thyroid_ann`, `wine`, `covertype`): <https://archive.ics.uci.edu>
+- **CuMiDa Cancer Microarray Repository** (`ap_*`, `breast_*`, `chemo_taxane`, `dlbcl_shipp`, `gcm_ramaswamy`, `gli`, `lung_*`, `lymphoma9`, `mll_armstrong`, `smk`): <https://sbcb.inf.ufrgs.br/cumida>
+- **10x Genomics PBMC68k**: <https://www.10xgenomics.com/datasets>
+- **CIFAR-10**: <https://www.cs.toronto.edu/~kriz/cifar.html>
+- **UNSW-NB15**: <https://research.unsw.edu.au/projects/unsw-nb15-dataset>
+- **Indian Pines (UPV/EHU)**: <http://www.ehu.eus/ccwintco/index.php/Hyperspectral_Remote_Sensing_Scenes>
+- **Extended Yale B**: <http://vision.ucsd.edu/~leekc/ExtYaleDatabase/ExtYaleB.html>
 
 ---
 
-## 5. Dataset Governance & Rights
+## 4. Reproducing Tests, Results, Tables, and Figures
 
-To comply with ethical regulations, biobank data-use agreements, and third-party licenses:
-- **Category A (Public Open Access - CC BY 4.0):** Sonar, Madelon, ISOLET, 20 Newsgroups, PBMC68k reduced. Fully distributable with attribution.
-- **Category B (Source-Fetch-Only - Clinical Microarrays & University Servers):** Human cancer tissue biopsies (CNS, Colon, Leukemia, Ovarian, Prostate, SRBCT) and Indian Pines hyperspectral scene. Patient-indexed raw matrices are not bundled in public git; retrieved dynamically via OpenML API or institutional server.
-- **Category C (Restricted Redistribution - Explicit Legal Proscription):** Extended Yale Face Database B (Yale CVC terms prohibit public redistribution in third-party archives). Acquired dynamically via `icc.datasets.image.load_yale_b`.
+```bash
+# Run full unit & regression test suite
+pytest tests --no-cov -q
 
-See [`DATA_AVAILABILITY.md`](DATA_AVAILABILITY.md) and [`docs/data_rights.md`](docs/data_rights.md).
+# Regenerate LaTeX tables & statistics from results/final/
+python scripts/make_stats.py
 
----
-
-## 6. Citation
-
-If you use this codebase or refer to the stability-accuracy discordance findings, please cite:
-
-```bibtex
-@article{das2026stability,
-  title={Stability, Accuracy, and Feature-Gated Bipartite Consensus Under Noise},
-  author={Das, Kalyan Kumar and Kundu, Akash and Mukhopadhyay, Anirban},
-  year={2026},
-  journal={Data Mining and Knowledge Discovery (Under Review)},
-  note={Under review}
-}
-
-@software{csd2026code,
-  author={Das, Kalyan Kumar and Kundu, Akash and Mukhopadhyay, Anirban},
-  title={CSD: Clustering Stability-Accuracy Discordance in High-Dimensional Biomedical Data},
-  year={2026},
-  version={1.0.0-rc2},
-  url={https://github.com/AkashKundu114/clustering-stability-discordance},
-}
+# Regenerate all 300-DPI figures from results/final/
+python scripts/generate_figures.py
 ```
 
 ---
 
-## 7. License
+## 5. License
 
-This software is distributed under the [MIT License](LICENSE). Third-party datasets remain subject to their respective original licenses and institutional terms.
+Released under the [MIT License](LICENSE).

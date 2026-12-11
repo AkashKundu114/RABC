@@ -5,7 +5,7 @@
 **Authors:** Kalyan Kumar Das (Techno India University), Akash Kundu (Techno India University), Anirban Mukhopadhyay (University of Kalyani)
 **Journal:** Springer Nature - *Data Mining and Knowledge Discovery* (DMKD)
 **Status:** Under review
-**Canonical Repository:** [https://github.com/AkashKundu114/clustering-stability-discordance](https://github.com/AkashKundu114/clustering-stability-discordance)
+**Canonical Repository:** [https://github.com/AkashKundu114/RABC](https://github.com/AkashKundu114/RABC)
 
 ---
 
@@ -34,7 +34,7 @@ The repository distributes software under the MIT License. Cite the exact softwa
   author={Das, Kalyan Kumar and Kundu, Akash and Mukhopadhyay, Anirban},
   title={CSD: Clustering Stability-Accuracy Discordance in High-Dimensional Biomedical Data},
   year={2026},
-  url={https://github.com/AkashKundu114/clustering-stability-discordance},
+  url={https://github.com/AkashKundu114/RABC},
 }
 ```
 

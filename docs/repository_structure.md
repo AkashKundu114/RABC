@@ -1,6 +1,6 @@
 # Repository Structure & Component Architecture
 
-**Canonical Repository:** [https://github.com/AkashKundu114/clustering-stability-discordance](https://github.com/AkashKundu114/clustering-stability-discordance)
+**Canonical Repository:** [https://github.com/AkashKundu114/RABC](https://github.com/AkashKundu114/RABC)
 **Package Name:** `csd` (Version `1.0.0-rc2`)
 **Submitted Manuscript Reference:** *Stability, Accuracy, and Feature-Gated Bipartite Consensus Under Noise*
 **Authors:** Kalyan Kumar Das, Akash Kundu, Anirban Mukhopadhyay

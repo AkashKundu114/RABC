@@ -78,8 +78,8 @@ def main() -> int:
         "CITATION.cff": str(cff.get("version")),
         ".zenodo.json": str(zenodo.get("version")),
     }
-    if project_name not in ("csd", "icc-clustering", "csd-reproducibility"):
-        errors.append("pyproject distribution name must be csd (import package remains icc)")
+    if project_name not in ("rabc", "rabc-clustering", "csd", "icc-clustering", "csd-reproducibility"):
+        errors.append("pyproject distribution name must be rabc (or legacy csd)")
     if len(set(versions.values())) != 1 or None in versions.values():
         errors.append(f"version metadata mismatch: {versions}")
     if zenodo.get("upload_type") != "software" or zenodo.get("license") != "MIT":

@@ -36,10 +36,16 @@ from .cohirf import CoHiRF, run_cohirf
 from .consensus import (
     run_icc_v1,
     run_icc_v2,
+    run_icc_v3,
     run_li_et_al_2019,
+    run_rabc,
     run_standard_consensus,
 )
 from .deep import run_dec
+from .density import run_dbscan, run_hdbscan
+from .leiden_snn import run_leiden_snn, run_spectral_snn
+from .probabilistic import run_gmm, run_gmm_bic, run_gmm_icl
+from .sparse_kmeans import run_sparse_kmeans
 
 _PROJECT_ROOT = Path(__file__).resolve().parents[3]
 _CONFIG_PATH = _PROJECT_ROOT / "configs" / "baselines.yaml"
@@ -76,6 +82,10 @@ _STATIC_DISPATCH: Dict[str, Callable] = {
     "run_icc_v1": run_icc_v1,
     "icc_v2": run_icc_v2,
     "run_icc_v2": run_icc_v2,
+    "rabc": run_rabc,
+    "run_rabc": run_rabc,
+    "icc_v3": run_icc_v3,
+    "run_icc_v3": run_icc_v3,
     "dec": run_dec,
     "run_dec": run_dec,
     "fcag": run_fcag,
@@ -84,6 +94,23 @@ _STATIC_DISPATCH: Dict[str, Callable] = {
     "cohirf": run_cohirf,
     "run_cohirf": run_cohirf,
     "run_fastmvc": run_fastmvc,
+    "gmm": run_gmm,
+    "run_gmm": run_gmm,
+    "gmm_bic": run_gmm_bic,
+    "run_gmm_bic": run_gmm_bic,
+    "gmm_icl": run_gmm_icl,
+    "run_gmm_icl": run_gmm_icl,
+    "sparse_kmeans": run_sparse_kmeans,
+    "run_sparse_kmeans": run_sparse_kmeans,
+    "spectral_snn": run_spectral_snn,
+    "run_spectral_snn": run_spectral_snn,
+    "leiden_snn": run_leiden_snn,
+    "leiden": run_leiden_snn,
+    "run_leiden_snn": run_leiden_snn,
+    "hdbscan": run_hdbscan,
+    "run_hdbscan": run_hdbscan,
+    "dbscan": run_dbscan,
+    "run_dbscan": run_dbscan,
 }
 
 

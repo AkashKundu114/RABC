@@ -1,0 +1,5233 @@
+[
+  {
+    "dataset": "cifar10",
+    "algorithm": "icc_v3",
+    "seed": 42,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 4.593598199993721,
+    "metrics": {
+      "ari": 0.8694545829238547,
+      "nmi": 0.8780102048529439,
+      "ami": 0.877974393053206,
+      "v_measure": 0.8780102048529439,
+      "fm_index": 0.8825585084900099
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "icc_v3",
+      "selected_view": "KMs+C",
+      "n_samples": 60000,
+      "n_features": 384,
+      "n_clusters": 10,
+      "n_anchors": 70,
+      "n_base": 12,
+      "n_core": 33683,
+      "embedding_shape": [
+        60000,
+        10
+      ],
+      "bipartite_B_shape": [
+        60000,
+        70
+      ],
+      "selected_features_shape": [
+        96
+      ],
+      "centroids_shape": [
+        10,
+        384
+      ],
+      "stability_shape": [
+        60000
+      ],
+      "feature_scores_shape": [
+        384
+      ],
+      "status": "SUCCESS",
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.08390934765338898,
+      "simplified_silhouette": 0.14414094834552624,
+      "calinski_harabasz": 1681.524821236004,
+      "davies_bouldin": 3.341864300030174,
+      "active_silhouette": 0.9253548979759216,
+      "active_simplified_silhouette": 0.9338267261130044,
+      "active_calinski_harabasz": 258185.09428465652,
+      "active_davies_bouldin": 0.22291241789394292,
+      "subspace_silhouette": 0.07202348858118057,
+      "subspace_simplified_silhouette": 0.12955239196875565,
+      "subspace_calinski_harabasz": 1627.7826244021912,
+      "subspace_davies_bouldin": 3.382065698054447,
+      "inertia_ratio": 0.7985493435631266,
+      "knn_ncut": 0.7092264854478495,
+      "knn_modularity": 0.8305462451010539,
+      "knn_conductance_mean": 0.07092264854478496,
+      "knn_conductance_max": 0.14578468811346448,
+      "native_ncut": 0.9117169732925119,
+      "native_modularity": 0.8089803986020695,
+      "native_conductance_mean": 0.09117169732925119,
+      "native_conductance_max": 0.2338067827100456,
+      "dbcv": -0.12575067140673868
+    },
+    "non_degeneracy": {
+      "k_effective": 10,
+      "min_cluster_fraction": 0.0818,
+      "cluster_balance_entropy": 0.9984357106526763,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "icc_v3",
+    "seed": 43,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 4.746183700000984,
+    "metrics": {
+      "ari": 0.8291752444354699,
+      "nmi": 0.8583799090133868,
+      "ami": 0.8583382242373249,
+      "v_measure": 0.8583799090133868,
+      "fm_index": 0.8465993081048676
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "icc_v3",
+      "selected_view": "S",
+      "n_samples": 60000,
+      "n_features": 384,
+      "n_clusters": 10,
+      "n_anchors": 80,
+      "n_base": 12,
+      "n_core": 33783,
+      "embedding_shape": [
+        60000,
+        10
+      ],
+      "bipartite_B_shape": [
+        60000,
+        80
+      ],
+      "selected_features_shape": [
+        96
+      ],
+      "centroids_shape": [
+        10,
+        384
+      ],
+      "stability_shape": [
+        60000
+      ],
+      "feature_scores_shape": [
+        384
+      ],
+      "status": "SUCCESS",
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.0839361846446991,
+      "simplified_silhouette": 0.14432910880893685,
+      "calinski_harabasz": 1663.5435875877486,
+      "davies_bouldin": 3.295547910395169,
+      "active_silhouette": 0.8016558885574341,
+      "active_simplified_silhouette": 0.8482227755202796,
+      "active_calinski_harabasz": 99638.226673285,
+      "active_davies_bouldin": 0.35325114173285055,
+      "subspace_silhouette": 0.07210154086351395,
+      "subspace_simplified_silhouette": 0.13021088989743487,
+      "subspace_calinski_harabasz": 1615.2164894830048,
+      "subspace_davies_bouldin": 3.3155035079725232,
+      "inertia_ratio": 0.8002732877832035,
+      "knn_ncut": 0.7015031683467652,
+      "knn_modularity": 0.8290867652667495,
+      "knn_conductance_mean": 0.07015031683467651,
+      "knn_conductance_max": 0.1485103043674879,
+      "native_ncut": 1.1257794602038929,
+      "native_modularity": 0.770116412309587,
+      "native_conductance_mean": 0.11257794602038929,
+      "native_conductance_max": 0.25027751058735404,
+      "dbcv": -0.1388286653467113
+    },
+    "non_degeneracy": {
+      "k_effective": 10,
+      "min_cluster_fraction": 0.061283333333333335,
+      "cluster_balance_entropy": 0.9931726574173336,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "icc_v3",
+    "seed": 44,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 4.466486400007852,
+    "metrics": {
+      "ari": 0.8198223954879621,
+      "nmi": 0.8525992625775842,
+      "ami": 0.8525558484361657,
+      "v_measure": 0.8525992625775841,
+      "fm_index": 0.8382747956251513
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "icc_v3",
+      "selected_view": "S",
+      "n_samples": 60000,
+      "n_features": 384,
+      "n_clusters": 10,
+      "n_anchors": 80,
+      "n_base": 12,
+      "n_core": 31850,
+      "embedding_shape": [
+        60000,
+        10
+      ],
+      "bipartite_B_shape": [
+        60000,
+        80
+      ],
+      "selected_features_shape": [
+        96
+      ],
+      "centroids_shape": [
+        10,
+        384
+      ],
+      "stability_shape": [
+        60000
+      ],
+      "feature_scores_shape": [
+        384
+      ],
+      "status": "SUCCESS",
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.08351790904998779,
+      "simplified_silhouette": 0.14476130679254606,
+      "calinski_harabasz": 1662.5668253208219,
+      "davies_bouldin": 3.281064793261401,
+      "active_silhouette": 0.815252423286438,
+      "active_simplified_silhouette": 0.8549877857632457,
+      "active_calinski_harabasz": 106423.89859918738,
+      "active_davies_bouldin": 0.3266916169298594,
+      "subspace_silhouette": 0.07197235524654388,
+      "subspace_simplified_silhouette": 0.13023261468077776,
+      "subspace_calinski_harabasz": 1608.586981531899,
+      "subspace_davies_bouldin": 3.304683370049239,
+      "inertia_ratio": 0.8003671476852303,
+      "knn_ncut": 0.7204594875868144,
+      "knn_modularity": 0.8262238525543278,
+      "knn_conductance_mean": 0.07204594875868146,
+      "knn_conductance_max": 0.14137597107857025,
+      "native_ncut": 0.9108605428534388,
+      "native_modularity": 0.7924278498351575,
+      "native_conductance_mean": 0.09108605428534389,
+      "native_conductance_max": 0.31652704898811435,
+      "dbcv": -0.1517711079964083
+    },
+    "non_degeneracy": {
+      "k_effective": 10,
+      "min_cluster_fraction": 0.05881666666666667,
+      "cluster_balance_entropy": 0.9918985802439296,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "icc_v2",
+    "seed": 42,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 4.258795899993856,
+    "metrics": {
+      "ari": 0.7039232612259018,
+      "nmi": 0.7553632820346624,
+      "ami": 0.7552905076810976,
+      "v_measure": 0.7553632820346624,
+      "fm_index": 0.7357711581786859
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "icc_v2",
+      "n_samples": 60000,
+      "n_features": 384,
+      "n_clusters": 10,
+      "n_anchors": 40,
+      "n_base": 25,
+      "n_core": 500,
+      "embedding_shape": [
+        60000,
+        10
+      ],
+      "bipartite_B_shape": [
+        60000,
+        40
+      ],
+      "selected_features_shape": [
+        100
+      ],
+      "centroids_shape": [
+        10,
+        384
+      ],
+      "stability_shape": [
+        60000
+      ],
+      "feature_scores_shape": [
+        384
+      ],
+      "status": "SUCCESS",
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.07646831125020981,
+      "simplified_silhouette": 0.10768223237257968,
+      "calinski_harabasz": 1487.8257867702398,
+      "davies_bouldin": 4.159470528010317,
+      "active_silhouette": 0.6931723356246948,
+      "active_simplified_silhouette": 0.7515751536546202,
+      "active_calinski_harabasz": 71762.45266425479,
+      "active_davies_bouldin": 0.742779167784076,
+      "subspace_silhouette": 0.08974745869636536,
+      "subspace_simplified_silhouette": 0.1313397952967179,
+      "subspace_calinski_harabasz": 2219.578743338739,
+      "subspace_davies_bouldin": 3.6838632223007517,
+      "inertia_ratio": 0.8175203974519571,
+      "knn_ncut": 1.90091023193903,
+      "knn_modularity": 0.7634116596143372,
+      "knn_conductance_mean": 0.190091023193903,
+      "knn_conductance_max": 0.8443117463983612,
+      "native_ncut": 4.534160953105198,
+      "native_modularity": 0.4663540702444638,
+      "native_conductance_mean": 0.45341609531051974,
+      "native_conductance_max": 0.955006259536903,
+      "dbcv": -0.18895938984859156
+    },
+    "non_degeneracy": {
+      "k_effective": 10,
+      "min_cluster_fraction": 0.0206,
+      "cluster_balance_entropy": 0.9723612058235216,
+      "is_degenerate": true,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "icc_v2",
+    "seed": 43,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 3.825731899996754,
+    "metrics": {
+      "ari": 0.5417424216557439,
+      "nmi": 0.640390599391959,
+      "ami": 0.6402803590135863,
+      "v_measure": 0.640390599391959,
+      "fm_index": 0.6015381079481479
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "icc_v2",
+      "n_samples": 60000,
+      "n_features": 384,
+      "n_clusters": 10,
+      "n_anchors": 40,
+      "n_base": 25,
+      "n_core": 500,
+      "embedding_shape": [
+        60000,
+        10
+      ],
+      "bipartite_B_shape": [
+        60000,
+        40
+      ],
+      "selected_features_shape": [
+        100
+      ],
+      "centroids_shape": [
+        10,
+        384
+      ],
+      "stability_shape": [
+        60000
+      ],
+      "feature_scores_shape": [
+        384
+      ],
+      "status": "SUCCESS",
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.048204321414232254,
+      "simplified_silhouette": 0.07830880242089955,
+      "calinski_harabasz": 1187.6020850719049,
+      "davies_bouldin": 4.963722913639446,
+      "active_silhouette": 0.6106409430503845,
+      "active_simplified_silhouette": 0.68626246500165,
+      "active_calinski_harabasz": 45063.931274806346,
+      "active_davies_bouldin": 0.8723419635209225,
+      "subspace_silhouette": 0.05904136970639229,
+      "subspace_simplified_silhouette": 0.0951809770474368,
+      "subspace_calinski_harabasz": 1845.0658948343414,
+      "subspace_davies_bouldin": 4.346657845771285,
+      "inertia_ratio": 0.8487739404430169,
+      "knn_ncut": 3.370332480444807,
+      "knn_modularity": 0.6714991220583324,
+      "knn_conductance_mean": 0.3370332480444807,
+      "knn_conductance_max": 0.8855675432735295,
+      "native_ncut": 5.248083115067863,
+      "native_modularity": 0.4574034436559186,
+      "native_conductance_mean": 0.5248083115067863,
+      "native_conductance_max": 0.9581384903351148,
+      "dbcv": -0.26313646140080055
+    },
+    "non_degeneracy": {
+      "k_effective": 10,
+      "min_cluster_fraction": 0.015616666666666666,
+      "cluster_balance_entropy": 0.9143430112482303,
+      "is_degenerate": true,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "icc_v2",
+    "seed": 44,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 3.608025200010161,
+    "metrics": {
+      "ari": 0.6850594752518402,
+      "nmi": 0.7405832484482386,
+      "ami": 0.7405056470236404,
+      "v_measure": 0.7405832484482388,
+      "fm_index": 0.72054567674969
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "icc_v2",
+      "n_samples": 60000,
+      "n_features": 384,
+      "n_clusters": 10,
+      "n_anchors": 40,
+      "n_base": 25,
+      "n_core": 500,
+      "embedding_shape": [
+        60000,
+        10
+      ],
+      "bipartite_B_shape": [
+        60000,
+        40
+      ],
+      "selected_features_shape": [
+        100
+      ],
+      "centroids_shape": [
+        10,
+        384
+      ],
+      "stability_shape": [
+        60000
+      ],
+      "feature_scores_shape": [
+        384
+      ],
+      "status": "SUCCESS",
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.07181615382432938,
+      "simplified_silhouette": 0.10103927102911618,
+      "calinski_harabasz": 1432.0247185850576,
+      "davies_bouldin": 4.860257889273617,
+      "active_silhouette": 0.7017928957939148,
+      "active_simplified_silhouette": 0.7535400450524765,
+      "active_calinski_harabasz": 80275.78827717011,
+      "active_davies_bouldin": 0.8695266536945251,
+      "subspace_silhouette": 0.08755727857351303,
+      "subspace_simplified_silhouette": 0.12222348117409165,
+      "subspace_calinski_harabasz": 2157.407022696558,
+      "subspace_davies_bouldin": 4.192080595432815,
+      "inertia_ratio": 0.8231539953783247,
+      "knn_ncut": 2.3677268907214293,
+      "knn_modularity": 0.7478854768294597,
+      "knn_conductance_mean": 0.23677268907214297,
+      "knn_conductance_max": 0.8108684598879583,
+      "native_ncut": 4.629136843281625,
+      "native_modularity": 0.48183258905258475,
+      "native_conductance_mean": 0.4629136843281625,
+      "native_conductance_max": 0.959448256173016,
+      "dbcv": -0.18614022641597291
+    },
+    "non_degeneracy": {
+      "k_effective": 10,
+      "min_cluster_fraction": 0.0298,
+      "cluster_balance_entropy": 0.9614251716756791,
+      "is_degenerate": true,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "icc_v1",
+    "seed": 42,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'icc_v1' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=60000).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "icc_v1",
+    "seed": 43,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'icc_v1' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=60000).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "icc_v1",
+    "seed": 44,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'icc_v1' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=60000).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "kmeans",
+    "seed": 42,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 12.94664529999136,
+    "metrics": {
+      "ari": 0.84919551684454,
+      "nmi": 0.8669052197801695,
+      "ami": 0.8668661480876401,
+      "v_measure": 0.8669052197801695,
+      "fm_index": 0.8643344217418197
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "kmeans",
+      "n_samples": 60000,
+      "n_features": 384,
+      "n_clusters": 10,
+      "centroids_shape": [
+        10,
+        384
+      ],
+      "n_core": 60000,
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.08222205191850662,
+      "simplified_silhouette": 0.13932702981306994,
+      "calinski_harabasz": 1690.6072742332806,
+      "davies_bouldin": 3.439682849887712,
+      "inertia_ratio": 0.7976813869391768
+    },
+    "non_degeneracy": {
+      "k_effective": 10,
+      "min_cluster_fraction": 0.0863,
+      "cluster_balance_entropy": 0.998441933095465,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "kmeans",
+    "seed": 43,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 11.328881599998567,
+    "metrics": {
+      "ari": 0.8282624850994341,
+      "nmi": 0.8638921593508719,
+      "ami": 0.8638520536573616,
+      "v_measure": 0.8638921593508718,
+      "fm_index": 0.8459303857135788
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "kmeans",
+      "n_samples": 60000,
+      "n_features": 384,
+      "n_clusters": 10,
+      "centroids_shape": [
+        10,
+        384
+      ],
+      "n_core": 60000,
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.08529414236545563,
+      "simplified_silhouette": 0.1462653529634147,
+      "calinski_harabasz": 1685.380646624192,
+      "davies_bouldin": 3.272691007118239,
+      "inertia_ratio": 0.7981806343839297
+    },
+    "non_degeneracy": {
+      "k_effective": 10,
+      "min_cluster_fraction": 0.05798333333333333,
+      "cluster_balance_entropy": 0.9910238256609465,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "kmeans",
+    "seed": 44,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 13.831567300003371,
+    "metrics": {
+      "ari": 0.8486002954700549,
+      "nmi": 0.8666661831886562,
+      "ami": 0.8666270408043677,
+      "v_measure": 0.8666661831886562,
+      "fm_index": 0.863799886274008
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "kmeans",
+      "n_samples": 60000,
+      "n_features": 384,
+      "n_clusters": 10,
+      "centroids_shape": [
+        10,
+        384
+      ],
+      "n_core": 60000,
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.08231083303689957,
+      "simplified_silhouette": 0.1393449183799351,
+      "calinski_harabasz": 1690.6078699473835,
+      "davies_bouldin": 3.438583633700264,
+      "inertia_ratio": 0.7976813300721641
+    },
+    "non_degeneracy": {
+      "k_effective": 10,
+      "min_cluster_fraction": 0.08583333333333333,
+      "cluster_balance_entropy": 0.9984155241864993,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "fcag",
+    "seed": 42,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 8.141369199991459,
+    "metrics": {
+      "ari": 0.7975160159231041,
+      "nmi": 0.836409311785548,
+      "ami": 0.8363610740192166,
+      "v_measure": 0.836409311785548,
+      "fm_index": 0.8184107168784278
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "FCAG",
+      "n_samples": 60000,
+      "n_features": 384,
+      "n_clusters": 10,
+      "n_anchors": 100,
+      "n_core": 100,
+      "embedding_shape": [
+        60000,
+        10
+      ],
+      "bipartite_B_shape": [
+        60000,
+        100
+      ],
+      "centroids_shape": [
+        100,
+        384
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.0827169343829155,
+      "simplified_silhouette": 0.14198738286746243,
+      "calinski_harabasz": 1647.2501582975399,
+      "davies_bouldin": 3.3272532698136397,
+      "active_silhouette": 0.8004122376441956,
+      "active_simplified_silhouette": 0.849708288349434,
+      "active_calinski_harabasz": 103710.57771286214,
+      "active_davies_bouldin": 0.34961895152187294,
+      "knn_ncut": 0.8088651001804659,
+      "knn_modularity": 0.8163656147746204,
+      "knn_conductance_mean": 0.08088651001804659,
+      "knn_conductance_max": 0.17019354238561915,
+      "native_ncut": 1.4479636579998738,
+      "native_modularity": 0.7571517199529105,
+      "native_conductance_mean": 0.1447963657999874,
+      "native_conductance_max": 0.280675600154806,
+      "dbcv": -0.1399021631548418
+    },
+    "non_degeneracy": {
+      "k_effective": 10,
+      "min_cluster_fraction": 0.0546,
+      "cluster_balance_entropy": 0.9896299748764152,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "fcag",
+    "seed": 43,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 7.951154599999427,
+    "metrics": {
+      "ari": 0.7919974940413858,
+      "nmi": 0.8345748426641568,
+      "ami": 0.8345260082999837,
+      "v_measure": 0.8345748426641568,
+      "fm_index": 0.8136363731723611
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "FCAG",
+      "n_samples": 60000,
+      "n_features": 384,
+      "n_clusters": 10,
+      "n_anchors": 100,
+      "n_core": 100,
+      "embedding_shape": [
+        60000,
+        10
+      ],
+      "bipartite_B_shape": [
+        60000,
+        100
+      ],
+      "centroids_shape": [
+        100,
+        384
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.08217408508062363,
+      "simplified_silhouette": 0.14343338435844083,
+      "calinski_harabasz": 1651.4516661507928,
+      "davies_bouldin": 3.294166862150347,
+      "active_silhouette": 0.8058426976203918,
+      "active_simplified_silhouette": 0.8532685761872537,
+      "active_calinski_harabasz": 103786.0363354522,
+      "active_davies_bouldin": 0.3131285084977341,
+      "knn_ncut": 0.7424195608273594,
+      "knn_modularity": 0.8206397441042856,
+      "knn_conductance_mean": 0.07424195608273595,
+      "knn_conductance_max": 0.1619540485152596,
+      "native_ncut": 1.6074663294090545,
+      "native_modularity": 0.7383102486514814,
+      "native_conductance_mean": 0.16074663294090547,
+      "native_conductance_max": 0.3074999350427836,
+      "dbcv": -0.1554349300685935
+    },
+    "non_degeneracy": {
+      "k_effective": 10,
+      "min_cluster_fraction": 0.05196666666666667,
+      "cluster_balance_entropy": 0.987372407190499,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "fcag",
+    "seed": 44,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 7.760468700013007,
+    "metrics": {
+      "ari": 0.7832515892073639,
+      "nmi": 0.8252615056050295,
+      "ami": 0.825209936904519,
+      "v_measure": 0.8252615056050295,
+      "fm_index": 0.8057185105320342
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "FCAG",
+      "n_samples": 60000,
+      "n_features": 384,
+      "n_clusters": 10,
+      "n_anchors": 100,
+      "n_core": 100,
+      "embedding_shape": [
+        60000,
+        10
+      ],
+      "bipartite_B_shape": [
+        60000,
+        100
+      ],
+      "centroids_shape": [
+        100,
+        384
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.08440990000963211,
+      "simplified_silhouette": 0.14123258870303332,
+      "calinski_harabasz": 1636.9748690194656,
+      "davies_bouldin": 3.3469871819764947,
+      "active_silhouette": 0.8071470856666565,
+      "active_simplified_silhouette": 0.8458868634708657,
+      "active_calinski_harabasz": 99186.36616367797,
+      "active_davies_bouldin": 0.35781709166784215,
+      "knn_ncut": 0.7875097941387388,
+      "knn_modularity": 0.8187947230669721,
+      "knn_conductance_mean": 0.07875097941387388,
+      "knn_conductance_max": 0.18828652884371036,
+      "native_ncut": 1.5294492038748746,
+      "native_modularity": 0.7541753052960342,
+      "native_conductance_mean": 0.15294492038748747,
+      "native_conductance_max": 0.3568699507913597,
+      "dbcv": -0.17464219513669
+    },
+    "non_degeneracy": {
+      "k_effective": 10,
+      "min_cluster_fraction": 0.049466666666666666,
+      "cluster_balance_entropy": 0.9879507797036594,
+      "is_degenerate": true,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "fastmvc",
+    "seed": 42,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 17.415191699998104,
+    "metrics": {
+      "ari": 0.8002088108493974,
+      "nmi": 0.8403271759876011,
+      "ami": 0.8402800875699021,
+      "v_measure": 0.8403271759876011,
+      "fm_index": 0.8208489803023848
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "FastMVC-Surrogate",
+      "is_surrogate": true,
+      "n_samples": 60000,
+      "n_features": 384,
+      "n_clusters": 10,
+      "n_anchors": 100,
+      "n_views": 15,
+      "n_core": 100,
+      "embedding_shape": [
+        60000,
+        10
+      ],
+      "bipartite_B_shape": [
+        60000,
+        100
+      ],
+      "centroids_shape": [
+        100,
+        384
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.08501087874174118,
+      "simplified_silhouette": 0.14257852051204292,
+      "calinski_harabasz": 1654.2684511637033,
+      "davies_bouldin": 3.3226398370941426,
+      "active_silhouette": 0.7870997786521912,
+      "active_simplified_silhouette": 0.8328106604684291,
+      "active_calinski_harabasz": 89370.3389772719,
+      "active_davies_bouldin": 0.3836976437214188,
+      "knn_ncut": 0.7526867210144241,
+      "knn_modularity": 0.8216245311161693,
+      "knn_conductance_mean": 0.07526867210144242,
+      "knn_conductance_max": 0.16919543584663538,
+      "native_ncut": 2.036927000398673,
+      "native_modularity": 0.7047092364289068,
+      "native_conductance_mean": 0.20369270003986734,
+      "native_conductance_max": 0.35270520733367194,
+      "dbcv": -0.1415903982831641
+    },
+    "non_degeneracy": {
+      "k_effective": 10,
+      "min_cluster_fraction": 0.05465,
+      "cluster_balance_entropy": 0.989381304617873,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "fastmvc",
+    "seed": 43,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 17.233531899997615,
+    "metrics": {
+      "ari": 0.7926342302254363,
+      "nmi": 0.8371856044119296,
+      "ami": 0.837137526102149,
+      "v_measure": 0.8371856044119295,
+      "fm_index": 0.8142660616283347
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "FastMVC-Surrogate",
+      "is_surrogate": true,
+      "n_samples": 60000,
+      "n_features": 384,
+      "n_clusters": 10,
+      "n_anchors": 100,
+      "n_views": 15,
+      "n_core": 100,
+      "embedding_shape": [
+        60000,
+        10
+      ],
+      "bipartite_B_shape": [
+        60000,
+        100
+      ],
+      "centroids_shape": [
+        100,
+        384
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.0866008996963501,
+      "simplified_silhouette": 0.1439623529278979,
+      "calinski_harabasz": 1658.0966498525067,
+      "davies_bouldin": 3.290116240955352,
+      "active_silhouette": 0.7960699200630188,
+      "active_simplified_silhouette": 0.83924550181557,
+      "active_calinski_harabasz": 91466.75556504451,
+      "active_davies_bouldin": 0.34447776563191523,
+      "knn_ncut": 0.6518813101263388,
+      "knn_modularity": 0.8301558080849607,
+      "knn_conductance_mean": 0.0651881310126339,
+      "knn_conductance_max": 0.1517449554719677,
+      "native_ncut": 2.1018878016525115,
+      "native_modularity": 0.6921793705108451,
+      "native_conductance_mean": 0.21018878016525117,
+      "native_conductance_max": 0.38134146028201354,
+      "dbcv": -0.12265017075887567
+    },
+    "non_degeneracy": {
+      "k_effective": 10,
+      "min_cluster_fraction": 0.05156666666666666,
+      "cluster_balance_entropy": 0.9867688694998838,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "fastmvc",
+    "seed": 44,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 17.33967929999926,
+    "metrics": {
+      "ari": 0.7868648732272777,
+      "nmi": 0.8285255115406466,
+      "ami": 0.828474909280797,
+      "v_measure": 0.8285255115406466,
+      "fm_index": 0.8089492718115151
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "FastMVC-Surrogate",
+      "is_surrogate": true,
+      "n_samples": 60000,
+      "n_features": 384,
+      "n_clusters": 10,
+      "n_anchors": 100,
+      "n_views": 15,
+      "n_core": 100,
+      "embedding_shape": [
+        60000,
+        10
+      ],
+      "bipartite_B_shape": [
+        60000,
+        100
+      ],
+      "centroids_shape": [
+        100,
+        384
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.08378484100103378,
+      "simplified_silhouette": 0.142095896742685,
+      "calinski_harabasz": 1643.9850054403862,
+      "davies_bouldin": 3.3316691044707496,
+      "active_silhouette": 0.7775410413742065,
+      "active_simplified_silhouette": 0.8275746796813257,
+      "active_calinski_harabasz": 85242.01647623217,
+      "active_davies_bouldin": 0.3915062736109946,
+      "knn_ncut": 0.7731526535815273,
+      "knn_modularity": 0.8192383399742811,
+      "knn_conductance_mean": 0.07731526535815272,
+      "knn_conductance_max": 0.19270252504100008,
+      "native_ncut": 2.1539623558035528,
+      "native_modularity": 0.6987138159046029,
+      "native_conductance_mean": 0.2153962355803553,
+      "native_conductance_max": 0.43741162319992544,
+      "dbcv": -0.15983013844840047
+    },
+    "non_degeneracy": {
+      "k_effective": 10,
+      "min_cluster_fraction": 0.049416666666666664,
+      "cluster_balance_entropy": 0.9880749877694136,
+      "is_degenerate": true,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "cohirf",
+    "seed": 42,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 8.408248299994739,
+    "metrics": {
+      "ari": 0.7543630049992887,
+      "nmi": 0.8166024229888905,
+      "ami": 0.8165485437973969,
+      "v_measure": 0.8166024229888905,
+      "fm_index": 0.7791227882618003
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "cohirf",
+      "n_samples": 60000,
+      "n_features": 384,
+      "n_clusters": 10,
+      "centroids_shape": [
+        10,
+        384
+      ],
+      "n_levels": 0,
+      "n_representatives": 60000,
+      "n_core": 60000,
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.08187820762395859,
+      "simplified_silhouette": 0.13305559795118088,
+      "calinski_harabasz": 1667.041912611752,
+      "davies_bouldin": 3.5748691749593746,
+      "inertia_ratio": 0.7999373041863254
+    },
+    "non_degeneracy": {
+      "k_effective": 10,
+      "min_cluster_fraction": 0.08618333333333333,
+      "cluster_balance_entropy": 0.996945727188038,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "cohirf",
+    "seed": 43,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 9.632512099997257,
+    "metrics": {
+      "ari": 0.84919551684454,
+      "nmi": 0.8669052197801695,
+      "ami": 0.8668661480876401,
+      "v_measure": 0.8669052197801697,
+      "fm_index": 0.8643344217418197
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "cohirf",
+      "n_samples": 60000,
+      "n_features": 384,
+      "n_clusters": 10,
+      "centroids_shape": [
+        10,
+        384
+      ],
+      "n_levels": 0,
+      "n_representatives": 60000,
+      "n_core": 60000,
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.08285684883594513,
+      "simplified_silhouette": 0.13932702981306994,
+      "calinski_harabasz": 1690.607274233282,
+      "davies_bouldin": 3.4396828498877126,
+      "inertia_ratio": 0.7976813869391767
+    },
+    "non_degeneracy": {
+      "k_effective": 10,
+      "min_cluster_fraction": 0.0863,
+      "cluster_balance_entropy": 0.998441933095465,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "cohirf",
+    "seed": 44,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 8.517948100008653,
+    "metrics": {
+      "ari": 0.8491603785785694,
+      "nmi": 0.8668731338926743,
+      "ami": 0.8668340527878378,
+      "v_measure": 0.8668731338926741,
+      "fm_index": 0.8643027947412262
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "cohirf",
+      "n_samples": 60000,
+      "n_features": 384,
+      "n_clusters": 10,
+      "centroids_shape": [
+        10,
+        384
+      ],
+      "n_levels": 0,
+      "n_representatives": 60000,
+      "n_core": 60000,
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.08224687725305557,
+      "simplified_silhouette": 0.1393275694399986,
+      "calinski_harabasz": 1690.6072138557379,
+      "davies_bouldin": 3.4396563274457086,
+      "inertia_ratio": 0.7976813927028321
+    },
+    "non_degeneracy": {
+      "k_effective": 10,
+      "min_cluster_fraction": 0.0863,
+      "cluster_balance_entropy": 0.9984422858068356,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "ward",
+    "seed": 42,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'ward' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=60000).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "ward",
+    "seed": 43,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'ward' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=60000).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "ward",
+    "seed": 44,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'ward' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=60000).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "spectral",
+    "seed": 42,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'spectral' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=60000).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "spectral",
+    "seed": 43,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'spectral' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=60000).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "spectral",
+    "seed": 44,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'spectral' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=60000).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "spectral_snn",
+    "seed": 42,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'spectral_snn' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=60000).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "spectral_snn",
+    "seed": 43,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'spectral_snn' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=60000).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "spectral_snn",
+    "seed": 44,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'spectral_snn' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=60000).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "standard_consensus",
+    "seed": 42,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'standard_consensus' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=60000).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "standard_consensus",
+    "seed": 43,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'standard_consensus' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=60000).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "standard_consensus",
+    "seed": 44,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'standard_consensus' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=60000).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "li_et_al_2019",
+    "seed": 42,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'li_et_al_2019' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=60000).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "li_et_al_2019",
+    "seed": 43,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'li_et_al_2019' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=60000).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "li_et_al_2019",
+    "seed": 44,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'li_et_al_2019' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=60000).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "fcm",
+    "seed": 42,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 1.9275339000014355,
+    "metrics": {
+      "ari": 0.29913264211356705,
+      "nmi": 0.5566534263310644,
+      "ami": 0.5564890521636873,
+      "v_measure": 0.5566534263310645,
+      "fm_index": 0.4620117700329778
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "fcm",
+      "n_samples": 60000,
+      "n_features": 384,
+      "n_clusters": 10,
+      "membership_proba_shape": [
+        60000,
+        10
+      ],
+      "centroids_shape": [
+        10,
+        384
+      ],
+      "fuzziness": 2.0,
+      "n_core": 60000,
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.018308348953723907,
+      "simplified_silhouette": 0.05935822489882517,
+      "calinski_harabasz": 808.8686120916641,
+      "davies_bouldin": 4.968824842884962,
+      "fpc": 0.10000000000130428,
+      "fpc_norm": 1.449211121477371e-12,
+      "partition_entropy": 2.302585092993485,
+      "partition_entropy_norm": 0.9999999999997564,
+      "xie_beni": 332691549920.58496
+    },
+    "non_degeneracy": {
+      "k_effective": 10,
+      "min_cluster_fraction": 0.00023333333333333333,
+      "cluster_balance_entropy": 0.6448904624048766,
+      "is_degenerate": true,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "fcm",
+    "seed": 43,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 1.9081177999905776,
+    "metrics": {
+      "ari": 0.2562719772106137,
+      "nmi": 0.4630167480400557,
+      "ami": 0.46283845200129525,
+      "v_measure": 0.4630167480400557,
+      "fm_index": 0.4173045334999144
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "fcm",
+      "n_samples": 60000,
+      "n_features": 384,
+      "n_clusters": 10,
+      "membership_proba_shape": [
+        60000,
+        10
+      ],
+      "centroids_shape": [
+        10,
+        384
+      ],
+      "fuzziness": 2.0,
+      "n_core": 60000,
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.017108924686908722,
+      "simplified_silhouette": 0.03289336332035729,
+      "calinski_harabasz": 702.8287106620141,
+      "davies_bouldin": 5.475961446049533,
+      "fpc": 0.10000000000698978,
+      "fpc_norm": 7.766429474840051e-12,
+      "partition_entropy": 2.302585092993494,
+      "partition_entropy_norm": 0.9999999999997603,
+      "xie_beni": 206494673281.232
+    },
+    "non_degeneracy": {
+      "k_effective": 9,
+      "min_cluster_fraction": 0.00018333333333333334,
+      "cluster_balance_entropy": 0.6430996785670278,
+      "is_degenerate": true,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "fcm",
+    "seed": 44,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 1.8987938000063878,
+    "metrics": {
+      "ari": 0.2939182752545915,
+      "nmi": 0.5114258589178918,
+      "ami": 0.5112421930838712,
+      "v_measure": 0.5114258589178917,
+      "fm_index": 0.448379167273517
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "fcm",
+      "n_samples": 60000,
+      "n_features": 384,
+      "n_clusters": 10,
+      "membership_proba_shape": [
+        60000,
+        10
+      ],
+      "centroids_shape": [
+        10,
+        384
+      ],
+      "fuzziness": 2.0,
+      "n_core": 60000,
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.02728680707514286,
+      "simplified_silhouette": 0.057065303917496445,
+      "calinski_harabasz": 655.2797370939459,
+      "davies_bouldin": 4.795267070389767,
+      "fpc": 0.10000000000317544,
+      "fpc_norm": 3.528264100635978e-12,
+      "partition_entropy": 2.3025850929933185,
+      "partition_entropy_norm": 0.9999999999996841,
+      "xie_beni": 962351904201.1279
+    },
+    "non_degeneracy": {
+      "k_effective": 10,
+      "min_cluster_fraction": 0.0001,
+      "cluster_balance_entropy": 0.6392681533452347,
+      "is_degenerate": true,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "sparse_kmeans",
+    "seed": 42,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 120.0,
+    "metrics": {},
+    "status": "FAILED_TIMEOUT",
+    "error_message": "Run exceeded timeout_seconds=120.0",
+    "metadata": {},
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "sparse_kmeans",
+    "seed": 43,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 120.0,
+    "metrics": {},
+    "status": "FAILED_TIMEOUT",
+    "error_message": "Run exceeded timeout_seconds=120.0",
+    "metadata": {},
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "cifar10",
+    "algorithm": "sparse_kmeans",
+    "seed": 44,
+    "n_samples": 60000,
+    "n_features": 384,
+    "k_clusters": 10,
+    "runtime_seconds": 120.0,
+    "metrics": {},
+    "status": "FAILED_TIMEOUT",
+    "error_message": "Run exceeded timeout_seconds=120.0",
+    "metadata": {},
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "icc_v3",
+    "seed": 42,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 28.946530599991092,
+    "metrics": {
+      "ari": 0.047772489674736185,
+      "nmi": 0.16335083263129113,
+      "ami": 0.16333403366495836,
+      "v_measure": 0.16335083263129116,
+      "fm_index": 0.2870098267502434
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "icc_v3",
+      "selected_view": "U+C",
+      "n_samples": 581012,
+      "n_features": 54,
+      "n_clusters": 7,
+      "n_anchors": 35,
+      "n_base": 12,
+      "n_core": 307717,
+      "embedding_shape": [
+        581012,
+        7
+      ],
+      "bipartite_B_shape": [
+        581012,
+        35
+      ],
+      "selected_features_shape": [
+        13
+      ],
+      "centroids_shape": [
+        7,
+        54
+      ],
+      "stability_shape": [
+        581012
+      ],
+      "feature_scores_shape": [
+        54
+      ],
+      "status": "SUCCESS",
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.0896148607134819,
+      "simplified_silhouette": 0.2827741318469577,
+      "calinski_harabasz": 19378.176367359385,
+      "davies_bouldin": 2.878376044356215,
+      "active_silhouette": 0.8154597282409668,
+      "active_simplified_silhouette": 0.8442951779829259,
+      "active_calinski_harabasz": 1133716.1889753398,
+      "active_davies_bouldin": 0.49151966855685797,
+      "subspace_silhouette": 0.11163689196109772,
+      "subspace_simplified_silhouette": 0.158111619307768,
+      "subspace_calinski_harabasz": 39377.26538267361,
+      "subspace_davies_bouldin": 2.2197823062745363,
+      "inertia_ratio": 0.8332519949134353,
+      "knn_ncut": 0.024323745830773104,
+      "knn_modularity": 0.8312236120170331,
+      "knn_conductance_mean": 0.0034748208329675864,
+      "knn_conductance_max": 0.010103864968566226,
+      "native_ncut": 1.7904936269069402,
+      "native_modularity": 0.5574960875530204,
+      "native_conductance_mean": 0.2557848038438486,
+      "native_conductance_max": 0.49313147204040636,
+      "dbcv": -0.7238875905052826
+    },
+    "non_degeneracy": {
+      "k_effective": 7,
+      "min_cluster_fraction": 0.07895533999297777,
+      "cluster_balance_entropy": 0.9667742351018728,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "icc_v3",
+    "seed": 43,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 20.133906100003514,
+    "metrics": {
+      "ari": 0.03938178708323712,
+      "nmi": 0.15032202757820243,
+      "ami": 0.15030457816275786,
+      "v_measure": 0.1503220275782024,
+      "fm_index": 0.2942411614209303
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "icc_v3",
+      "selected_view": "U",
+      "n_samples": 581012,
+      "n_features": 54,
+      "n_clusters": 7,
+      "n_anchors": 64,
+      "n_base": 12,
+      "n_core": 297698,
+      "embedding_shape": [
+        581012,
+        7
+      ],
+      "bipartite_B_shape": [
+        581012,
+        64
+      ],
+      "selected_features_shape": [
+        13
+      ],
+      "centroids_shape": [
+        7,
+        54
+      ],
+      "stability_shape": [
+        581012
+      ],
+      "feature_scores_shape": [
+        54
+      ],
+      "status": "SUCCESS",
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.08772190660238266,
+      "simplified_silhouette": 0.27127836239535025,
+      "calinski_harabasz": 18887.73128964286,
+      "davies_bouldin": 2.8768942997013034,
+      "active_silhouette": 0.6790311336517334,
+      "active_simplified_silhouette": 0.7433959463309792,
+      "active_calinski_harabasz": 1655618.2195726414,
+      "active_davies_bouldin": 0.5027761043529778,
+      "subspace_silhouette": 0.06406733393669128,
+      "subspace_simplified_silhouette": 0.13828411380846126,
+      "subspace_calinski_harabasz": 36790.494688632134,
+      "subspace_davies_bouldin": 4.273759593728977,
+      "inertia_ratio": 0.8367834297293165,
+      "knn_ncut": 0.019201483642287468,
+      "knn_modularity": 0.8176432012394081,
+      "knn_conductance_mean": 0.0027430690917553528,
+      "knn_conductance_max": 0.007113730155651975,
+      "native_ncut": 2.2424358904888466,
+      "native_modularity": 0.5588014762290813,
+      "native_conductance_mean": 0.3203479843555495,
+      "native_conductance_max": 0.6640190670251166,
+      "dbcv": -0.7275152070970508
+    },
+    "non_degeneracy": {
+      "k_effective": 7,
+      "min_cluster_fraction": 0.06160457959560216,
+      "cluster_balance_entropy": 0.9314639578643092,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "icc_v3",
+    "seed": 44,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 21.092161099993973,
+    "metrics": {
+      "ari": 0.0301186735954278,
+      "nmi": 0.1442189191254767,
+      "ami": 0.14420162320203228,
+      "v_measure": 0.1442189191254767,
+      "fm_index": 0.2761983171873717
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "icc_v3",
+      "selected_view": "KMs",
+      "n_samples": 581012,
+      "n_features": 54,
+      "n_clusters": 7,
+      "n_anchors": 64,
+      "n_base": 12,
+      "n_core": 326234,
+      "embedding_shape": [
+        581012,
+        7
+      ],
+      "bipartite_B_shape": [
+        581012,
+        64
+      ],
+      "selected_features_shape": [
+        13
+      ],
+      "centroids_shape": [
+        7,
+        54
+      ],
+      "stability_shape": [
+        581012
+      ],
+      "feature_scores_shape": [
+        54
+      ],
+      "status": "SUCCESS",
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.10265466570854187,
+      "simplified_silhouette": 0.28159994969299945,
+      "calinski_harabasz": 19430.874676479085,
+      "davies_bouldin": 3.1163626192742577,
+      "active_silhouette": -0.008987216278910637,
+      "active_simplified_silhouette": -0.03972056536262472,
+      "active_calinski_harabasz": 52556.02015533239,
+      "active_davies_bouldin": 4.387261584222462,
+      "subspace_silhouette": 0.1045999750494957,
+      "subspace_simplified_silhouette": 0.15181815917379898,
+      "subspace_calinski_harabasz": 41522.75195006585,
+      "subspace_davies_bouldin": 2.251669953562435,
+      "inertia_ratio": 0.8328743149961078,
+      "knn_ncut": 0.01570543196178422,
+      "knn_modularity": 0.8327250320504436,
+      "knn_conductance_mean": 0.0022436331373977456,
+      "knn_conductance_max": 0.008075910224045189,
+      "native_ncut": 3.9846486899589175,
+      "native_modularity": 0.3152705944198344,
+      "native_conductance_mean": 0.5692355271369882,
+      "native_conductance_max": 0.7255951040509604,
+      "dbcv": -0.545544178569023
+    },
+    "non_degeneracy": {
+      "k_effective": 7,
+      "min_cluster_fraction": 0.07774193992550929,
+      "cluster_balance_entropy": 0.956438597338224,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "icc_v2",
+    "seed": 42,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 12.49503600000753,
+    "metrics": {
+      "ari": 0.019849383687708257,
+      "nmi": 0.08900049045105726,
+      "ami": 0.08898215408884705,
+      "v_measure": 0.08900049045105725,
+      "fm_index": 0.265955965405123
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "icc_v2",
+      "n_samples": 581012,
+      "n_features": 54,
+      "n_clusters": 7,
+      "n_anchors": 40,
+      "n_base": 25,
+      "n_core": 500,
+      "embedding_shape": [
+        581012,
+        7
+      ],
+      "bipartite_B_shape": [
+        581012,
+        40
+      ],
+      "selected_features_shape": [
+        54
+      ],
+      "centroids_shape": [
+        7,
+        54
+      ],
+      "stability_shape": [
+        581012
+      ],
+      "feature_scores_shape": [
+        54
+      ],
+      "status": "SUCCESS",
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": -0.022039152681827545,
+      "simplified_silhouette": 0.14348147959492022,
+      "calinski_harabasz": 15214.651072018838,
+      "davies_bouldin": 3.362141728245734,
+      "active_silhouette": 0.3083733916282654,
+      "active_simplified_silhouette": 0.43079476811937684,
+      "active_calinski_harabasz": 419526.6569708186,
+      "active_davies_bouldin": 1.2487523806155498,
+      "subspace_silhouette": -0.022039152681827545,
+      "subspace_simplified_silhouette": 0.14348147959492022,
+      "subspace_calinski_harabasz": 15214.651072018838,
+      "subspace_davies_bouldin": 3.3621417282457338,
+      "inertia_ratio": 0.86421408651092,
+      "knn_ncut": 0.5981425858325732,
+      "knn_modularity": 0.7519513465497946,
+      "knn_conductance_mean": 0.08544894083322474,
+      "knn_conductance_max": 0.15431229069796065,
+      "native_ncut": 5.804777942233016,
+      "native_modularity": 0.032743042118651686,
+      "native_conductance_mean": 0.8292539917475736,
+      "native_conductance_max": 0.9024787541761162,
+      "dbcv": -0.9287117328033132
+    },
+    "non_degeneracy": {
+      "k_effective": 7,
+      "min_cluster_fraction": 0.08679510922321743,
+      "cluster_balance_entropy": 0.9629222355812732,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "icc_v2",
+    "seed": 43,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 11.143221500009531,
+    "metrics": {
+      "ari": 0.008050055616526787,
+      "nmi": 0.04565811625679299,
+      "ami": 0.045639040403195406,
+      "v_measure": 0.045658116256792995,
+      "fm_index": 0.2506103886648274
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "icc_v2",
+      "n_samples": 581012,
+      "n_features": 54,
+      "n_clusters": 7,
+      "n_anchors": 40,
+      "n_base": 25,
+      "n_core": 500,
+      "embedding_shape": [
+        581012,
+        7
+      ],
+      "bipartite_B_shape": [
+        581012,
+        40
+      ],
+      "selected_features_shape": [
+        54
+      ],
+      "centroids_shape": [
+        7,
+        54
+      ],
+      "stability_shape": [
+        581012
+      ],
+      "feature_scores_shape": [
+        54
+      ],
+      "status": "SUCCESS",
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": -0.07870513945817947,
+      "simplified_silhouette": 0.10221063271581889,
+      "calinski_harabasz": 12546.305382768118,
+      "davies_bouldin": 4.530431367872202,
+      "active_silhouette": 0.30534932017326355,
+      "active_simplified_silhouette": 0.41443697733891677,
+      "active_calinski_harabasz": 411953.6779776656,
+      "active_davies_bouldin": 1.4121280530423348,
+      "subspace_silhouette": -0.07870513945817947,
+      "subspace_simplified_silhouette": 0.10221063271581889,
+      "subspace_calinski_harabasz": 12546.30538276813,
+      "subspace_davies_bouldin": 4.530431367872202,
+      "inertia_ratio": 0.8852966608418202,
+      "knn_ncut": 0.9622036898594961,
+      "knn_modularity": 0.7222421324821138,
+      "knn_conductance_mean": 0.137457669979928,
+      "knn_conductance_max": 0.30023285653640397,
+      "native_ncut": 5.814249189867739,
+      "native_modularity": 0.028818359950866547,
+      "native_conductance_mean": 0.8306070271239626,
+      "native_conductance_max": 0.8855889200197123,
+      "dbcv": -0.8844283854283335
+    },
+    "non_degeneracy": {
+      "k_effective": 7,
+      "min_cluster_fraction": 0.09508409464864753,
+      "cluster_balance_entropy": 0.9739368801793507,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "icc_v2",
+    "seed": 44,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 11.554033199994592,
+    "metrics": {
+      "ari": 0.02354791824161835,
+      "nmi": 0.08092981798000931,
+      "ami": 0.08091111121253554,
+      "v_measure": 0.08092981798000931,
+      "fm_index": 0.27421969842903215
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "icc_v2",
+      "n_samples": 581012,
+      "n_features": 54,
+      "n_clusters": 7,
+      "n_anchors": 40,
+      "n_base": 25,
+      "n_core": 504,
+      "embedding_shape": [
+        581012,
+        7
+      ],
+      "bipartite_B_shape": [
+        581012,
+        40
+      ],
+      "selected_features_shape": [
+        54
+      ],
+      "centroids_shape": [
+        7,
+        54
+      ],
+      "stability_shape": [
+        581012
+      ],
+      "feature_scores_shape": [
+        54
+      ],
+      "status": "SUCCESS",
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": -0.049899276345968246,
+      "simplified_silhouette": 0.1175720486241659,
+      "calinski_harabasz": 13312.950340811898,
+      "davies_bouldin": 3.8112172973100646,
+      "active_silhouette": 0.33092039823532104,
+      "active_simplified_silhouette": 0.4531327660693582,
+      "active_calinski_harabasz": 467790.3326695265,
+      "active_davies_bouldin": 1.1380990082157272,
+      "subspace_silhouette": -0.049899276345968246,
+      "subspace_simplified_silhouette": 0.1175720486241659,
+      "subspace_calinski_harabasz": 13312.950340811898,
+      "subspace_davies_bouldin": 3.8112172973100646,
+      "inertia_ratio": 0.8791348271066596,
+      "knn_ncut": 1.0614091034773496,
+      "knn_modularity": 0.7203595942253012,
+      "knn_conductance_mean": 0.15162987192533567,
+      "knn_conductance_max": 0.44901080753377137,
+      "native_ncut": 5.762631755684381,
+      "native_modularity": 0.04029913489851134,
+      "native_conductance_mean": 0.8232331079549116,
+      "native_conductance_max": 0.9383323771399592,
+      "dbcv": -0.9209198497092766
+    },
+    "non_degeneracy": {
+      "k_effective": 7,
+      "min_cluster_fraction": 0.04882343221826744,
+      "cluster_balance_entropy": 0.9453667087510879,
+      "is_degenerate": true,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "icc_v1",
+    "seed": 42,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'icc_v1' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=581012).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "kmeans",
+    "seed": 42,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 7.921340799992322,
+    "metrics": {
+      "ari": 0.0419681840563123,
+      "nmi": 0.15304014373441932,
+      "ami": 0.15302190581935765,
+      "v_measure": 0.15304014373441935,
+      "fm_index": 0.32510024532170406
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "kmeans",
+      "n_samples": 581012,
+      "n_features": 54,
+      "n_clusters": 7,
+      "centroids_shape": [
+        7,
+        54
+      ],
+      "n_core": 581012,
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.11935348808765411,
+      "simplified_silhouette": 0.2700450208921429,
+      "calinski_harabasz": 21394.06019064452,
+      "davies_bouldin": 2.5932037448456815,
+      "inertia_ratio": 0.8190443960860136
+    },
+    "non_degeneracy": {
+      "k_effective": 7,
+      "min_cluster_fraction": 0.053900780018312874,
+      "cluster_balance_entropy": 0.8597363947660323,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "kmeans",
+    "seed": 43,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 8.134311100002378,
+    "metrics": {
+      "ari": 0.07513750404740094,
+      "nmi": 0.1720651976746574,
+      "ami": 0.17204649184212686,
+      "v_measure": 0.17206519767465742,
+      "fm_index": 0.3713815687500469
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "kmeans",
+      "n_samples": 581012,
+      "n_features": 54,
+      "n_clusters": 7,
+      "centroids_shape": [
+        7,
+        54
+      ],
+      "n_core": 581012,
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.10683620721101761,
+      "simplified_silhouette": 0.26677779879917574,
+      "calinski_harabasz": 21218.06185113292,
+      "davies_bouldin": 2.2934161276793423,
+      "inertia_ratio": 0.8202654696354698
+    },
+    "non_degeneracy": {
+      "k_effective": 7,
+      "min_cluster_fraction": 0.021335187569275677,
+      "cluster_balance_entropy": 0.7904927956010283,
+      "is_degenerate": true,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "kmeans",
+    "seed": 44,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 7.791330200008815,
+    "metrics": {
+      "ari": 0.05234509259524477,
+      "nmi": 0.16759582562639713,
+      "ami": 0.16757586647824027,
+      "v_measure": 0.16759582562639713,
+      "fm_index": 0.38092672674796463
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "kmeans",
+      "n_samples": 581012,
+      "n_features": 54,
+      "n_clusters": 7,
+      "centroids_shape": [
+        7,
+        54
+      ],
+      "n_core": 581012,
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.10401444137096405,
+      "simplified_silhouette": 0.2685623471944035,
+      "calinski_harabasz": 21710.61588724295,
+      "davies_bouldin": 1.9946679770608091,
+      "inertia_ratio": 0.8168572633943649
+    },
+    "non_degeneracy": {
+      "k_effective": 7,
+      "min_cluster_fraction": 0.0027486523514144287,
+      "cluster_balance_entropy": 0.710499665423458,
+      "is_degenerate": true,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "fcag",
+    "seed": 42,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 9.429025699995691,
+    "metrics": {
+      "ari": -0.019692326391300016,
+      "nmi": 0.05366515057895694,
+      "ami": 0.05363625229004126,
+      "v_measure": 0.05366515057895695,
+      "fm_index": 0.4077331325332718
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "FCAG",
+      "n_samples": 581012,
+      "n_features": 54,
+      "n_clusters": 7,
+      "n_anchors": 100,
+      "n_core": 100,
+      "embedding_shape": [
+        581012,
+        7
+      ],
+      "bipartite_B_shape": [
+        581012,
+        100
+      ],
+      "centroids_shape": [
+        100,
+        54
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.022143715992569923,
+      "simplified_silhouette": 0.15575655467141447,
+      "calinski_harabasz": 14441.260383960243,
+      "davies_bouldin": 1.917440890697318,
+      "active_silhouette": 0.7275276184082031,
+      "active_simplified_silhouette": 0.7962485915656672,
+      "active_calinski_harabasz": 2698566.4554199534,
+      "active_davies_bouldin": 0.44082012696948353,
+      "knn_ncut": 0.0003770763559949983,
+      "knn_modularity": 0.5322716625013477,
+      "knn_conductance_mean": 5.9864479984608145e-05,
+      "knn_conductance_max": 0.00022221768935158854,
+      "native_ncut": 0.9979136899191456,
+      "native_modularity": 0.4834283435947085,
+      "native_conductance_mean": 0.14394119630777266,
+      "native_conductance_max": 0.32562733495062207,
+      "dbcv": -0.8123227190611142
+    },
+    "non_degeneracy": {
+      "k_effective": 7,
+      "min_cluster_fraction": 0.00020481504684929054,
+      "cluster_balance_entropy": 0.4497415119319853,
+      "is_degenerate": true,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "fcag",
+    "seed": 43,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 9.303377300006105,
+    "metrics": {
+      "ari": -0.01722431668486646,
+      "nmi": 0.05450308998364396,
+      "ami": 0.054472999460836946,
+      "v_measure": 0.05450308998364397,
+      "fm_index": 0.4181928633447592
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "FCAG",
+      "n_samples": 581012,
+      "n_features": 54,
+      "n_clusters": 7,
+      "n_anchors": 100,
+      "n_core": 100,
+      "embedding_shape": [
+        581012,
+        7
+      ],
+      "bipartite_B_shape": [
+        581012,
+        100
+      ],
+      "centroids_shape": [
+        100,
+        54
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.060139141976833344,
+      "simplified_silhouette": 0.15478784454056713,
+      "calinski_harabasz": 14667.578628126412,
+      "davies_bouldin": 1.5141727175921675,
+      "active_silhouette": 0.5417652130126953,
+      "active_simplified_silhouette": 0.6510821703268048,
+      "active_calinski_harabasz": 36112319.91542865,
+      "active_davies_bouldin": 0.23708378491673482,
+      "knn_ncut": 0.0022172631483160328,
+      "knn_modularity": 0.5167944467425644,
+      "knn_conductance_mean": 0.0003545180278396569,
+      "knn_conductance_max": 0.0012870723892806368,
+      "native_ncut": 1.224900157028843,
+      "native_modularity": 0.4784836714364372,
+      "native_conductance_mean": 0.17498573671840614,
+      "native_conductance_max": 0.31374127335765006,
+      "dbcv": -0.8584007143842463
+    },
+    "non_degeneracy": {
+      "k_effective": 7,
+      "min_cluster_fraction": 0.00018071915898466812,
+      "cluster_balance_entropy": 0.41707510504013023,
+      "is_degenerate": true,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "fcag",
+    "seed": 44,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 9.585243199995602,
+    "metrics": {
+      "ari": 0.03288905351950841,
+      "nmi": 0.09766867702411097,
+      "ami": 0.09764230090276435,
+      "v_measure": 0.09766867702411096,
+      "fm_index": 0.4252530321784113
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "FCAG",
+      "n_samples": 581012,
+      "n_features": 54,
+      "n_clusters": 7,
+      "n_anchors": 100,
+      "n_core": 100,
+      "embedding_shape": [
+        581012,
+        7
+      ],
+      "bipartite_B_shape": [
+        581012,
+        100
+      ],
+      "centroids_shape": [
+        100,
+        54
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.014757925644516945,
+      "simplified_silhouette": 0.15078158497001176,
+      "calinski_harabasz": 13449.696933708425,
+      "davies_bouldin": 1.8774752539531743,
+      "active_silhouette": 0.7451136708259583,
+      "active_simplified_silhouette": 0.8142944643451107,
+      "active_calinski_harabasz": 6655216.878650498,
+      "active_davies_bouldin": 0.19206484857346953,
+      "knn_ncut": 0.0001322149205125135,
+      "knn_modularity": 0.5512730780262682,
+      "knn_conductance_mean": 1.9967719597912034e-05,
+      "knn_conductance_max": 5.496547145220456e-05,
+      "native_ncut": 1.4846362633287904,
+      "native_modularity": 0.48677753219175623,
+      "native_conductance_mean": 0.21298382633608373,
+      "native_conductance_max": 0.49663324857326324,
+      "dbcv": -0.7491615329483485
+    },
+    "non_degeneracy": {
+      "k_effective": 7,
+      "min_cluster_fraction": 0.00020481504684929054,
+      "cluster_balance_entropy": 0.49836154903110774,
+      "is_degenerate": true,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "fastmvc",
+    "seed": 42,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 32.393312499989406,
+    "metrics": {
+      "ari": 0.06628584091519976,
+      "nmi": 0.17015143069889305,
+      "ami": 0.17013430466530657,
+      "v_measure": 0.17015143069889305,
+      "fm_index": 0.3191234063766192
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "FastMVC-Surrogate",
+      "is_surrogate": true,
+      "n_samples": 581012,
+      "n_features": 54,
+      "n_clusters": 7,
+      "n_anchors": 100,
+      "n_views": 15,
+      "n_core": 100,
+      "embedding_shape": [
+        581012,
+        7
+      ],
+      "bipartite_B_shape": [
+        581012,
+        100
+      ],
+      "centroids_shape": [
+        100,
+        54
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.08798063546419144,
+      "simplified_silhouette": 0.23760294815296695,
+      "calinski_harabasz": 19529.840216378885,
+      "davies_bouldin": 2.860769005146644,
+      "active_silhouette": 0.49860215187072754,
+      "active_simplified_silhouette": 0.5985630935858146,
+      "active_calinski_harabasz": 300907.85693159327,
+      "active_davies_bouldin": 0.7762013486488918,
+      "knn_ncut": 0.3081052586493788,
+      "knn_modularity": 0.7668582819689296,
+      "knn_conductance_mean": 0.04401503694991126,
+      "knn_conductance_max": 0.15114851526476367,
+      "native_ncut": 3.211579500764746,
+      "native_modularity": 0.37819252540595266,
+      "native_conductance_mean": 0.45879707153782084,
+      "native_conductance_max": 0.6140230651268085,
+      "dbcv": -0.8935894920974382
+    },
+    "non_degeneracy": {
+      "k_effective": 7,
+      "min_cluster_fraction": 0.05368908043207369,
+      "cluster_balance_entropy": 0.9238797892278674,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "fastmvc",
+    "seed": 43,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 32.13575289999426,
+    "metrics": {
+      "ari": 0.06974724697707102,
+      "nmi": 0.16664610856258652,
+      "ami": 0.16662933019698364,
+      "v_measure": 0.1666461085625865,
+      "fm_index": 0.30776894782156683
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "FastMVC-Surrogate",
+      "is_surrogate": true,
+      "n_samples": 581012,
+      "n_features": 54,
+      "n_clusters": 7,
+      "n_anchors": 100,
+      "n_views": 15,
+      "n_core": 100,
+      "embedding_shape": [
+        581012,
+        7
+      ],
+      "bipartite_B_shape": [
+        581012,
+        100
+      ],
+      "centroids_shape": [
+        100,
+        54
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.05375567078590393,
+      "simplified_silhouette": 0.2546502576584429,
+      "calinski_harabasz": 20264.24342468453,
+      "davies_bouldin": 2.76938107616768,
+      "active_silhouette": 0.5340116024017334,
+      "active_simplified_silhouette": 0.637772039665922,
+      "active_calinski_harabasz": 412771.55786085123,
+      "active_davies_bouldin": 0.7035525452987214,
+      "knn_ncut": 0.09365119864361883,
+      "knn_modularity": 0.8123006675126807,
+      "knn_conductance_mean": 0.013378742663374119,
+      "knn_conductance_max": 0.02683155036239362,
+      "native_ncut": 3.0259771396778063,
+      "native_modularity": 0.4150092822744526,
+      "native_conductance_mean": 0.43228244852540093,
+      "native_conductance_max": 0.5183596183328887,
+      "dbcv": -0.8142125575421577
+    },
+    "non_degeneracy": {
+      "k_effective": 7,
+      "min_cluster_fraction": 0.08573489015717403,
+      "cluster_balance_entropy": 0.9624675911770467,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "fastmvc",
+    "seed": 44,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 32.6411364999949,
+    "metrics": {
+      "ari": 0.06732370440266167,
+      "nmi": 0.16198091256997266,
+      "ami": 0.16196326494455782,
+      "v_measure": 0.16198091256997268,
+      "fm_index": 0.32805939901417486
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "FastMVC-Surrogate",
+      "is_surrogate": true,
+      "n_samples": 581012,
+      "n_features": 54,
+      "n_clusters": 7,
+      "n_anchors": 100,
+      "n_views": 15,
+      "n_core": 100,
+      "embedding_shape": [
+        581012,
+        7
+      ],
+      "bipartite_B_shape": [
+        581012,
+        100
+      ],
+      "centroids_shape": [
+        100,
+        54
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.08054722100496292,
+      "simplified_silhouette": 0.24158113714725432,
+      "calinski_harabasz": 20127.90492377068,
+      "davies_bouldin": 2.806988009304806,
+      "active_silhouette": 0.5690981149673462,
+      "active_simplified_silhouette": 0.6666048700436962,
+      "active_calinski_harabasz": 397386.52934355487,
+      "active_davies_bouldin": 0.6416382555505222,
+      "knn_ncut": 0.1460344951437001,
+      "knn_modularity": 0.772072851473538,
+      "knn_conductance_mean": 0.0208620707348143,
+      "knn_conductance_max": 0.043238451564005485,
+      "native_ncut": 3.188059397874455,
+      "native_modularity": 0.3850225770738606,
+      "native_conductance_mean": 0.4554370568392079,
+      "native_conductance_max": 0.6249712928939443,
+      "dbcv": -0.8786418026809385
+    },
+    "non_degeneracy": {
+      "k_effective": 7,
+      "min_cluster_fraction": 0.05002994774634603,
+      "cluster_balance_entropy": 0.8930631192479911,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "cohirf",
+    "seed": 42,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 8.756603499990888,
+    "metrics": {
+      "ari": -0.0032256179791813797,
+      "nmi": 0.004892335168879374,
+      "ami": 0.004846676634208121,
+      "v_measure": 0.004892335168879374,
+      "fm_index": 0.6079135683711094
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "cohirf",
+      "n_samples": 581012,
+      "n_features": 54,
+      "n_clusters": 7,
+      "centroids_shape": [
+        7,
+        54
+      ],
+      "n_levels": 3,
+      "n_representatives": 13,
+      "n_core": 581012,
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.472484290599823,
+      "simplified_silhouette": 0.641342463583709,
+      "calinski_harabasz": 10101.213831874382,
+      "davies_bouldin": 0.2929216328695144,
+      "inertia_ratio": 0.905539085522661
+    },
+    "non_degeneracy": {
+      "k_effective": 7,
+      "min_cluster_fraction": 5.163404542419089e-06,
+      "cluster_balance_entropy": 0.025461049100064623,
+      "is_degenerate": true,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "ward",
+    "seed": 42,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'ward' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=581012).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "ward",
+    "seed": 43,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'ward' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=581012).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "ward",
+    "seed": 44,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'ward' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=581012).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "spectral",
+    "seed": 42,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'spectral' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=581012).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "spectral",
+    "seed": 43,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'spectral' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=581012).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "spectral",
+    "seed": 44,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'spectral' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=581012).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "spectral_snn",
+    "seed": 42,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'spectral_snn' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=581012).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "spectral_snn",
+    "seed": 43,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'spectral_snn' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=581012).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "spectral_snn",
+    "seed": 44,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'spectral_snn' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=581012).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "standard_consensus",
+    "seed": 42,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'standard_consensus' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=581012).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "standard_consensus",
+    "seed": 43,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'standard_consensus' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=581012).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "standard_consensus",
+    "seed": 44,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'standard_consensus' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=581012).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "li_et_al_2019",
+    "seed": 42,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'li_et_al_2019' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=581012).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "li_et_al_2019",
+    "seed": 43,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'li_et_al_2019' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=581012).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "li_et_al_2019",
+    "seed": 44,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'li_et_al_2019' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=581012).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "fcm",
+    "seed": 42,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 4.811916399994516,
+    "metrics": {
+      "ari": 0.003860518512040595,
+      "nmi": 0.07060829095432462,
+      "ami": 0.07058026963797676,
+      "v_measure": 0.07060829095432464,
+      "fm_index": 0.437587487130663
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "fcm",
+      "n_samples": 581012,
+      "n_features": 54,
+      "n_clusters": 7,
+      "membership_proba_shape": [
+        581012,
+        7
+      ],
+      "centroids_shape": [
+        7,
+        54
+      ],
+      "fuzziness": 2.0,
+      "n_core": 581012,
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": -0.11380559951066971,
+      "simplified_silhouette": 0.12807012662299025,
+      "calinski_harabasz": 6523.719619576601,
+      "davies_bouldin": 4.221485342500535,
+      "fpc": 0.142857142886125,
+      "fpc_norm": 3.381250834877392e-11,
+      "partition_entropy": 1.9459101489680328,
+      "partition_entropy_norm": 0.9999999999551468,
+      "xie_beni": 491726437828.95154
+    },
+    "non_degeneracy": {
+      "k_effective": 7,
+      "min_cluster_fraction": 8.60567423736515e-06,
+      "cluster_balance_entropy": 0.36046489816292904,
+      "is_degenerate": true,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "fcm",
+    "seed": 43,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 4.221987600001739,
+    "metrics": {
+      "ari": 0.03162459536369263,
+      "nmi": 0.09409100041717804,
+      "ami": 0.09406498856362011,
+      "v_measure": 0.09409100041717805,
+      "fm_index": 0.40300089411608747
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "fcm",
+      "n_samples": 581012,
+      "n_features": 54,
+      "n_clusters": 7,
+      "membership_proba_shape": [
+        581012,
+        7
+      ],
+      "centroids_shape": [
+        7,
+        54
+      ],
+      "fuzziness": 2.0,
+      "n_core": 581012,
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": -0.04211234673857689,
+      "simplified_silhouette": 0.12388842593334846,
+      "calinski_harabasz": 7787.812114931739,
+      "davies_bouldin": 3.036412170093609,
+      "fpc": 0.14285714288586496,
+      "fpc_norm": 3.3509121403578014e-11,
+      "partition_entropy": 1.9459101489239332,
+      "partition_entropy_norm": 0.999999999932484,
+      "xie_beni": 540080031974.8032
+    },
+    "non_degeneracy": {
+      "k_effective": 7,
+      "min_cluster_fraction": 4.991291057671787e-05,
+      "cluster_balance_entropy": 0.5154146728985823,
+      "is_degenerate": true,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "fcm",
+    "seed": 44,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 4.233712099987315,
+    "metrics": {
+      "ari": 0.0043709511370831795,
+      "nmi": 0.07030215023198852,
+      "ami": 0.07027138718777369,
+      "v_measure": 0.07030215023198852,
+      "fm_index": 0.4365469118693734
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "fcm",
+      "n_samples": 581012,
+      "n_features": 54,
+      "n_clusters": 7,
+      "membership_proba_shape": [
+        581012,
+        7
+      ],
+      "centroids_shape": [
+        7,
+        54
+      ],
+      "fuzziness": 2.0,
+      "n_core": 581012,
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.00207594595849514,
+      "simplified_silhouette": 0.16953467675513914,
+      "calinski_harabasz": 6578.420914609326,
+      "davies_bouldin": 4.471069345040209,
+      "fpc": 0.14285714292331708,
+      "fpc_norm": 7.720328080533061e-11,
+      "partition_entropy": 1.94591014890721,
+      "partition_entropy_norm": 0.99999999992389,
+      "xie_beni": 451037739941.8616
+    },
+    "non_degeneracy": {
+      "k_effective": 7,
+      "min_cluster_fraction": 6.88453938989212e-05,
+      "cluster_balance_entropy": 0.37019721410145484,
+      "is_degenerate": true,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "sparse_kmeans",
+    "seed": 42,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 33.063407699999516,
+    "metrics": {
+      "ari": 0.09399656367409186,
+      "nmi": 0.1894077563011385,
+      "ami": 0.1893869854016902,
+      "v_measure": 0.1894077563011385,
+      "fm_index": 0.4332020947544471
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "SparseKMeans",
+      "n_samples": 581012,
+      "n_features": 54,
+      "n_clusters": 7,
+      "sparsity_param": 2.10227038425243,
+      "s_rule": "witten_scaled",
+      "active_features": 5,
+      "selected_features_shape": [
+        5
+      ],
+      "centroids_shape": [
+        7,
+        54
+      ],
+      "n_core": 7,
+      "feature_weights_shape": [
+        54
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.044447820633649826,
+      "simplified_silhouette": 0.23763154413000445,
+      "calinski_harabasz": 18470.541578699598,
+      "davies_bouldin": 2.0529900645354013,
+      "active_silhouette": 0.9981068022492887,
+      "active_simplified_silhouette": 0.9981596016362614,
+      "active_calinski_harabasz": 26161054.00999236,
+      "active_davies_bouldin": 0.09113456290388666,
+      "inertia_ratio": 0.8398110375562927
+    },
+    "non_degeneracy": {
+      "k_effective": 7,
+      "min_cluster_fraction": 0.008301033369362424,
+      "cluster_balance_entropy": 0.6242635496291232,
+      "is_degenerate": true,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "sparse_kmeans",
+    "seed": 43,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 29.07282380000106,
+    "metrics": {
+      "ari": 0.06699692043088258,
+      "nmi": 0.1601128070044788,
+      "ami": 0.16009216096112985,
+      "v_measure": 0.16011280700447877,
+      "fm_index": 0.3982496616391584
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "SparseKMeans",
+      "n_samples": 581012,
+      "n_features": 54,
+      "n_clusters": 7,
+      "sparsity_param": 2.10227038425243,
+      "s_rule": "witten_scaled",
+      "active_features": 5,
+      "selected_features_shape": [
+        5
+      ],
+      "centroids_shape": [
+        7,
+        54
+      ],
+      "n_core": 7,
+      "feature_weights_shape": [
+        54
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": -0.04400543123483658,
+      "simplified_silhouette": 0.23806570729853016,
+      "calinski_harabasz": 18896.061426569744,
+      "davies_bouldin": 2.0967852097114963,
+      "active_silhouette": 1.0,
+      "active_simplified_silhouette": 0.9999999999998329,
+      "active_calinski_harabasz": 1.2409134502843602e+18,
+      "active_davies_bouldin": 2.0881391788806943e-13,
+      "inertia_ratio": 0.8367231989610666
+    },
+    "non_degeneracy": {
+      "k_effective": 7,
+      "min_cluster_fraction": 0.0016281935657094862,
+      "cluster_balance_entropy": 0.6792905100904686,
+      "is_degenerate": true,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "covertype",
+    "algorithm": "sparse_kmeans",
+    "seed": 44,
+    "n_samples": 581012,
+    "n_features": 54,
+    "k_clusters": 7,
+    "runtime_seconds": 52.24581629999739,
+    "metrics": {
+      "ari": 0.0734706642897683,
+      "nmi": 0.19011063633446545,
+      "ami": 0.1900901310866744,
+      "v_measure": 0.19011063633446548,
+      "fm_index": 0.41367514797340504
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "SparseKMeans",
+      "n_samples": 581012,
+      "n_features": 54,
+      "n_clusters": 7,
+      "sparsity_param": 2.10227038425243,
+      "s_rule": "witten_scaled",
+      "active_features": 5,
+      "selected_features_shape": [
+        5
+      ],
+      "centroids_shape": [
+        7,
+        54
+      ],
+      "n_core": 7,
+      "feature_weights_shape": [
+        54
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.07557767629623413,
+      "simplified_silhouette": 0.25266757005647655,
+      "calinski_harabasz": 18550.27305590739,
+      "davies_bouldin": 1.9922181307165923,
+      "active_silhouette": 0.9999999969112334,
+      "active_simplified_silhouette": 0.9999999999997625,
+      "active_calinski_harabasz": 4.439099545390228e+18,
+      "active_davies_bouldin": 3.018145332507766e-13,
+      "inertia_ratio": 0.8392307220929532
+    },
+    "non_degeneracy": {
+      "k_effective": 7,
+      "min_cluster_fraction": 0.002130764941171611,
+      "cluster_balance_entropy": 0.6407815651707759,
+      "is_degenerate": true,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "icc_v3",
+    "seed": 42,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 63.33008270000573,
+    "metrics": {
+      "ari": 0.09131537535406199,
+      "nmi": 0.08484540143825128,
+      "ami": 0.0848450083355645,
+      "v_measure": 0.08484540143825128,
+      "fm_index": 0.6807612110050407
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "icc_v3",
+      "selected_view": "KMs",
+      "n_samples": 2280090,
+      "n_features": 40,
+      "n_clusters": 2,
+      "n_anchors": 64,
+      "n_base": 12,
+      "n_core": 1365844,
+      "embedding_shape": [
+        2280090,
+        2
+      ],
+      "bipartite_B_shape": [
+        2280090,
+        64
+      ],
+      "selected_features_shape": [
+        10
+      ],
+      "centroids_shape": [
+        2,
+        40
+      ],
+      "stability_shape": [
+        2280090
+      ],
+      "feature_scores_shape": [
+        40
+      ],
+      "status": "SUCCESS",
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.24079716205596924,
+      "simplified_silhouette": 0.3731472757238184,
+      "calinski_harabasz": 386822.21821088344,
+      "davies_bouldin": 1.7652532821995202,
+      "active_silhouette": -0.0705513060092926,
+      "active_simplified_silhouette": -0.08097242019987726,
+      "active_calinski_harabasz": 141692.380544024,
+      "active_davies_bouldin": 1.868717558255155,
+      "subspace_silhouette": 0.29966455698013306,
+      "subspace_simplified_silhouette": 0.44862603444865845,
+      "subspace_calinski_harabasz": 429196.65087195864,
+      "subspace_davies_bouldin": 1.5248817235098096,
+      "inertia_ratio": 0.8549549154037941,
+      "knn_ncut": 0.0061061286788294125,
+      "knn_modularity": 0.49694138100024365,
+      "knn_conductance_mean": 0.003063271611746316,
+      "knn_conductance_max": 0.0030632716117466397,
+      "native_ncut": 0.2263246164199392,
+      "native_modularity": 0.30897467208161666,
+      "native_conductance_mean": 0.16393182466096584,
+      "native_conductance_max": 0.16393182466096617,
+      "dbcv": -0.9612699617024711
+    },
+    "non_degeneracy": {
+      "k_effective": 2,
+      "min_cluster_fraction": 0.3993210794310751,
+      "cluster_balance_entropy": 0.9705520657316893,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "icc_v3",
+    "seed": 43,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 60.16299539999454,
+    "metrics": {
+      "ari": 0.0912710255313052,
+      "nmi": 0.08482347272791593,
+      "ami": 0.08482307962331802,
+      "v_measure": 0.08482347272791593,
+      "fm_index": 0.6807339824359154
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "icc_v3",
+      "selected_view": "KMs",
+      "n_samples": 2280090,
+      "n_features": 40,
+      "n_clusters": 2,
+      "n_anchors": 64,
+      "n_base": 12,
+      "n_core": 1366340,
+      "embedding_shape": [
+        2280090,
+        2
+      ],
+      "bipartite_B_shape": [
+        2280090,
+        64
+      ],
+      "selected_features_shape": [
+        10
+      ],
+      "centroids_shape": [
+        2,
+        40
+      ],
+      "stability_shape": [
+        2280090
+      ],
+      "feature_scores_shape": [
+        40
+      ],
+      "status": "SUCCESS",
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.24054677784442902,
+      "simplified_silhouette": 0.37312697268871414,
+      "calinski_harabasz": 386804.2669868005,
+      "davies_bouldin": 1.7653271443261855,
+      "active_silhouette": 0.24108339846134186,
+      "active_simplified_silhouette": 0.30499977772610976,
+      "active_calinski_harabasz": 533222.624205277,
+      "active_davies_bouldin": 1.331941917465465,
+      "subspace_silhouette": 0.2959376573562622,
+      "subspace_simplified_silhouette": 0.44857415050452415,
+      "subspace_calinski_harabasz": 429138.1241726052,
+      "subspace_davies_bouldin": 1.5250471823801282,
+      "inertia_ratio": 0.8549606702246608,
+      "knn_ncut": 0.003300158812939881,
+      "knn_modularity": 0.4983463083716098,
+      "knn_conductance_mean": 0.0016545218801081506,
+      "knn_conductance_max": 0.001654521880110241,
+      "native_ncut": 0.266781150466842,
+      "native_modularity": 0.32066625649021174,
+      "native_conductance_mean": 0.18061142554486737,
+      "native_conductance_max": 0.1806114255448676,
+      "dbcv": -0.9342877065154942
+    },
+    "non_degeneracy": {
+      "k_effective": 2,
+      "min_cluster_fraction": 0.3993688845615743,
+      "cluster_balance_entropy": 0.9705802182228538,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "icc_v3",
+    "seed": 44,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 58.93849390000105,
+    "metrics": {
+      "ari": 0.0914090807436145,
+      "nmi": 0.08487895397193734,
+      "ami": 0.08487856086556417,
+      "v_measure": 0.08487895397193734,
+      "fm_index": 0.6808219041384
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "icc_v3",
+      "selected_view": "KMs",
+      "n_samples": 2280090,
+      "n_features": 40,
+      "n_clusters": 2,
+      "n_anchors": 64,
+      "n_base": 12,
+      "n_core": 1367380,
+      "embedding_shape": [
+        2280090,
+        2
+      ],
+      "bipartite_B_shape": [
+        2280090,
+        64
+      ],
+      "selected_features_shape": [
+        10
+      ],
+      "centroids_shape": [
+        2,
+        40
+      ],
+      "stability_shape": [
+        2280090
+      ],
+      "feature_scores_shape": [
+        40
+      ],
+      "status": "SUCCESS",
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.2403007298707962,
+      "simplified_silhouette": 0.37319195513951037,
+      "calinski_harabasz": 386853.3405946473,
+      "davies_bouldin": 1.7648312976112803,
+      "active_silhouette": 0.3315656781196594,
+      "active_simplified_silhouette": 0.40374501187508993,
+      "active_calinski_harabasz": 1405339.975081119,
+      "active_davies_bouldin": 0.839160950835154,
+      "subspace_silhouette": 0.31129637360572815,
+      "subspace_simplified_silhouette": 0.4487258191188318,
+      "subspace_calinski_harabasz": 429263.49816434475,
+      "subspace_davies_bouldin": 1.5246162693807908,
+      "inertia_ratio": 0.8549449383433417,
+      "knn_ncut": 0.0026744009924917237,
+      "knn_modularity": 0.49865541610081765,
+      "knn_conductance_mean": 0.0013423459221505473,
+      "knn_conductance_max": 0.0013423459221515205,
+      "native_ncut": 0.26680571737661496,
+      "native_modularity": 0.3335445024478586,
+      "native_conductance_mean": 0.17345942038778625,
+      "native_conductance_max": 0.17345942038778625,
+      "dbcv": -0.8130085409906669
+    },
+    "non_degeneracy": {
+      "k_effective": 2,
+      "min_cluster_fraction": 0.39920573310702645,
+      "cluster_balance_entropy": 0.9704840815656431,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "icc_v2",
+    "seed": 42,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 25.851058600004762,
+    "metrics": {
+      "ari": 0.08433078731574314,
+      "nmi": 0.12213875924231585,
+      "ami": 0.12213838700823117,
+      "v_measure": 0.12213875924231585,
+      "fm_index": 0.6708261003901708
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "icc_v2",
+      "n_samples": 2280090,
+      "n_features": 40,
+      "n_clusters": 2,
+      "n_anchors": 40,
+      "n_base": 25,
+      "n_core": 500,
+      "embedding_shape": [
+        2280090,
+        2
+      ],
+      "bipartite_B_shape": [
+        2280090,
+        40
+      ],
+      "selected_features_shape": [
+        40
+      ],
+      "centroids_shape": [
+        2,
+        40
+      ],
+      "stability_shape": [
+        2280090
+      ],
+      "feature_scores_shape": [
+        40
+      ],
+      "status": "SUCCESS",
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.21251855790615082,
+      "simplified_silhouette": 0.3293312456771611,
+      "calinski_harabasz": 324984.4726229819,
+      "davies_bouldin": 1.9686539025054999,
+      "active_silhouette": 0.5869328379631042,
+      "active_simplified_silhouette": 0.6578406601146771,
+      "active_calinski_harabasz": 4955433.342223319,
+      "active_davies_bouldin": 0.604192483236143,
+      "subspace_silhouette": 0.21251855790615082,
+      "subspace_simplified_silhouette": 0.3293312456771611,
+      "subspace_calinski_harabasz": 324984.4726229819,
+      "subspace_davies_bouldin": 1.9686539025054994,
+      "inertia_ratio": 0.8752493544658421,
+      "knn_ncut": 0.060401044607730076,
+      "knn_modularity": 0.46952723333858426,
+      "knn_conductance_mean": 0.03092752769746876,
+      "knn_conductance_max": 0.030927527697468843,
+      "native_ncut": 0.9930823371712763,
+      "native_modularity": 0.0034135062839046604,
+      "native_conductance_mean": 0.553381957366476,
+      "native_conductance_max": 0.5533819573664761,
+      "dbcv": -0.9606761943585489
+    },
+    "non_degeneracy": {
+      "k_effective": 2,
+      "min_cluster_fraction": 0.44044401756071033,
+      "cluster_balance_entropy": 0.9897414281495661,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "icc_v2",
+    "seed": 43,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 24.796521800002665,
+    "metrics": {
+      "ari": 0.5091863549527936,
+      "nmi": 0.33044763010829364,
+      "ami": 0.33044726268229857,
+      "v_measure": 0.3304476301082936,
+      "fm_index": 0.883572510962134
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "icc_v2",
+      "n_samples": 2280090,
+      "n_features": 40,
+      "n_clusters": 2,
+      "n_anchors": 40,
+      "n_base": 25,
+      "n_core": 505,
+      "embedding_shape": [
+        2280090,
+        2
+      ],
+      "bipartite_B_shape": [
+        2280090,
+        40
+      ],
+      "selected_features_shape": [
+        40
+      ],
+      "centroids_shape": [
+        2,
+        40
+      ],
+      "stability_shape": [
+        2280090
+      ],
+      "feature_scores_shape": [
+        40
+      ],
+      "status": "SUCCESS",
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.3557097315788269,
+      "simplified_silhouette": 0.5062494461123491,
+      "calinski_harabasz": 463043.2048401947,
+      "davies_bouldin": 1.2514162359378944,
+      "active_silhouette": 0.6241376996040344,
+      "active_simplified_silhouette": 0.6963006978455799,
+      "active_calinski_harabasz": 3397342.1901343567,
+      "active_davies_bouldin": 0.47596243574232033,
+      "subspace_silhouette": 0.3557097315788269,
+      "subspace_simplified_silhouette": 0.5062494461123491,
+      "subspace_calinski_harabasz": 463043.2048401947,
+      "subspace_davies_bouldin": 1.2514162359378944,
+      "inertia_ratio": 0.8311990312300173,
+      "knn_ncut": 0.00832908667871456,
+      "knn_modularity": 0.26674502336335953,
+      "knn_conductance_mean": 0.00699529697080284,
+      "knn_conductance_max": 0.006995296970808065,
+      "native_ncut": 0.9925310839542265,
+      "native_modularity": 0.002100214037997799,
+      "native_conductance_mean": 0.8245563914236441,
+      "native_conductance_max": 0.8245563914236441,
+      "dbcv": -0.8696262293835406
+    },
+    "non_degeneracy": {
+      "k_effective": 2,
+      "min_cluster_fraction": 0.16689253494379608,
+      "cluster_balance_entropy": 0.6505466066780574,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "icc_v2",
+    "seed": 44,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 25.344893500005128,
+    "metrics": {
+      "ari": 0.0938497198067891,
+      "nmi": 0.08608675150697923,
+      "ami": 0.08608635850313695,
+      "v_measure": 0.08608675150697924,
+      "fm_index": 0.6823215459780811
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "icc_v2",
+      "n_samples": 2280090,
+      "n_features": 40,
+      "n_clusters": 2,
+      "n_anchors": 40,
+      "n_base": 25,
+      "n_core": 612,
+      "embedding_shape": [
+        2280090,
+        2
+      ],
+      "bipartite_B_shape": [
+        2280090,
+        40
+      ],
+      "selected_features_shape": [
+        40
+      ],
+      "centroids_shape": [
+        2,
+        40
+      ],
+      "stability_shape": [
+        2280090
+      ],
+      "feature_scores_shape": [
+        40
+      ],
+      "status": "SUCCESS",
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.23614130914211273,
+      "simplified_silhouette": 0.3740728384242672,
+      "calinski_harabasz": 387344.4565707408,
+      "davies_bouldin": 1.7625490713338288,
+      "active_silhouette": 0.7991747856140137,
+      "active_simplified_silhouette": 0.8390276069852456,
+      "active_calinski_harabasz": 18279322.75849679,
+      "active_davies_bouldin": 0.29728897516714814,
+      "subspace_silhouette": 0.23614130914211273,
+      "subspace_simplified_silhouette": 0.3740728384242672,
+      "subspace_calinski_harabasz": 387344.4565707413,
+      "subspace_davies_bouldin": 1.7625490713338288,
+      "inertia_ratio": 0.8547875296273811,
+      "knn_ncut": 4.9607941327906656e-05,
+      "knn_modularity": 0.49996933670082955,
+      "knn_conductance_mean": 2.4888883022319953e-05,
+      "knn_conductance_max": 2.4888883023132106e-05,
+      "native_ncut": 0.9768150947425771,
+      "native_modularity": 0.011103791993094358,
+      "native_conductance_mean": 0.5886838654652262,
+      "native_conductance_max": 0.5886838654652262,
+      "dbcv": -0.8577100081141698
+    },
+    "non_degeneracy": {
+      "k_effective": 2,
+      "min_cluster_fraction": 0.396594871255082,
+      "cluster_balance_entropy": 0.9689238387301471,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "icc_v1",
+    "seed": 42,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'icc_v1' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=2280090).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "kmeans",
+    "seed": 42,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 6.408643100003246,
+    "metrics": {
+      "ari": 0.3959009576608713,
+      "nmi": 0.20625859537742494,
+      "ami": 0.20625813523589653,
+      "v_measure": 0.20625859537742494,
+      "fm_index": 0.8669004992163182
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "kmeans",
+      "n_samples": 2280090,
+      "n_features": 40,
+      "n_clusters": 2,
+      "centroids_shape": [
+        2,
+        40
+      ],
+      "n_core": 2280090,
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.36401650309562683,
+      "simplified_silhouette": 0.5375635687950334,
+      "calinski_harabasz": 479330.1402619283,
+      "davies_bouldin": 1.1213968934398866,
+      "inertia_ratio": 0.8262930386416791
+    },
+    "non_degeneracy": {
+      "k_effective": 2,
+      "min_cluster_fraction": 0.14182247191996808,
+      "cluster_balance_entropy": 0.5889918736940188,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "kmeans",
+    "seed": 43,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 5.866076899998006,
+    "metrics": {
+      "ari": 0.39588818256199415,
+      "nmi": 0.20624958044143304,
+      "ami": 0.2062491202994799,
+      "v_measure": 0.20624958044143304,
+      "fm_index": 0.8668957688316712
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "kmeans",
+      "n_samples": 2280090,
+      "n_features": 40,
+      "n_clusters": 2,
+      "centroids_shape": [
+        2,
+        40
+      ],
+      "n_core": 2280090,
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.3720475733280182,
+      "simplified_silhouette": 0.5375593803949308,
+      "calinski_harabasz": 479330.1336081201,
+      "davies_bouldin": 1.1214312144355099,
+      "inertia_ratio": 0.8262930406341266
+    },
+    "non_degeneracy": {
+      "k_effective": 2,
+      "min_cluster_fraction": 0.141826857711757,
+      "cluster_balance_entropy": 0.5890032643144892,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "kmeans",
+    "seed": 44,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 7.374866199999815,
+    "metrics": {
+      "ari": 0.39589840260719106,
+      "nmi": 0.20625679234554734,
+      "ami": 0.2062563322039305,
+      "v_measure": 0.2062567923455474,
+      "fm_index": 0.8668995531369645
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "kmeans",
+      "n_samples": 2280090,
+      "n_features": 40,
+      "n_clusters": 2,
+      "centroids_shape": [
+        2,
+        40
+      ],
+      "n_core": 2280090,
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.38462138175964355,
+      "simplified_silhouette": 0.5375616559502127,
+      "calinski_harabasz": 479330.11314874707,
+      "davies_bouldin": 1.1213868779593892,
+      "inertia_ratio": 0.8262930467605767
+    },
+    "non_degeneracy": {
+      "k_effective": 2,
+      "min_cluster_fraction": 0.14182334907832586,
+      "cluster_balance_entropy": 0.5889941518363534,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "fcag",
+    "seed": 42,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 28.109645800010185,
+    "metrics": {
+      "ari": 0.09380069290541372,
+      "nmi": 0.0856744936908222,
+      "ami": 0.08567410044703518,
+      "v_measure": 0.08567449369082218,
+      "fm_index": 0.6823899816978429
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "FCAG",
+      "n_samples": 2280090,
+      "n_features": 40,
+      "n_clusters": 2,
+      "n_anchors": 100,
+      "n_core": 100,
+      "embedding_shape": [
+        2280090,
+        2
+      ],
+      "bipartite_B_shape": [
+        2280090,
+        100
+      ],
+      "centroids_shape": [
+        100,
+        40
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.25265738368034363,
+      "simplified_silhouette": 0.37408009872500736,
+      "calinski_harabasz": 387282.49652002676,
+      "davies_bouldin": 1.761946590363426,
+      "active_silhouette": 0.9708136916160583,
+      "active_simplified_silhouette": 0.9740020439810846,
+      "active_calinski_harabasz": 473724833.945281,
+      "active_davies_bouldin": 0.054344066574934013,
+      "knn_ncut": 7.049970816552031e-10,
+      "knn_modularity": 0.499972622584374,
+      "knn_conductance_mean": 3.5510688474412637e-10,
+      "knn_conductance_max": 3.551076124889451e-10,
+      "native_ncut": 0.004264178547802715,
+      "native_modularity": 0.4963994661497648,
+      "native_conductance_mean": 0.0022478808851949922,
+      "native_conductance_max": 0.0022478808851949922,
+      "dbcv": -0.8849532596244405
+    },
+    "non_degeneracy": {
+      "k_effective": 2,
+      "min_cluster_fraction": 0.3962084829984781,
+      "cluster_balance_entropy": 0.9686894456590349,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "fcag",
+    "seed": 43,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 26.654937100000097,
+    "metrics": {
+      "ari": 0.09385507209005951,
+      "nmi": 0.08571989895234483,
+      "ami": 0.08571950572209804,
+      "v_measure": 0.08571989895234483,
+      "fm_index": 0.6824187424416682
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "FCAG",
+      "n_samples": 2280090,
+      "n_features": 40,
+      "n_clusters": 2,
+      "n_anchors": 100,
+      "n_core": 100,
+      "embedding_shape": [
+        2280090,
+        2
+      ],
+      "bipartite_B_shape": [
+        2280090,
+        100
+      ],
+      "centroids_shape": [
+        100,
+        40
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.22519120573997498,
+      "simplified_silhouette": 0.3741006194225884,
+      "calinski_harabasz": 387273.1016660721,
+      "davies_bouldin": 1.76217220607851,
+      "active_silhouette": 0.9933075308799744,
+      "active_simplified_silhouette": 0.9950452844519742,
+      "active_calinski_harabasz": 3541556951.9674783,
+      "active_davies_bouldin": 0.009484695555974304,
+      "knn_ncut": 4.627667552074204e-09,
+      "knn_modularity": 0.499948855891472,
+      "knn_conductance_mean": 2.3372348256256435e-09,
+      "knn_conductance_max": 2.3372358884237256e-09,
+      "native_ncut": 0.0010747982212249195,
+      "native_modularity": 0.49916171145975036,
+      "native_conductance_mean": 0.0005505892359287857,
+      "native_conductance_max": 0.000550589235928849,
+      "dbcv": -0.8203603926415145
+    },
+    "non_degeneracy": {
+      "k_effective": 2,
+      "min_cluster_fraction": 0.39617164234745117,
+      "cluster_balance_entropy": 0.9686670501607373,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "fcag",
+    "seed": 44,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 29.6771022999892,
+    "metrics": {
+      "ari": 0.09381389240749836,
+      "nmi": 0.0856717434459719,
+      "ami": 0.08567135019700753,
+      "v_measure": 0.08567174344597193,
+      "fm_index": 0.6824004816030067
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "FCAG",
+      "n_samples": 2280090,
+      "n_features": 40,
+      "n_clusters": 2,
+      "n_anchors": 100,
+      "n_core": 100,
+      "embedding_shape": [
+        2280090,
+        2
+      ],
+      "bipartite_B_shape": [
+        2280090,
+        100
+      ],
+      "centroids_shape": [
+        100,
+        40
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.24776938557624817,
+      "simplified_silhouette": 0.3740780903101336,
+      "calinski_harabasz": 387276.54231138603,
+      "davies_bouldin": 1.762243213854676,
+      "active_silhouette": 0.9315353631973267,
+      "active_simplified_silhouette": 0.9431578729248213,
+      "active_calinski_harabasz": 85608265.08255388,
+      "active_davies_bouldin": 0.1290715333311312,
+      "knn_ncut": 3.684253233376603e-08,
+      "knn_modularity": 0.4999553141090597,
+      "knn_conductance_mean": 1.859537875708567e-08,
+      "knn_conductance_max": 1.8595379489670978e-08,
+      "native_ncut": 0.00599763333596123,
+      "native_modularity": 0.4922342169910636,
+      "native_conductance_mean": 0.003292508756332192,
+      "native_conductance_max": 0.003292508756332327,
+      "dbcv": -0.7429030477103618
+    },
+    "non_degeneracy": {
+      "k_effective": 2,
+      "min_cluster_fraction": 0.39618392256446017,
+      "cluster_balance_entropy": 0.9686745162362964,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "fastmvc",
+    "seed": 42,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 108.67721409999649,
+    "metrics": {
+      "ari": 0.49243465742897397,
+      "nmi": 0.3175004355482789,
+      "ami": 0.3175000645639711,
+      "v_measure": 0.3175004355482789,
+      "fm_index": 0.8779668388905394
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "FastMVC-Surrogate",
+      "is_surrogate": true,
+      "n_samples": 2280090,
+      "n_features": 40,
+      "n_clusters": 2,
+      "n_anchors": 100,
+      "n_views": 15,
+      "n_core": 100,
+      "embedding_shape": [
+        2280090,
+        2
+      ],
+      "bipartite_B_shape": [
+        2280090,
+        100
+      ],
+      "centroids_shape": [
+        100,
+        40
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.3562571704387665,
+      "simplified_silhouette": 0.5013784745758587,
+      "calinski_harabasz": 461175.89028207073,
+      "davies_bouldin": 1.3046735378201801,
+      "active_silhouette": 0.8244501948356628,
+      "active_simplified_silhouette": 0.8531774909727716,
+      "active_calinski_harabasz": 12890823.660146393,
+      "active_davies_bouldin": 0.24821539901829684,
+      "knn_ncut": 0.0030319959894306065,
+      "knn_modularity": 0.27444486206457547,
+      "knn_conductance_mean": 0.0025323285037208753,
+      "knn_conductance_max": 0.0025323285037220397,
+      "native_ncut": 0.10852750939049458,
+      "native_modularity": 0.1445578363179162,
+      "native_conductance_mean": 0.09886867656017884,
+      "native_conductance_max": 0.09886867656018174,
+      "dbcv": -0.8995292857676411
+    },
+    "non_degeneracy": {
+      "k_effective": 2,
+      "min_cluster_fraction": 0.17169585411102192,
+      "cluster_balance_entropy": 0.6615695109692727,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "fastmvc",
+    "seed": 43,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 108.47696359999827,
+    "metrics": {
+      "ari": 0.4948591089685184,
+      "nmi": 0.32025883171864156,
+      "ami": 0.32025846235276356,
+      "v_measure": 0.32025883171864156,
+      "fm_index": 0.8785039100526524
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "FastMVC-Surrogate",
+      "is_surrogate": true,
+      "n_samples": 2280090,
+      "n_features": 40,
+      "n_clusters": 2,
+      "n_anchors": 100,
+      "n_views": 15,
+      "n_core": 100,
+      "embedding_shape": [
+        2280090,
+        2
+      ],
+      "bipartite_B_shape": [
+        2280090,
+        100
+      ],
+      "centroids_shape": [
+        100,
+        40
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.36980584263801575,
+      "simplified_silhouette": 0.5012569572463249,
+      "calinski_harabasz": 460962.88001651515,
+      "davies_bouldin": 1.3058837799693348,
+      "active_silhouette": 0.7617476582527161,
+      "active_simplified_silhouette": 0.7860272871668509,
+      "active_calinski_harabasz": 6638041.812624759,
+      "active_davies_bouldin": 0.2894043281353122,
+      "knn_ncut": 0.004410848819451092,
+      "knn_modularity": 0.27163147606121907,
+      "knn_conductance_mean": 0.0036919691029001934,
+      "knn_conductance_max": 0.0036919691029014307,
+      "native_ncut": 0.14710423261825772,
+      "native_modularity": 0.14896795769570664,
+      "native_conductance_mean": 0.1328826119510958,
+      "native_conductance_max": 0.13288261195109666,
+      "dbcv": -0.9215399192852769
+    },
+    "non_degeneracy": {
+      "k_effective": 2,
+      "min_cluster_fraction": 0.17186119846146425,
+      "cluster_balance_entropy": 0.661944754510094,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "fastmvc",
+    "seed": 44,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 102.5778496999992,
+    "metrics": {
+      "ari": 0.09384031445346666,
+      "nmi": 0.0860553182275181,
+      "ami": 0.08605492520689559,
+      "v_measure": 0.0860553182275181,
+      "fm_index": 0.6823225346368947
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "FastMVC-Surrogate",
+      "is_surrogate": true,
+      "n_samples": 2280090,
+      "n_features": 40,
+      "n_clusters": 2,
+      "n_anchors": 100,
+      "n_views": 15,
+      "n_core": 100,
+      "embedding_shape": [
+        2280090,
+        2
+      ],
+      "bipartite_B_shape": [
+        2280090,
+        100
+      ],
+      "centroids_shape": [
+        100,
+        40
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.24688957631587982,
+      "simplified_silhouette": 0.37409517769338124,
+      "calinski_harabasz": 387036.7636071453,
+      "davies_bouldin": 1.763874252067504,
+      "active_silhouette": 0.7934082746505737,
+      "active_simplified_silhouette": 0.8241327111661274,
+      "active_calinski_harabasz": 9924726.700252151,
+      "active_davies_bouldin": 0.40281097244636915,
+      "knn_ncut": 4.593379729384431e-15,
+      "knn_modularity": 0.49990318449347476,
+      "knn_conductance_mean": 2.3500738008892656e-15,
+      "knn_conductance_max": 3.889777325609819e-15,
+      "native_ncut": 0.12063033643387325,
+      "native_modularity": 0.4392576993857002,
+      "native_conductance_mean": 0.062195078217576735,
+      "native_conductance_max": 0.062195078217576805,
+      "dbcv": -0.8751916034671905
+    },
+    "non_degeneracy": {
+      "k_effective": 2,
+      "min_cluster_fraction": 0.396574696612853,
+      "cluster_balance_entropy": 0.9689116225454549,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "cohirf",
+    "seed": 42,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 21.16860699999961,
+    "metrics": {
+      "ari": 0.00041871007723909363,
+      "nmi": 0.00037633800416531196,
+      "ami": 0.000375047528519322,
+      "v_measure": 0.00037633800416531196,
+      "fm_index": 0.896050936533305
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "cohirf",
+      "n_samples": 2280090,
+      "n_features": 40,
+      "n_clusters": 2,
+      "centroids_shape": [
+        2,
+        40
+      ],
+      "n_levels": 2,
+      "n_representatives": 2,
+      "n_core": 2280090,
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.9659058451652527,
+      "simplified_silhouette": 0.9774583515944618,
+      "calinski_harabasz": 82245.09675076691,
+      "davies_bouldin": 0.2546480819128933,
+      "inertia_ratio": 0.9651848010494838
+    },
+    "non_degeneracy": {
+      "k_effective": 2,
+      "min_cluster_fraction": 2.982338416466017e-05,
+      "cluster_balance_entropy": 0.0004913662012765582,
+      "is_degenerate": true,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "ward",
+    "seed": 42,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'ward' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=2280090).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "ward",
+    "seed": 43,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'ward' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=2280090).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "ward",
+    "seed": 44,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'ward' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=2280090).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "spectral",
+    "seed": 42,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'spectral' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=2280090).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "spectral",
+    "seed": 43,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'spectral' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=2280090).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "spectral",
+    "seed": 44,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'spectral' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=2280090).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "spectral_snn",
+    "seed": 42,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'spectral_snn' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=2280090).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "spectral_snn",
+    "seed": 43,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'spectral_snn' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=2280090).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "spectral_snn",
+    "seed": 44,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'spectral_snn' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=2280090).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "standard_consensus",
+    "seed": 42,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'standard_consensus' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=2280090).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "standard_consensus",
+    "seed": 43,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'standard_consensus' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=2280090).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "standard_consensus",
+    "seed": 44,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'standard_consensus' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=2280090).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "li_et_al_2019",
+    "seed": 42,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'li_et_al_2019' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=2280090).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "li_et_al_2019",
+    "seed": 43,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'li_et_al_2019' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=2280090).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "li_et_al_2019",
+    "seed": 44,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 0.0,
+    "metrics": {},
+    "status": "INFEASIBLE_O_N2",
+    "error_message": "Algorithm 'li_et_al_2019' requires O(N^2) memory/compute, exceeding max_o_n2_n=25000 (N=2280090).",
+    "metadata": {
+      "null_mode": false
+    },
+    "internal_cvis": {},
+    "non_degeneracy": {},
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "fcm",
+    "seed": 42,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 53.16386970000167,
+    "metrics": {
+      "ari": 0.09185563830061515,
+      "nmi": 0.08597521211281096,
+      "ami": 0.08597481955533923,
+      "v_measure": 0.08597521211281098,
+      "fm_index": 0.6808814068296724
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "fcm",
+      "n_samples": 2280090,
+      "n_features": 40,
+      "n_clusters": 2,
+      "membership_proba_shape": [
+        2280090,
+        2
+      ],
+      "centroids_shape": [
+        2,
+        40
+      ],
+      "fuzziness": 2.0,
+      "n_core": 2280090,
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.24344496428966522,
+      "simplified_silhouette": 0.37335355607438114,
+      "calinski_harabasz": 386304.2875886489,
+      "davies_bouldin": 1.7680746058377517,
+      "fpc": 0.5567342149690965,
+      "fpc_norm": 0.11346842993819295,
+      "partition_entropy": 0.6345214569123688,
+      "partition_entropy_norm": 0.9154209592251146,
+      "xie_beni": 3.3770997391401933
+    },
+    "non_degeneracy": {
+      "k_effective": 2,
+      "min_cluster_fraction": 0.3997030818958901,
+      "cluster_balance_entropy": 0.9707766435000329,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "fcm",
+    "seed": 43,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 58.299600899990764,
+    "metrics": {
+      "ari": 0.09185563830061515,
+      "nmi": 0.08597521211281096,
+      "ami": 0.08597481955533923,
+      "v_measure": 0.08597521211281098,
+      "fm_index": 0.6808814068296724
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "fcm",
+      "n_samples": 2280090,
+      "n_features": 40,
+      "n_clusters": 2,
+      "membership_proba_shape": [
+        2280090,
+        2
+      ],
+      "centroids_shape": [
+        2,
+        40
+      ],
+      "fuzziness": 2.0,
+      "n_core": 2280090,
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.24451269209384918,
+      "simplified_silhouette": 0.37335355607438114,
+      "calinski_harabasz": 386304.2875886489,
+      "davies_bouldin": 1.7680746058377517,
+      "fpc": 0.5567342289322479,
+      "fpc_norm": 0.11346845786449578,
+      "partition_entropy": 0.6345214419685458,
+      "partition_entropy_norm": 0.9154209376657352,
+      "xie_beni": 3.37709852719532
+    },
+    "non_degeneracy": {
+      "k_effective": 2,
+      "min_cluster_fraction": 0.3997030818958901,
+      "cluster_balance_entropy": 0.9707766435000329,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "fcm",
+    "seed": 44,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 59.37312519999978,
+    "metrics": {
+      "ari": 0.09185563830061515,
+      "nmi": 0.08597521211281096,
+      "ami": 0.08597481955533923,
+      "v_measure": 0.08597521211281098,
+      "fm_index": 0.6808814068296724
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "fcm",
+      "n_samples": 2280090,
+      "n_features": 40,
+      "n_clusters": 2,
+      "membership_proba_shape": [
+        2280090,
+        2
+      ],
+      "centroids_shape": [
+        2,
+        40
+      ],
+      "fuzziness": 2.0,
+      "n_core": 2280090,
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.24459463357925415,
+      "simplified_silhouette": 0.37335355607438114,
+      "calinski_harabasz": 386304.2875886489,
+      "davies_bouldin": 1.7680746058377517,
+      "fpc": 0.5567341236739705,
+      "fpc_norm": 0.11346824734794092,
+      "partition_entropy": 0.6345215540449535,
+      "partition_entropy_norm": 0.9154210993578128,
+      "xie_beni": 3.3771075954366947
+    },
+    "non_degeneracy": {
+      "k_effective": 2,
+      "min_cluster_fraction": 0.3997030818958901,
+      "cluster_balance_entropy": 0.9707766435000329,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "sparse_kmeans",
+    "seed": 42,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 51.698818799995934,
+    "metrics": {
+      "ari": 0.3461932892341451,
+      "nmi": 0.16205115781536425,
+      "ami": 0.1620506542180353,
+      "v_measure": 0.16205115781536422,
+      "fm_index": 0.8628379037233503
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "SparseKMeans",
+      "n_samples": 2280090,
+      "n_features": 40,
+      "n_clusters": 2,
+      "sparsity_param": 1.9486832980505138,
+      "s_rule": "witten_scaled",
+      "active_features": 5,
+      "selected_features_shape": [
+        5
+      ],
+      "centroids_shape": [
+        2,
+        40
+      ],
+      "n_core": 2,
+      "feature_weights_shape": [
+        40
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.38372984528541565,
+      "simplified_silhouette": 0.5472622665346621,
+      "calinski_harabasz": 467350.7817246448,
+      "davies_bouldin": 1.0698476437134015,
+      "active_silhouette": 0.8410953161405734,
+      "active_simplified_silhouette": 0.879554515223739,
+      "active_calinski_harabasz": 8834932.462045226,
+      "active_davies_bouldin": 0.41882634339631164,
+      "inertia_ratio": 0.8298958343190906
+    },
+    "non_degeneracy": {
+      "k_effective": 2,
+      "min_cluster_fraction": 0.12743181190216177,
+      "cluster_balance_entropy": 0.5503526150076551,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "sparse_kmeans",
+    "seed": 43,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 51.425645299997996,
+    "metrics": {
+      "ari": 0.3461932892341451,
+      "nmi": 0.16205115781536425,
+      "ami": 0.1620506542180353,
+      "v_measure": 0.16205115781536422,
+      "fm_index": 0.8628379037233503
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "SparseKMeans",
+      "n_samples": 2280090,
+      "n_features": 40,
+      "n_clusters": 2,
+      "sparsity_param": 1.9486832980505138,
+      "s_rule": "witten_scaled",
+      "active_features": 5,
+      "selected_features_shape": [
+        5
+      ],
+      "centroids_shape": [
+        2,
+        40
+      ],
+      "n_core": 2,
+      "feature_weights_shape": [
+        40
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.3899521827697754,
+      "simplified_silhouette": 0.5472622665346621,
+      "calinski_harabasz": 467350.7817246448,
+      "davies_bouldin": 1.0698476437134015,
+      "active_silhouette": 0.8376584611366293,
+      "active_simplified_silhouette": 0.879554515223739,
+      "active_calinski_harabasz": 8834932.462045226,
+      "active_davies_bouldin": 0.41882634339631164,
+      "inertia_ratio": 0.8298958343190906
+    },
+    "non_degeneracy": {
+      "k_effective": 2,
+      "min_cluster_fraction": 0.12743181190216177,
+      "cluster_balance_entropy": 0.5503526150076551,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  },
+  {
+    "dataset": "unsw_nb15",
+    "algorithm": "sparse_kmeans",
+    "seed": 44,
+    "n_samples": 2280090,
+    "n_features": 40,
+    "k_clusters": 2,
+    "runtime_seconds": 50.68911780000781,
+    "metrics": {
+      "ari": 0.3461932892341451,
+      "nmi": 0.16205115781536425,
+      "ami": 0.1620506542180353,
+      "v_measure": 0.16205115781536422,
+      "fm_index": 0.8628379037233503
+    },
+    "status": "SUCCESS",
+    "error_message": null,
+    "metadata": {
+      "method": "SparseKMeans",
+      "n_samples": 2280090,
+      "n_features": 40,
+      "n_clusters": 2,
+      "sparsity_param": 1.9486832980505138,
+      "s_rule": "witten_scaled",
+      "active_features": 5,
+      "selected_features_shape": [
+        5
+      ],
+      "centroids_shape": [
+        2,
+        40
+      ],
+      "n_core": 2,
+      "feature_weights_shape": [
+        40
+      ],
+      "null_mode": false
+    },
+    "internal_cvis": {
+      "silhouette": 0.38173046708106995,
+      "simplified_silhouette": 0.5472622665346621,
+      "calinski_harabasz": 467350.7817246448,
+      "davies_bouldin": 1.0698476437134015,
+      "active_silhouette": 0.8373883023579544,
+      "active_simplified_silhouette": 0.879554515223739,
+      "active_calinski_harabasz": 8834932.462045226,
+      "active_davies_bouldin": 0.41882634339631164,
+      "inertia_ratio": 0.8298958343190906
+    },
+    "non_degeneracy": {
+      "k_effective": 2,
+      "min_cluster_fraction": 0.12743181190216177,
+      "cluster_balance_entropy": 0.5503526150076551,
+      "is_degenerate": false,
+      "noise_fraction": 0.0
+    },
+    "stability_metrics": {},
+    "metric_geometry": "euclidean"
+  }
+]

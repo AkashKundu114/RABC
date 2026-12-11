@@ -100,6 +100,8 @@ def run_spectral_snn(
         n_features=D,
         n_clusters=k_eff,
         n_neighbors=n_neighbors,
+        embedding=X_reduced if X_reduced is not X_arr else None,
+        affinity_graph=W if N <= 3000 else None,
     )
     return labels, runtime_sec, metadata
 
@@ -181,6 +183,8 @@ def run_leiden_snn(
             n_clusters=k_found,
             resolution=resolution,
             status="SUCCESS",
+            embedding=X_reduced if X_reduced is not X_arr else None,
+            affinity_graph=W if N <= 3000 else None,
         )
         return labels, runtime_sec, metadata
 

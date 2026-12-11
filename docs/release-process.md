@@ -4,7 +4,7 @@
 **Authors:** Kalyan Kumar Das, Akash Kundu, Anirban Mukhopadhyay
 **Journal:** Springer Nature - *Data Mining and Knowledge Discovery* (DMKD)
 **Status:** Under review
-**Canonical Repository:** [https://github.com/AkashKundu114/clustering-stability-discordance](https://github.com/AkashKundu114/clustering-stability-discordance)
+**Canonical Repository:** [https://github.com/AkashKundu114/RABC](https://github.com/AkashKundu114/RABC)
 
 ---
 
@@ -18,17 +18,17 @@
 ## 1. Release Architecture & Naming Strategy
 
 ### 1.1 Repository Identity
-- **Current Repository:** `AkashKundu114/clustering-stability-discordance`
-- **Proposed Public Candidate Name:** `clustering-stability-discordance`
+- **Current Repository:** `AkashKundu114/RABC`
+- **Proposed Public Candidate Name:** `RABC`
 - **Proposed Public Title:** **Clustering Stability-Accuracy Discordance in High-Dimensional Biomedical Data**
 - **Description:** "Reproducible research code, saved-evidence reconstruction tools, and documentation for an empirical study of resampling stability and external-label alignment in high-dimensional biomedical clustering."
 - **Topics:** `clustering`, `consensus-clustering`, `clustering-stability`, `high-dimensional-data`, `biomedical-data`, `unsupervised-learning`, `statistical-learning`, `reproducible-research`, `data-mining`, `computational-biology`, `research-software`, `python`.
 
 ### 1.2 Renaming vs. Mirror Repository Strategy
 Before renaming the existing repository on GitHub:
-1. GitHub automatically handles clone requests and release downloads directly under `AkashKundu114/clustering-stability-discordance`.
+1. GitHub automatically handles clone requests and release downloads directly under `AkashKundu114/RABC`.
 2. Existing Git remotes will continue functioning seamlessly via automatic server-side 301 redirects.
-3. However, all internal links in documentation, `CITATION.cff`, and README have been proactively updated to reference `clustering-stability-discordance`.
+3. However, all internal links in documentation, `CITATION.cff`, and README have been proactively updated to reference `RABC`.
 4. **Publication Gate:** The repository visibility must **NOT** be changed from Private to Public, and the repository must **NOT** be renamed, until all human co-authors provide formal written sign-off at the final publication gate.
 
 ---

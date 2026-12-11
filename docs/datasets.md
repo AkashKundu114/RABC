@@ -5,7 +5,7 @@
 **Authors:** Kalyan Kumar Das, Akash Kundu, Anirban Mukhopadhyay
 **Journal:** Springer Nature - *Data Mining and Knowledge Discovery* (DMKD)
 **Status:** Under review
-**Canonical Repository:** [https://github.com/AkashKundu114/clustering-stability-discordance](https://github.com/AkashKundu114/clustering-stability-discordance)
+**Canonical Repository:** [https://github.com/AkashKundu114/RABC](https://github.com/AkashKundu114/RABC)
 
 
 The dataset registry lists 13 variants. Shapes below are configured registry values, not a guarantee that a fresh upstream download has been matched byte-for-byte. Rights decisions are conservative: **REDISTRIBUTION_NOT_CLEARED** means this review did not establish affirmative permission to redistribute the exact repository variant; it does not assert that use is forbidden. The MIT software license does not apply to dataset files or derivatives. Do not bundle raw data, caches, sample IDs, partitions, or derived records without rights for the exact variant.

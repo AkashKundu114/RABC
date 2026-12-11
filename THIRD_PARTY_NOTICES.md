@@ -4,7 +4,7 @@
 **Authors:** Kalyan Kumar Das, Akash Kundu, Anirban Mukhopadhyay
 **Journal:** Springer Nature - *Data Mining and Knowledge Discovery* (DMKD)
 **Status:** Under review
-**Canonical Repository:** [https://github.com/AkashKundu114/clustering-stability-discordance](https://github.com/AkashKundu114/clustering-stability-discordance)
+**Canonical Repository:** [https://github.com/AkashKundu114/RABC](https://github.com/AkashKundu114/RABC)
 
 This repository incorporates, references, or interfaces with open-source software libraries, benchmark dataset repositories, and scientific archives. This document details the upstream copyrights, licenses, and terms of use governing these third-party components.
 

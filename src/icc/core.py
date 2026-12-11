@@ -118,27 +118,59 @@ def build_dataset(d_noise, noise_kind="gaussian", noise_seed=0, n_per_cluster=10
     return X, y
 
 
+def _fcm_fit(X, k, seed, m=2.0, n_iter=100, tol=1e-5, chunk_size=8192):
+    """
+    Lightweight vector-accelerated Fuzzy C-Means (Bezdek update rules) returning
+    (labels, membership_proba, centroids) with chunked distance evaluation when N is large.
+    """
+    rng = np.random.default_rng(seed)
+    X_arr = np.asarray(X)
+    n, d = X_arr.shape
+    work_dtype = np.float32 if (n >= 50000 or X_arr.dtype == np.float32) else np.float64
+    X_work = np.asarray(X_arr, dtype=work_dtype)
+
+    u = rng.dirichlet(np.ones(k, dtype=np.float64), size=n).astype(work_dtype)
+    centers = np.zeros((k, d), dtype=np.float64)
+    exp_power = -1.0 / (m - 1.0)
+
+    for _ in range(n_iter):
+        centers.fill(0.0)
+        denom = np.zeros(k, dtype=np.float64)
+        for start in range(0, n, chunk_size):
+            end = min(n, start + chunk_size)
+            um_blk = np.asarray(u[start:end], dtype=np.float64) ** m
+            X_blk = np.asarray(X_work[start:end], dtype=np.float64)
+            centers += um_blk.T @ X_blk
+            denom += np.sum(um_blk, axis=0)
+        denom[denom < 1e-12] = 1e-12
+        centers /= denom[:, None]
+
+        max_diff = 0.0
+        for start in range(0, n, chunk_size):
+            end = min(n, start + chunk_size)
+            X_blk = np.asarray(X_work[start:end], dtype=np.float64)
+            d2 = cdist(X_blk, centers, metric="sqeuclidean")
+            d2 = np.fmax(d2, 1e-12)
+            inv = d2 ** exp_power
+            inv_sum = inv.sum(axis=1, keepdims=True)
+            inv_sum[inv_sum < 1e-12] = 1e-12
+            u_new_blk = (inv / inv_sum).astype(work_dtype)
+            blk_diff = float(np.max(np.abs(u_new_blk - u[start:end])))
+            if blk_diff > max_diff:
+                max_diff = blk_diff
+            u[start:end] = u_new_blk
+
+        if max_diff < tol:
+            break
+
+    labels = np.argmax(u, axis=1)
+    return labels, u, centers
+
+
 def _fcm_like(X, k, seed, m=2.0, n_iter=100, tol=1e-5):
     """Lightweight vector-accelerated Fuzzy C-Means (Bezdek update rules)."""
-    rng = np.random.default_rng(seed)
-    n = X.shape[0]
-    u = rng.dirichlet(np.ones(k), size=n)
-    for _ in range(n_iter):
-        um = u**m
-        denom = um.sum(axis=0)[:, None]
-        denom[denom < 1e-12] = 1e-12
-        centers = (um.T @ X) / denom
-        d2 = cdist(X, centers, metric="sqeuclidean")
-        d2 = np.fmax(d2, 1e-12)
-        inv = d2 ** (-1.0 / (m - 1))
-        inv_sum = inv.sum(axis=1, keepdims=True)
-        inv_sum[inv_sum < 1e-12] = 1e-12
-        u_new = inv / inv_sum
-        if np.max(np.abs(u_new - u)) < tol:
-            u = u_new
-            break
-        u = u_new
-    return np.argmax(u, axis=1)
+    labels, _, _ = _fcm_fit(X, k, seed, m=m, n_iter=n_iter, tol=tol)
+    return labels
 
 
 def _kmeans_numpy(X, k, seed=0, max_iter=100):

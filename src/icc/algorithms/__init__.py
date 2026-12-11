@@ -20,14 +20,16 @@ from .classical import (
 from .cohirf import CoHiRF, run_cohirf
 from .deep import run_dec
 from .density import run_dbscan, run_hdbscan
-from .leiden import run_leiden_snn
+from .leiden import run_leiden_snn, run_spectral_snn
 from .monti import (
     run_icc_v1,
     run_icc_v2,
+    run_icc_v3,
     run_li_et_al_2019,
+    run_rabc,
     run_standard_consensus,
 )
-from .probabilistic import run_gmm
+from .probabilistic import run_gmm, run_gmm_bic, run_gmm_icl
 from .sparse_kmeans import run_sparse_kmeans
 
 _DISPATCH: Dict[str, Callable] = {
@@ -46,6 +48,10 @@ _DISPATCH: Dict[str, Callable] = {
     "run_single_fcm": run_single_fcm,
     "gmm": run_gmm,
     "run_gmm": run_gmm,
+    "gmm_bic": run_gmm_bic,
+    "run_gmm_bic": run_gmm_bic,
+    "gmm_icl": run_gmm_icl,
+    "run_gmm_icl": run_gmm_icl,
     "dbscan": run_dbscan,
     "run_dbscan": run_dbscan,
     "hdbscan": run_hdbscan,
@@ -56,6 +62,8 @@ _DISPATCH: Dict[str, Callable] = {
     "leiden": run_leiden_snn,
     "leiden_snn": run_leiden_snn,
     "run_leiden_snn": run_leiden_snn,
+    "spectral_snn": run_spectral_snn,
+    "run_spectral_snn": run_spectral_snn,
     "fcag": run_fcag,
     "run_fcag": run_fcag,
     "fastmvc": run_fastmvc,
@@ -72,6 +80,10 @@ _DISPATCH: Dict[str, Callable] = {
     "run_icc_v1": run_icc_v1,
     "icc_v2": run_icc_v2,
     "run_icc_v2": run_icc_v2,
+    "rabc": run_rabc,
+    "run_rabc": run_rabc,
+    "icc_v3": run_icc_v3,
+    "run_icc_v3": run_icc_v3,
 }
 
 

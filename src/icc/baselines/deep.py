@@ -247,10 +247,11 @@ def _run_dec_torch_gpu(
     t0: float,
     **kwargs,
 ) -> Tuple[np.ndarray, float, ModelMetadata]:
-    """Execute DEC using PyTorch on CUDA GPU for hardware-accelerated clustering."""
+    """Execute DEC using PyTorch on CUDA GPU with mini-batch streaming to bound VRAM."""
     import torch
     import torch.nn as nn
     import torch.optim as optim
+    from torch.utils.data import DataLoader, TensorDataset
 
     device = torch.device("cuda")
     torch.manual_seed(seed)
@@ -263,6 +264,9 @@ def _run_dec_torch_gpu(
     if len(dims) < 2 or dims[0] != D:
         dims = default_dims
 
+    batch_size = int(kwargs.get("batch_size", min(1024 if N > 50000 else (512 if N > 5000 else 256), N)))
+    batch_size = max(1, batch_size)
+    eval_batch_size = max(batch_size, min(4096, N))
     lr_pretrain = kwargs.get("lr_pretrain", 0.001)
     lr_finetune = kwargs.get("lr_finetune", 0.001)
     tol = kwargs.get("tol", 0.001)
@@ -285,18 +289,40 @@ def _run_dec_torch_gpu(
     autoencoder = nn.Sequential(encoder, decoder)
     opt_ae = optim.Adam(autoencoder.parameters(), lr=lr_pretrain)
 
-    X_t = torch.tensor(X_arr, dtype=torch.float32, device=device)
+    X_cpu = torch.from_numpy(np.ascontiguousarray(X_arr, dtype=np.float32))
+    use_minibatch = N > 10000 or batch_size < N
 
     if pretrain_epochs > 0:
-        for _ in range(pretrain_epochs):
-            opt_ae.zero_grad()
-            rec = autoencoder(X_t)
-            loss = nn.functional.mse_loss(rec, X_t)
-            loss.backward()
-            opt_ae.step()
+        if use_minibatch:
+            loader = DataLoader(TensorDataset(X_cpu), batch_size=batch_size, shuffle=True)
+            for _ in range(pretrain_epochs):
+                for (xb,) in loader:
+                    xb = xb.to(device, non_blocking=False)
+                    opt_ae.zero_grad()
+                    rec = autoencoder(xb)
+                    loss = nn.functional.mse_loss(rec, xb)
+                    loss.backward()
+                    opt_ae.step()
+        else:
+            X_gpu = X_cpu.to(device)
+            for _ in range(pretrain_epochs):
+                opt_ae.zero_grad()
+                rec = autoencoder(X_gpu)
+                loss = nn.functional.mse_loss(rec, X_gpu)
+                loss.backward()
+                opt_ae.step()
+            del X_gpu
 
-    with torch.no_grad():
-        z_np = encoder(X_t).cpu().numpy()
+    def _encode_batched() -> np.ndarray:
+        z_chunks: List[np.ndarray] = []
+        with torch.no_grad():
+            for s in range(0, N, eval_batch_size):
+                e = min(N, s + eval_batch_size)
+                xb = X_cpu[s:e].to(device)
+                z_chunks.append(encoder(xb).cpu().numpy())
+        return np.vstack(z_chunks).astype(np.float32)
+
+    z_np = _encode_batched()
 
     if _SKLEARN_AVAILABLE:
         try:
@@ -317,41 +343,79 @@ def _run_dec_torch_gpu(
     cluster_centers = nn.Parameter(torch.tensor(centers, dtype=torch.float32, device=device))
     opt_dec = optim.Adam(list(encoder.parameters()) + [cluster_centers], lr=lr_finetune)
 
+    def _predict_q_batched() -> np.ndarray:
+        q_chunks: List[np.ndarray] = []
+        with torch.no_grad():
+            for s in range(0, N, eval_batch_size):
+                e = min(N, s + eval_batch_size)
+                xb = X_cpu[s:e].to(device)
+                zb = encoder(xb)
+                dist_b = torch.sum((zb.unsqueeze(1) - cluster_centers.unsqueeze(0)) ** 2, dim=2)
+                num_b = (1.0 + dist_b) ** (-1.0)
+                qb = num_b / torch.sum(num_b, dim=1, keepdim=True)
+                q_chunks.append(qb.cpu().numpy())
+        return np.vstack(q_chunks).astype(np.float32)
+
     y_pred_last = np.copy(y_pred)
     for epoch in range(finetune_epochs):
-        with torch.no_grad():
-            z = encoder(X_t)
+        q_np = _predict_q_batched()
+        p_np = target_distribution(q_np)
+
+        y_pred = q_np.argmax(axis=1)
+        delta_label = np.sum(y_pred != y_pred_last).astype(float) / N
+        y_pred_last = np.copy(y_pred)
+        if epoch > 0 and delta_label < tol:
+            break
+
+        p_cpu = torch.from_numpy(p_np)
+        if use_minibatch:
+            loader_ft = DataLoader(TensorDataset(X_cpu, p_cpu), batch_size=batch_size, shuffle=True)
+            for xb, pb in loader_ft:
+                xb = xb.to(device)
+                pb = pb.to(device)
+                opt_dec.zero_grad()
+                zb = encoder(xb)
+                dist_b = torch.sum((zb.unsqueeze(1) - cluster_centers.unsqueeze(0)) ** 2, dim=2)
+                num_b = (1.0 + dist_b) ** (-1.0)
+                qb = num_b / torch.sum(num_b, dim=1, keepdim=True)
+                kl_loss = torch.mean(torch.sum(pb * (torch.log(pb + 1e-10) - torch.log(qb + 1e-10)), dim=1))
+                kl_loss.backward()
+                opt_dec.step()
+        else:
+            X_gpu = X_cpu.to(device)
+            p_gpu = p_cpu.to(device)
+            opt_dec.zero_grad()
+            z = encoder(X_gpu)
             dist = torch.sum((z.unsqueeze(1) - cluster_centers.unsqueeze(0)) ** 2, dim=2)
             num = (1.0 + dist) ** (-1.0)
             q = num / torch.sum(num, dim=1, keepdim=True)
-            q_np = q.cpu().numpy()
-
-            col_sums = q_np.sum(axis=0) + 1e-10
-            weight = q_np**2 / col_sums
-            p_np = weight / (weight.sum(axis=1, keepdims=True) + 1e-10)
-            p_t = torch.tensor(p_np, dtype=torch.float32, device=device)
-
-            y_pred = q_np.argmax(axis=1)
-            delta_label = np.sum(y_pred != y_pred_last).astype(float) / N
-            y_pred_last = np.copy(y_pred)
-            if epoch > 0 and delta_label < tol:
-                break
-
-        opt_dec.zero_grad()
-        z = encoder(X_t)
-        dist = torch.sum((z.unsqueeze(1) - cluster_centers.unsqueeze(0)) ** 2, dim=2)
-        num = (1.0 + dist) ** (-1.0)
-        q = num / torch.sum(num, dim=1, keepdim=True)
-        kl_loss = torch.sum(p_t * (torch.log(p_t + 1e-10) - torch.log(q + 1e-10)))
-        kl_loss.backward()
-        opt_dec.step()
+            kl_loss = torch.mean(torch.sum(p_gpu * (torch.log(p_gpu + 1e-10) - torch.log(q + 1e-10)), dim=1))
+            kl_loss.backward()
+            opt_dec.step()
+            del X_gpu, p_gpu
 
     torch.cuda.synchronize()
+    z_chunks: List[np.ndarray] = []
+    q_chunks: List[np.ndarray] = []
+    sse_total = 0.0
     with torch.no_grad():
-        z = encoder(X_t)
-        dist = torch.sum((z.unsqueeze(1) - cluster_centers.unsqueeze(0)) ** 2, dim=2)
-        q = (1.0 + dist) ** (-1.0)
-        final_labels = q.argmax(dim=1).cpu().numpy().astype(np.int64)
+        for s in range(0, N, eval_batch_size):
+            e = min(N, s + eval_batch_size)
+            xb = X_cpu[s:e].to(device)
+            zb = encoder(xb)
+            rec_b = decoder(zb)
+            sse_total += float(torch.sum((xb - rec_b) ** 2).item())
+            dist_b = torch.sum((zb.unsqueeze(1) - cluster_centers.unsqueeze(0)) ** 2, dim=2)
+            num_b = (1.0 + dist_b) ** (-1.0)
+            qb = num_b / torch.sum(num_b, dim=1, keepdim=True)
+            z_chunks.append(zb.cpu().numpy())
+            q_chunks.append(qb.cpu().numpy())
+
+    z_final = np.vstack(z_chunks).astype(np.float32)
+    q_final = np.vstack(q_chunks).astype(np.float32)
+    final_labels = q_final.argmax(axis=1).astype(np.int64)
+    centroids_np = cluster_centers.detach().cpu().numpy().copy()
+    reconstruction_mse = float(sse_total / float(N * D))
 
     runtime_seconds = time.perf_counter() - t0
     metadata = ModelMetadata(
@@ -364,6 +428,10 @@ def _run_dec_torch_gpu(
         pretrain_epochs=pretrain_epochs,
         finetune_epochs=finetune_epochs,
         device="gpu",
+        embedding=z_final,
+        membership_proba=q_final,
+        centroids=centroids_np,
+        reconstruction_mse=reconstruction_mse,
     )
     return final_labels, runtime_seconds, metadata
 
@@ -569,7 +637,16 @@ def run_dec(
         )
 
     q_final = np.asarray(dec_model.predict(X_arr, batch_size=batch_size, verbose=0))
+    z_final = np.asarray(encoder.predict(X_arr, batch_size=batch_size, verbose=0))
     final_labels = q_final.argmax(axis=1).astype(np.int64)
+    centroids_np = np.asarray(clustering_layer.get_weights()[0])
+    sse_total = 0.0
+    eval_bs = max(batch_size, min(4096, N))
+    for s in range(0, N, eval_bs):
+        e = min(N, s + eval_bs)
+        rec_b = np.asarray(autoencoder.predict(X_arr[s:e], batch_size=batch_size, verbose=0))
+        sse_total += float(np.sum((X_arr[s:e] - rec_b) ** 2))
+    reconstruction_mse = float(sse_total / float(N * D))
 
     runtime_seconds = time.perf_counter() - t0
     metadata = ModelMetadata(
@@ -582,6 +659,10 @@ def run_dec(
         pretrain_epochs=pretrain_epochs,
         finetune_epochs=finetune_epochs,
         device=device_name,
+        embedding=z_final,
+        membership_proba=q_final,
+        centroids=centroids_np,
+        reconstruction_mse=reconstruction_mse,
     )
     return final_labels, runtime_seconds, metadata
 

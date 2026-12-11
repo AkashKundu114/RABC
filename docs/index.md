@@ -5,7 +5,7 @@
 **Authors:** Kalyan Kumar Das, Akash Kundu, Anirban Mukhopadhyay
 **Journal:** Springer Nature - *Data Mining and Knowledge Discovery* (DMKD)
 **Status:** Under review
-**Canonical Repository:** [https://github.com/AkashKundu114/clustering-stability-discordance](https://github.com/AkashKundu114/clustering-stability-discordance)
+**Canonical Repository:** [https://github.com/AkashKundu114/RABC](https://github.com/AkashKundu114/RABC)
 
 This documentation suite describes the reproducible research software, data loaders, governance protocols, and empirical findings for the investigation of clustering stability-accuracy discordance across **13 benchmark datasets** and **12 comparative clustering algorithms**.
 

@@ -165,23 +165,25 @@ class InvariantCoreConsensusV2:
         labels : np.ndarray of shape (N,)
             Cluster label assignments in [0, K-1].
         """
-        X = np.asarray(X, dtype=np.float64)
-        N, D = X.shape
+        X_in = np.asarray(X)
+        N, D = X_in.shape
+        work_dtype = np.float32 if (N >= 50000 and X_in.dtype == np.float32) else np.float64
+        X = np.asarray(X_in, dtype=work_dtype)
         k = self.n_clusters
         rng = np.random.default_rng(self.random_state)
 
         bimodal = np.zeros(D, dtype=np.float64)
-        var = np.var(X, axis=0)
+        var = np.var(X, axis=0, dtype=np.float64)
         valid_mask = var > 1e-12
         if np.any(valid_mask):
-            X_valid = X[:, valid_mask]
+            X_valid = np.asarray(X[:, valid_mask], dtype=np.float64) if N < 50000 else X[:, valid_mask]
             kurt = kurtosis(X_valid, axis=0, bias=False) if N >= 4 else kurtosis(X_valid, axis=0)
             sk = skew(X_valid, axis=0, bias=False) if N >= 3 else skew(X_valid, axis=0)
 
             finite_corr = 3.0 * ((N - 1) ** 2) / ((N - 2) * (N - 3)) if N >= 4 else 3.0
-            denom = kurt + finite_corr + 1e-5
+            denom = np.asarray(kurt, dtype=np.float64) + finite_corr + 1e-5
             denom = np.fmax(denom, 1e-5)
-            bimodal[valid_mask] = (sk**2 + 1.0) / denom
+            bimodal[valid_mask] = (np.asarray(sk, dtype=np.float64) ** 2 + 1.0) / denom
         self.feature_scores_ = bimodal
 
         if self.pool_mode == "legacy":
@@ -311,11 +313,12 @@ class InvariantCoreConsensusV2:
             self.core_mask_[self.core_indices_] = True
 
             P_anchors = P_stack[:, anchor_idx]
-            B = np.zeros((N, L), dtype=np.float64)
+            b_dtype = np.float32 if N >= 50000 else np.float64
+            B = np.zeros((N, L), dtype=b_dtype)
             for m in range(self.n_base_models):
-                B += (P_stack[m, :, None] == P_anchors[m, None, :]).astype(np.float64)
-            B /= self.n_base_models
-            sample_stability = np.mean(B, axis=1)
+                B += (P_stack[m, :, None] == P_anchors[m, None, :]).astype(b_dtype)
+            B /= float(self.n_base_models)
+            sample_stability = np.mean(B, axis=1, dtype=np.float64)
             self.stability_ = sample_stability
 
         row_sums = B.sum(axis=1, keepdims=True)
@@ -323,7 +326,8 @@ class InvariantCoreConsensusV2:
         B_norm = B / row_sums
         self.B_norm_ = B_norm
 
-        W_anchor = B_norm.T @ B_norm
+        B64 = np.asarray(B_norm, dtype=np.float64) if B_norm.dtype != np.float64 and N < 50000 else B_norm
+        W_anchor = np.asarray(B64.T @ B64, dtype=np.float64)
         deg = W_anchor.sum(axis=1)
         deg_inv_sqrt = 1.0 / np.sqrt(np.fmax(deg, 1e-12))
         L_norm = np.eye(L) - (deg_inv_sqrt[:, None] * W_anchor * deg_inv_sqrt[None, :])
@@ -333,9 +337,9 @@ class InvariantCoreConsensusV2:
 
         if self.embedding == "transfer_cut":
             sig = np.fmax(1.0 - evals[:k], 1e-9)
-            U_emb = B_norm @ (deg_inv_sqrt[:, None] * V_core) / np.sqrt(sig)
+            U_emb = B_norm @ ((deg_inv_sqrt[:, None] * V_core) / np.sqrt(sig)).astype(B_norm.dtype)
         elif self.embedding == "legacy":
-            U_emb = B_norm @ V_core
+            U_emb = B_norm @ V_core.astype(B_norm.dtype)
         else:
             raise ValueError(f"Unknown embedding: {self.embedding}")
 

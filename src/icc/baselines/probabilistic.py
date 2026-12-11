@@ -85,6 +85,8 @@ def run_gmm(
         bic=bic,
         icl=icl,
         covariance_type=cov_type,
+        membership_proba=probs,
+        centroids=gmm.means_,
     )
     metadata._data["bic"] = bic
     metadata._data["icl"] = icl
@@ -203,6 +205,8 @@ def run_gmm_bic(
         covariance_type=cov_type,
         bic_curve=bic_scores,
         candidate_k=candidate_k,
+        membership_proba=probs,
+        centroids=best_gmm.means_,
     )
     metadata._data["bic"] = bic_val
     metadata._data["icl"] = icl_val
@@ -275,6 +279,7 @@ def run_gmm_icl(
     best_k = min(icl_scores.keys(), key=lambda k: icl_scores[k])
     best_gmm = fitted_models[best_k]
     labels = best_gmm.predict(X_arr)
+    probs = best_gmm.predict_proba(X_arr)
 
     runtime_sec = time.perf_counter() - t0
     metadata = ModelMetadata(
@@ -287,6 +292,8 @@ def run_gmm_icl(
         covariance_type=cov_type,
         icl_curve=icl_scores,
         candidate_k=candidate_k,
+        membership_proba=probs,
+        centroids=best_gmm.means_,
     )
     metadata._data["icl"] = icl_scores[best_k]
     metadata._data["icl_curve"] = icl_scores

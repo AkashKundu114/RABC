@@ -134,6 +134,21 @@ methods:
       year: 2026
       venue: "Software Repository"
 
+  rabc:
+    name: "rabc"
+    display_name: "RABC"
+    category: "proposed"
+    enabled: true
+    module_path: "src.icc.baselines.consensus"
+    function_name: "run_rabc"
+    module: "src.icc.baselines.consensus"
+    function: "run_rabc"
+    requires_gpu: false
+    citation:
+      first_author: "RABC"
+      year: 2026
+      venue: "Software Repository"
+
   # ============================================================================
   # NEW DEEP CLUSTERING BASELINES (Phase 4: Enabled: false)
   # ============================================================================

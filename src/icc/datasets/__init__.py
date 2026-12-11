@@ -14,6 +14,30 @@ Usage:
     X, y, meta = load_dataset("leukemia")
 """
 
+from .dmsc_cohorts import (
+    BIOMED_SIX_COHORTS,
+    LARGE_SCALE_TIER_COHORTS,
+    PRIMARY_TIER_COHORTS,
+    get_dmsc_cohort_info,
+    has_dmsc_cohort,
+    list_dmsc_cohorts,
+    load_dmsc_cohort,
+)
+from .preprocessing import ZeroLeakagePreprocessor
 from .registry import DatasetInfo, get_dataset_info, list_datasets, load_dataset, preprocess_dataset
 
-__all__ = ["load_dataset", "list_datasets", "get_dataset_info", "DatasetInfo", "preprocess_dataset"]
+__all__ = [
+    "load_dataset",
+    "list_datasets",
+    "get_dataset_info",
+    "DatasetInfo",
+    "preprocess_dataset",
+    "ZeroLeakagePreprocessor",
+    "BIOMED_SIX_COHORTS",
+    "PRIMARY_TIER_COHORTS",
+    "LARGE_SCALE_TIER_COHORTS",
+    "load_dmsc_cohort",
+    "list_dmsc_cohorts",
+    "has_dmsc_cohort",
+    "get_dmsc_cohort_info",
+]

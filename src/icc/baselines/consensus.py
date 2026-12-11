@@ -69,6 +69,8 @@ def run_standard_consensus(
         n_clusters=k,
         n_base_models=n_base_models,
         n_core=N,
+        linkage_Z=Z if N <= 3000 else None,
+        affinity_graph=S if N <= 3000 else None,
     )
     return pred, runtime, meta
 
@@ -150,6 +152,10 @@ def run_li_et_al_2019(
         n_samples=N,
         n_clusters=k,
         n_core=len(core_idx),
+        stability=sample_stability,
+        core_indices=core_idx,
+        linkage_Z=Z if N <= 3000 else None,
+        affinity_graph=S if N <= 3000 else None,
     )
     return final_labels, runtime, meta
 
@@ -230,6 +236,11 @@ def run_icc_v1(
         n_clusters=k,
         n_anchors=L,
         n_core=len(core_idx),
+        embedding=U_emb,
+        bipartite_B=B_norm,
+        stability=sample_stability,
+        core_indices=core_idx,
+        anchor_indices=anchor_idx,
     )
     return pred, runtime, meta
 
@@ -278,5 +289,60 @@ def run_icc_v2(
         n_clusters=k,
         n_anchors=n_anchors,
         n_core=n_core,
+        embedding=model.U_emb_,
+        bipartite_B=model.B_norm_,
+        selected_features=model.selected_features_,
+        centroids=model.anchor_centroids_,
+        stability=model.stability_,
+        feature_scores=model.feature_scores_,
+        core_indices=model.core_indices_,
+        anchor_indices=model.anchor_indices_,
     )
     return labels, runtime, meta
+
+
+def run_rabc(
+    X: np.ndarray,
+    k: int,
+    n_base_models: int = 12,
+    n_anchors: int | None = None,
+    seed: int = 42,
+    **kwargs,
+) -> Tuple[np.ndarray, float, ModelMetadata]:
+    """
+    RABC: Regime-Adaptive Bipartite Consensus.
+    """
+    t0 = time.perf_counter()
+    from icc.consensus.rabc import RABC
+
+    model = RABC(
+        n_clusters=k,
+        n_base_models=n_base_models,
+        n_anchors=n_anchors,
+        random_state=seed,
+        **kwargs,
+    )
+    labels = model.fit_predict(X)
+    runtime = time.perf_counter() - t0
+    n_core = len(model.core_indices_) if model.core_indices_ is not None else 0
+    meta = ModelMetadata(
+        n_core,
+        method="rabc",
+        selected_view=model.selected_view_,
+        n_samples=X.shape[0],
+        n_clusters=k,
+        n_anchors=model.n_anchors_used_,
+        n_core=n_core,
+        embedding=model.U_emb_,
+        bipartite_B=model.B_norm_,
+        selected_features=model.selected_features_,
+        centroids=model.anchor_centroids_,
+        stability=model.stability_,
+        feature_scores=model.feature_scores_,
+        core_indices=model.core_indices_,
+        anchor_indices=model.anchor_indices_,
+    )
+    return labels, runtime, meta
+
+
+run_icc_v3 = run_rabc

@@ -4,8 +4,8 @@ Canonical implementation lives in `icc.consensus.rabc` (`RABC`).
 """
 
 from .rabc import (
-    ICC_v3,
     RABC,
+    ICC_v3,
     InvariantCoreConsensusV3,
     _between_ss_ratio,
     _build_jaccard_snn,

@@ -18,8 +18,8 @@ from .benchmarks import (
 )
 from .consensus import (
     GAC,
-    ICC_v3,
     RABC,
+    ICC_v3,
     InvariantCoreConsensus,
     InvariantCoreConsensusV2,
     InvariantCoreConsensusV3,

@@ -24,7 +24,7 @@ import yaml
 
 from ..algorithms import get_algorithm
 from ..consensus.icc import InvariantCoreConsensusV2
-from ..consensus.rabc import RABC, InvariantCoreConsensusV3
+from ..consensus.rabc import RABC
 from ..data.preprocessing import build_dataset
 from ..data.registry import load_dataset
 from ..datasets.preprocessing import ZeroLeakagePreprocessor
@@ -280,61 +280,61 @@ class BenchmarkRunner:
         """Dispatch and execute algorithm on matrix X."""
         algo_norm = _canonical_algo_name(algorithm_name)
         if algo_norm in ("rabc", "icc_v3"):
-            rabc_cfg = dict(self.config.get("rabc", self.config.get("icc_v3", {}))) if isinstance(self.config, dict) else {}
+            rabc_cfg = dict(self.config.get("rabc") or self.config.get("icc_v3") or {}) if isinstance(self.config, dict) else {}
             valid_params = set(inspect.signature(RABC.__init__).parameters.keys())
             filtered_kwargs = {key: val for key, val in rabc_cfg.items() if key in valid_params and key not in ("self", "n_clusters", "random_state")}
-            model = RABC(
+            rabc_model = RABC(
                 n_clusters=k,
                 random_state=seed,
                 **filtered_kwargs,
             )
-            labels = model.fit_predict(X)
-            model_meta: Dict[str, Any] = {
+            labels = rabc_model.fit_predict(X)
+            rabc_meta: Dict[str, Any] = {
                 "method": algo_norm,
-                "selected_view": model.selected_view_,
+                "selected_view": rabc_model.selected_view_,
                 "n_samples": X.shape[0],
                 "n_features": X.shape[1],
                 "n_clusters": k,
-                "n_anchors": model.n_anchors_used_,
-                "n_base": model.n_base_models,
-                "n_core": len(model.core_indices_) if model.core_indices_ is not None else 0,
-                "embedding": model.U_emb_,
-                "bipartite_B": model.B_norm_,
-                "selected_features": model.selected_features_,
-                "centroids": model.anchor_centroids_,
-                "stability": model.stability_,
-                "feature_scores": model.feature_scores_,
+                "n_anchors": rabc_model.n_anchors_used_,
+                "n_base": rabc_model.n_base_models,
+                "n_core": len(rabc_model.core_indices_) if rabc_model.core_indices_ is not None else 0,
+                "embedding": rabc_model.U_emb_,
+                "bipartite_B": rabc_model.B_norm_,
+                "selected_features": rabc_model.selected_features_,
+                "centroids": rabc_model.anchor_centroids_,
+                "stability": rabc_model.stability_,
+                "feature_scores": rabc_model.feature_scores_,
                 "status": "SUCCESS",
             }
-            return np.asarray(labels), model_meta
+            return np.asarray(labels), rabc_meta
 
         if algo_norm == "icc_v2":
-            icc_cfg = dict(self.config.get("icc_v2", {})) if isinstance(self.config, dict) else {}
+            icc_cfg = dict(self.config.get("icc_v2") or {}) if isinstance(self.config, dict) else {}
             valid_params = set(inspect.signature(InvariantCoreConsensusV2.__init__).parameters.keys())
             filtered_kwargs = {key: val for key, val in icc_cfg.items() if key in valid_params and key not in ("self", "n_clusters", "random_state")}
-            model = InvariantCoreConsensusV2(
+            icc2_model = InvariantCoreConsensusV2(
                 n_clusters=k,
                 random_state=seed,
                 **filtered_kwargs,
             )
-            labels = model.fit_predict(X)
-            model_meta: Dict[str, Any] = {
+            labels = icc2_model.fit_predict(X)
+            icc2_meta: Dict[str, Any] = {
                 "method": "icc_v2",
                 "n_samples": X.shape[0],
                 "n_features": X.shape[1],
                 "n_clusters": k,
-                "n_anchors": model.n_anchors,
-                "n_base": model.n_base_models,
-                "n_core": len(model.core_indices_) if model.core_indices_ is not None else 0,
-                "embedding": model.U_emb_,
-                "bipartite_B": model.B_norm_,
-                "selected_features": model.selected_features_,
-                "centroids": model.anchor_centroids_,
-                "stability": model.stability_,
-                "feature_scores": model.feature_scores_,
+                "n_anchors": icc2_model.n_anchors,
+                "n_base": icc2_model.n_base_models,
+                "n_core": len(icc2_model.core_indices_) if icc2_model.core_indices_ is not None else 0,
+                "embedding": icc2_model.U_emb_,
+                "bipartite_B": icc2_model.B_norm_,
+                "selected_features": icc2_model.selected_features_,
+                "centroids": icc2_model.anchor_centroids_,
+                "stability": icc2_model.stability_,
+                "feature_scores": icc2_model.feature_scores_,
                 "status": "SUCCESS",
             }
-            return np.asarray(labels), model_meta
+            return np.asarray(labels), icc2_meta
 
         algo_fn = get_algorithm(algorithm_name)
         extra_kwargs: Dict[str, Any] = {}

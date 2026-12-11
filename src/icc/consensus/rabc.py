@@ -55,7 +55,7 @@ from sklearn.mixture import GaussianMixture
 from sklearn.neighbors import NearestNeighbors
 from sklearn.utils.extmath import randomized_svd
 
-from .aspp import ASPPConfig, AnchorSpacePerturbationProfiler
+from .aspp import AnchorSpacePerturbationProfiler, ASPPConfig
 
 
 def _row_l2_normalize(X: np.ndarray, eps: float = 1e-12) -> np.ndarray:
@@ -661,7 +661,6 @@ class InvariantCoreConsensusV3:
     ) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
         """Compute memory-safe SVD (subsampled covariance + chunked projection when N > 80,000)."""
         N = X.shape[0]
-        D_v = int(np.sum(valid))
         if N <= 80000:
             if is_sparse_dir:
                 X_in = np.asarray(X[:, valid], dtype=np.float32 if N >= 40000 else np.float64)
@@ -1263,9 +1262,9 @@ class InvariantCoreConsensusV3:
 
     def profile_perturbations(self, X: np.ndarray, seed: Optional[int] = None) -> Any:
         """Profile anchor-space perturbation stability using ASPP over fitted features."""
-        Z = self._transform_to_working_view(X)
-        profiler = AnchorSpacePerturbationProfiler(ASPPConfig(n_clusters=self.k))
-        return profiler.fit(Z, seed=self.random_state if seed is None else int(seed))
+        cfg = ASPPConfig(random_state=self.random_state if seed is None else int(seed))
+        profiler = AnchorSpacePerturbationProfiler(cfg)
+        return profiler.profile(self, X)
 
 
 RABC = InvariantCoreConsensusV3

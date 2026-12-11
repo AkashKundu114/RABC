@@ -12,7 +12,7 @@ from .conformal import (
     InductiveConsensusMemory,
 )
 from .icc import GAC, InvariantCoreConsensus, InvariantCoreConsensusV2
-from .rabc import ICC_v3, RABC, InvariantCoreConsensusV3
+from .rabc import RABC, ICC_v3, InvariantCoreConsensusV3
 
 ICCv3 = InvariantCoreConsensusV3
 ICCv2 = InvariantCoreConsensusV2

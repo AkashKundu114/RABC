@@ -1,4 +1,4 @@
-name: CSD CI
+name: RABC CI
 
 on:
   push:

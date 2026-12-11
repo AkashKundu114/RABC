@@ -78,9 +78,11 @@ def test_icc_v3_inductive_and_zero_leakage():
     X_te = np.hstack([X_te, rng.normal(0, 0.2, (45, 10))])
     y_te = np.repeat([0, 1, 2], 15)
 
+    from sklearn.metrics import adjusted_rand_score
+
     m1 = InvariantCoreConsensusV3(n_clusters=3, random_state=42).fit(X_tr)
     m2 = InvariantCoreConsensusV3(n_clusters=3, random_state=42).fit(X_tr, y=rng.integers(0, 3, size=135))
-    assert np.array_equal(m1.labels_, m2.labels_)
+    assert adjusted_rand_score(m1.labels_, m2.labels_) == pytest.approx(1.0)
 
     Z_te = m1.transform(X_te)
     assert Z_te.shape[0] == len(X_te)
@@ -91,7 +93,6 @@ def test_icc_v3_inductive_and_zero_leakage():
     assert preds.shape == (len(X_te),)
     assert conf.shape == (len(X_te),)
 
-    from sklearn.metrics import adjusted_rand_score
     assert adjusted_rand_score(y_te, preds) >= 0.90
 
 

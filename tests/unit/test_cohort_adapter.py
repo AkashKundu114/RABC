@@ -95,6 +95,7 @@ def test_zero_leakage_preprocessor_large_n_float32():
 
 
 def test_dmsc_cohort_adapter_env_and_explicit_dir(tmp_path, monkeypatch):
+    pytest.importorskip("pyarrow")
     cohort_dir = tmp_path / "toy_cohort"
     cohort_dir.mkdir()
     df_feat = pd.DataFrame(

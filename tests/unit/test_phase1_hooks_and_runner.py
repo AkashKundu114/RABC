@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 from icc.baselines import (
     get_model,
@@ -150,6 +151,8 @@ def test_chunked_anchor_bipartite_parity_and_cohirf_vectorized_scale():
 
 
 def test_dec_metadata_and_minibatch_path():
+    pytest.importorskip("tensorflow")
+    pytest.importorskip("keras")
     from icc.baselines.deep import run_dec
 
     X, _ = _blobs(n_per=20, k=2, d=8, seed=12)

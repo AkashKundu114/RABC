@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software or empirical data, please cite both the paper and the software repository."
 title: "RABC: Regime-Adaptive Bipartite Consensus and High-Dimensional Cluster Diagnostics"
-version: 2.0.0
+version: 1.0.0
 date-released: 2026-12-11
 repository-code: "https://github.com/AkashKundu114/RABC"
 license: MIT

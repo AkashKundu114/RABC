@@ -1,6 +1,6 @@
 {
   "title": "RABC: Regime-Adaptive Bipartite Consensus and High-Dimensional Cluster Diagnostics",
-  "version": "2.0.0",
+  "version": "1.0.0",
   "upload_type": "software",
   "license": "MIT",
   "description": "Standalone Python package (rabc), algorithm-matched internal cluster validity diagnostics, and reproducible multi-domain benchmark suite across 45 Primary Tier and 3 Large-Scale Stress Tier cohorts.",

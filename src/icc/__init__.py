@@ -48,7 +48,7 @@ from .evaluation import (
     v_measure_score,
 )
 
-__version__ = "2.0.0"
+__version__ = "1.0.0"
 
 ICC = InvariantCoreConsensusV2
 ICCv3 = InvariantCoreConsensusV3

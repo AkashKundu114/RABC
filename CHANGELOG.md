@@ -9,7 +9,7 @@ All notable changes to the **RABC (Regime-Adaptive Bipartite Consensus)** packag
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.0.0] - 2026-12-11
+## [1.0.0] - 2026-12-11
 
 ### Added
 - **RABC Algorithm & Standalone Package (`src/rabc/`):** Implemented Regime-Adaptive Bipartite Consensus (`RABC`, `run_rabc`, CLI `rabc`) featuring zero-variance screening, directional sparse-ray detection, Marchenko–Pastur denoised SVD, occupancy-adjusted winsorized Sarle bimodality gating, multi-geometry Jaccard-SNN / $O(NL)$ Transfer-Cut bank, rank-1 PC1 confounder & strong-manifold guards, HBGF fusion, exact $O(N)$ determinacy, and inductive 1-NN/centroid prediction.

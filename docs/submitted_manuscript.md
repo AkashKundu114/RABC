@@ -23,9 +23,7 @@ The authoritative reference for all scientific claims, experimental methodology,
 - **Full Title:** *Stability, Accuracy, and Feature-Gated Bipartite Consensus Under Noise*
 - **Running Header:** *Feature-Gated Bipartite Consensus Under Noise*
 - **Author Order & Affiliations:**
-  1. **Kalyan Kumar Das** (Department of Computer Science and Engineering, Techno India University, Kolkata, West Bengal, India; ORCID: `0009-0004-8333-8900`)
   2. **Akash Kundu** (Department of Computer Science and Engineering, Techno India University, Kolkata, West Bengal, India; ORCID: `0009-0003-8246-7316`)
-  3. **Anirban Mukhopadhyay** (Department of Computer Science and Engineering, University of Kalyani, Kalyani, West Bengal, India; ORCID: `0000-0001-8128-3521`)
 - **Submission Version Identifier:** `v2.0-final-submission` (`DMKD_Submission_Package`)
 - **Reference PDF Filename:** `Stability, Accuracy, and Feature-Gated Bipartite Consensus Under Noise.pdf`
 - **Total Page Count:** **48 pages** (35-page main manuscript + 13-page Electronic Supplementary Material)

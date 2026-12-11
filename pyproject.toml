@@ -8,9 +8,7 @@ version = "1.0.0"
 description = "RABC: Regime-Adaptive Bipartite Consensus and High-Dimensional Cluster Diagnostics"
 readme = "README.md"
 authors = [
-    {name = "Akash Kundu"},
-    {name = "Kalyan Kumar Das"},
-    {name = "Anirban Mukhopadhyay"}
+    {name = "Akash Kundu"}
 ]
 license = "MIT"
 classifiers = [

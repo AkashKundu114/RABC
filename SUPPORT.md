@@ -2,7 +2,6 @@
 
 Thank you for your interest in the **CSD** (`RABC`) research package and reproducible evidence suite for the manuscript *Stability, Accuracy, and Feature-Gated Bipartite Consensus Under Noise* (Running header: *Feature-Gated Bipartite Consensus Under Noise*), submitted to Springer Nature *Data Mining and Knowledge Discovery* (DMKD) and currently Under Review (Current stage: With Editor; Milestones: Submission received: Done, Technical check: Done, Editorial assignment: Done, With Editor: Active), evaluating 13 benchmark datasets across 12 comparative algorithms.
 
-- **Authors:** Kalyan Kumar Das, Akash Kundu, Anirban Mukhopadhyay
 - **Journal:** Springer Nature - *Data Mining and Knowledge Discovery* (DMKD)
 - **Status:** Under Review (Stage: With Editor)
 - **Canonical Repository:** [https://github.com/AkashKundu114/RABC](https://github.com/AkashKundu114/RABC)

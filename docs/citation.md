@@ -2,7 +2,6 @@
 
 **Manuscript Title:** *Stability, Accuracy, and Feature-Gated Bipartite Consensus Under Noise*
 **Running Header:** *Feature-Gated Bipartite Consensus Under Noise*
-**Authors:** Kalyan Kumar Das (Techno India University), Akash Kundu (Techno India University), Anirban Mukhopadhyay (University of Kalyani)
 **Journal:** Springer Nature - *Data Mining and Knowledge Discovery* (DMKD)
 **Status:** Under review
 **Canonical Repository:** [https://github.com/AkashKundu114/RABC](https://github.com/AkashKundu114/RABC)
@@ -16,7 +15,7 @@ If you use this research, empirical findings, or stability-accuracy discordance 
 ```bibtex
 @article{das2026stability,
   title={Stability, Accuracy, and Feature-Gated Bipartite Consensus Under Noise},
-  author={Das, Kalyan Kumar and Kundu, Akash and Mukhopadhyay, Anirban},
+  author={Kundu, Akash},
   year={2026},
   journal={Data Mining and Knowledge Discovery (Under Review)},
   note={Submitted; Current stage: With Editor (Milestones: Submission received: Done, Technical check: Done, Editorial assignment: Done, With Editor: Active)}
@@ -31,7 +30,7 @@ The repository distributes software under the MIT License. Cite the exact softwa
 
 ```bibtex
 @software{csd2026code,
-  author={Das, Kalyan Kumar and Kundu, Akash and Mukhopadhyay, Anirban},
+  author={Kundu, Akash},
   title={CSD: Clustering Stability-Accuracy Discordance in High-Dimensional Biomedical Data},
   year={2026},
   url={https://github.com/AkashKundu114/RABC},

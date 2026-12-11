@@ -2,7 +2,6 @@
 
 **Canonical Repository:** [https://github.com/AkashKundu114/RABC](https://github.com/AkashKundu114/RABC)
 **Submitted Manuscript Reference:** *Stability, Accuracy, and Feature-Gated Bipartite Consensus Under Noise*
-**Authors:** Kalyan Kumar Das (Techno India University), Akash Kundu (Techno India University), Anirban Mukhopadhyay (University of Kalyani)
 **Journal:** Springer Nature - *Data Mining and Knowledge Discovery* (DMKD)
 **Status:** Under review
 **Audited Baseline Commit:** `44838fa`

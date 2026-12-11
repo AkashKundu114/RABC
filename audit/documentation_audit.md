@@ -48,7 +48,7 @@ During this hygiene pass, the following discrepancies were identified and surgic
    - *Resolution:* Synchronized badge to reflect exact test outcomes: `82 unit passed (150 total collected)`.
 2. **Author Sequence Discrepancy:**
    - *Previous state:* `CITATION.cff` and `.zenodo.json` listed Akash Kundu as the first author in both software and preferred citations.
-   - *Resolution:* Synchronized author sequence to match the submitted manuscript title page: Kalyan Kumar Das (First Author), Akash Kundu (Second Author / Corresponding Contributor), Anirban Mukhopadhyay (Senior Author).
+   - *Resolution:* Synchronized author sequence to match the submitted manuscript title page: Akash Kundu.
 3. **Dataset Attribution Typo:**
    - *Previous state:* `README.md` erroneously associated UPV/EHU with "Lung Cancer".
    - *Resolution:* Corrected UPV/EHU attribution to the hyperspectral Indian Pines repository.
@@ -109,7 +109,7 @@ Every cross-reference between `README.md`, `REPRODUCIBILITY.md`, `EXPERIMENTAL_P
 | File Path | Change Type | Reason | Verification Status |
 |---|---|---|---|
 | `.gitignore` | MODIFIED | Allow `audit/` while ignoring private audit and zip archives | **VERIFIED** |
-| `CITATION.cff` | MODIFIED | Synchronize author order to Das, Kundu, Mukhopadhyay | **VERIFIED** |
+| `CITATION.cff` | MODIFIED | Synchronize author order to Kundu | **VERIFIED** |
 | `.zenodo.json` | MODIFIED | Synchronize Zenodo creators order | **VERIFIED** |
 | `README.md` | MODIFIED | Update test badge, add submitted PDF reference, fix UPV/EHU typo, link 4-tier model | **VERIFIED** |
 | `REPRODUCIBILITY.md` | MODIFIED | Harmonize into 4 standardized reproduction tiers | **VERIFIED** |

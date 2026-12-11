@@ -3,7 +3,6 @@
 ## Supported Versions
 
 This security policy applies to **CSD** (`RABC`) supporting the manuscript *Stability, Accuracy, and Feature-Gated Bipartite Consensus Under Noise* (Running header: *Feature-Gated Bipartite Consensus Under Noise*), submitted to Springer Nature *Data Mining and Knowledge Discovery* (DMKD) and currently Under Review (Current stage: With Editor; Milestones: Submission received: Done, Technical check: Done, Editorial assignment: Done, With Editor: Active):
-- **Authors:** Kalyan Kumar Das, Akash Kundu, Anirban Mukhopadhyay
 - **Canonical Repository:** [https://github.com/AkashKundu114/RABC](https://github.com/AkashKundu114/RABC)
 - **Scope:** 13 benchmark datasets and 12 comparative algorithms
 

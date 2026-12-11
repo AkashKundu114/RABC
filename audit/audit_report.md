@@ -6,7 +6,7 @@
 **Maintenance Branch:** `docs/hygiene-and-synchronization`
 **Audited Baseline Commit:** `44838fa`
 **Final Release Commit:** `17ec21c`
-**Authoritative Submission Reference:** Exact 48-page submitted manuscript PDF (*Stability, Accuracy, and Feature-Gated Bipartite Consensus Under Noise* by Kalyan Kumar Das, Akash Kundu, and Anirban Mukhopadhyay; SHA-256: `b32259bfd704a7a7e6dd45e5717a731f0d8100d819cfd792911645e7da571a3c`).
+**Authoritative Submission Reference:** Exact 48-page submitted manuscript PDF (*Stability, Accuracy, and Feature-Gated Bipartite Consensus Under Noise* by Akash Kundu; SHA-256: `b32259bfd704a7a7e6dd45e5717a731f0d8100d819cfd792911645e7da571a3c`).
 
 ---
 
@@ -53,7 +53,7 @@ An independent, reviewer-oriented scientific reproducibility audit of the CSD re
 ## 3. Resolved Issues vs. Unresolved Boundaries
 
 ### A. Issues Resolved During Audit & Hygiene
-1. **Author Sequence:** Synchronized `CITATION.cff` and `.zenodo.json` with the submitted manuscript title page (Kalyan Kumar Das, Akash Kundu, Anirban Mukhopadhyay).
+1. **Author Sequence:** Synchronized `CITATION.cff` and `.zenodo.json` with the submitted manuscript title page (Akash Kundu).
 2. **Badge Accuracy:** Updated test badges in `README.md` from outdated historical counts to exact verified numbers: 82 unit tests passed (150 total collected).
 3. **Cross-Platform Test Execution:** Fixed Windows invalid handle errors in `tests/test_reproduce_cli.py` by adding `stdin=subprocess.DEVNULL`.
 4. **Data Rights Taxonomy:** Implemented a 3-tier data governance model (`docs/data_rights.md`) explaining why patient microarrays (Category B) and Yale B face images (Category C) cannot be bundled in git.

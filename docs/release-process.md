@@ -1,7 +1,6 @@
 # Release Engineering and Publication Gate Process
 
 **Manuscript Reference:** *Stability, Accuracy, and Feature-Gated Bipartite Consensus Under Noise*
-**Authors:** Kalyan Kumar Das, Akash Kundu, Anirban Mukhopadhyay
 **Journal:** Springer Nature - *Data Mining and Knowledge Discovery* (DMKD)
 **Status:** Under review
 **Canonical Repository:** [https://github.com/AkashKundu114/RABC](https://github.com/AkashKundu114/RABC)
@@ -55,7 +54,7 @@ Before tagging and publishing `v1.0.0`, all of the following checks must be comp
 [PASS] Gate 4: Patient Identifier Scan shows zero unmasked clinical subjects.
 [PASS] Gate 5: Manifest Verification confirms exactly 4,323 public and 4,326 restricted artifacts.
 [PASS] Gate 6: Incomplete 13-dataset benchmark (892/1,430 fits) disclosed in all docs.
-[PENDING] Gate 7: Co-Authors Kalyan Kumar Das, Akash Kundu, Prof. Anirban Mukhopadhyay approve public release.
+[PENDING] Gate 7: Co-Authors Akash Kundu approve public release.
 [PENDING] Gate 8: Third-party inquiries dispatched to Yale CVC and UPV/EHU.
 ```
 

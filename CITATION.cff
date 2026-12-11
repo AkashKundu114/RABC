@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software or empirical data, please cite both the paper and the software repository."
+message: "If you use this software, please cite it using the metadata below."
 title: "RABC: Regime-Adaptive Bipartite Consensus and High-Dimensional Cluster Diagnostics"
 version: 1.0.0
 date-released: 2026-12-11
@@ -10,28 +10,3 @@ authors:
     given-names: "Akash"
     affiliation: "Techno India University"
     orcid: "https://orcid.org/0009-0003-8246-7316"
-  - family-names: "Das"
-    given-names: "Kalyan Kumar"
-    affiliation: "Techno India University"
-    orcid: "https://orcid.org/0009-0004-8333-8900"
-  - family-names: "Mukhopadhyay"
-    given-names: "Anirban"
-    affiliation: "University of Kalyani"
-    orcid: "https://orcid.org/0000-0001-8128-3521"
-preferred-citation:
-  type: article
-  title: "Regime-Adaptive Bipartite Consensus and Native-Space Validity Auditing for High-Dimensional Unsupervised Learning"
-  authors:
-    - family-names: "Kundu"
-      given-names: "Akash"
-      affiliation: "Techno India University"
-      orcid: "https://orcid.org/0009-0003-8246-7316"
-    - family-names: "Das"
-      given-names: "Kalyan Kumar"
-      affiliation: "Techno India University"
-      orcid: "https://orcid.org/0009-0004-8333-8900"
-    - family-names: "Mukhopadhyay"
-      given-names: "Anirban"
-      affiliation: "University of Kalyani"
-      orcid: "https://orcid.org/0000-0001-8128-3521"
-  year: 2026

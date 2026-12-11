@@ -2,7 +2,7 @@
 
 > **Note:** Under review.
 >
-> Reproducibility audit records for *Stability, Accuracy, and Feature-Gated Bipartite Consensus Under Noise* by Kalyan Kumar Das, Akash Kundu, and Anirban Mukhopadhyay.
+> Reproducibility audit records for *Stability, Accuracy, and Feature-Gated Bipartite Consensus Under Noise* by Akash Kundu.
 
 ---
 

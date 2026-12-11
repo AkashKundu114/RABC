@@ -4,7 +4,6 @@
 **Submitted Manuscript Reference:** *Stability, Accuracy, and Feature-Gated Bipartite Consensus Under Noise*
 **Journal:** Springer Nature - *Data Mining and Knowledge Discovery* (DMKD)
 **Status:** Under review
-**Authors:** Kalyan Kumar Das, Akash Kundu, Anirban Mukhopadhyay
 
 This dictionary provides standard definitions, mathematical formulas, inferential units, and exact numerical values for all primary, secondary, and diagnostic metrics reported in the submitted manuscript.
 

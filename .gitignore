@@ -15,6 +15,7 @@
 # Submission packages and publication source bundles (tracked in private archive)
 DMKD_Submission_Package/
 Submission_Packages/
+Overleaf_Package/
 *.zip
 *.egg-info/
 .pytest_cache/

@@ -264,8 +264,9 @@ def _run_dec_torch_gpu(
     if len(dims) < 2 or dims[0] != D:
         dims = default_dims
 
-    batch_size = int(kwargs.get("batch_size", min(1024 if N > 50000 else (512 if N > 5000 else 256), N)))
-    batch_size = max(1, batch_size)
+    raw_bs = kwargs.get("batch_size")
+    default_bs = min(1024 if N > 50000 else (512 if N > 5000 else 256), N)
+    batch_size = max(1, int(default_bs if raw_bs is None else raw_bs))
     eval_batch_size = max(batch_size, min(4096, N))
     lr_pretrain = kwargs.get("lr_pretrain", 0.001)
     lr_finetune = kwargs.get("lr_finetune", 0.001)
@@ -548,7 +549,9 @@ def run_dec(
     if len(dims) < 2 or dims[0] != D:
         dims = [D, 500, 500, 2000, 10]
 
-    batch_size = kwargs.get("batch_size", min(512 if N > 5000 else 256, N))
+    raw_bs = kwargs.get("batch_size")
+    default_bs = min(512 if N > 5000 else 256, N)
+    batch_size = max(1, int(default_bs if raw_bs is None else raw_bs))
     lr_pretrain = kwargs.get("lr_pretrain", 0.001)
     lr_finetune = kwargs.get("lr_finetune", 0.001)
     tol = kwargs.get("tol", 0.001)

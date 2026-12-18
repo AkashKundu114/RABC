@@ -318,7 +318,7 @@ class InvariantCoreConsensusV2:
             for m in range(self.n_base_models):
                 B += (P_stack[m, :, None] == P_anchors[m, None, :]).astype(b_dtype)
             B /= float(self.n_base_models)
-            sample_stability = np.mean(B, axis=1, dtype=np.float64)
+            sample_stability = np.asarray(np.mean(B, axis=1, dtype=np.float64), dtype=np.float64)
             self.stability_ = sample_stability
 
         row_sums = B.sum(axis=1, keepdims=True)
